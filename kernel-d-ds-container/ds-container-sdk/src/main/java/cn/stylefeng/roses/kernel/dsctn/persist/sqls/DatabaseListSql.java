@@ -30,4 +30,14 @@ public class DatabaseListSql extends AbstractSql {
     protected String oracle() {
         return "select db_name,jdbc_driver,jdbc_url,user_name,password from sys_database_info";
     }
+
+    @Override
+    protected String dm() {
+        return "select db_name, jdbc_driver, jdbc_url, username, password from sys_database_info where del_flag = 'N'";
+    }
+
+    @Override
+    protected String kingbase() {
+        return "select db_name, jdbc_driver, jdbc_url, username, password from sys_database_info where del_flag = 'N'";
+    }
 }

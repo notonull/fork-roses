@@ -30,6 +30,9 @@ public class CustomDatabaseIdProvider implements DatabaseIdProvider {
         if (url.contains(DbTypeEnum.PG_SQL.getCode())) {
             return DbTypeEnum.PG_SQL.getCode();
         }
+        if (url.contains(DbTypeEnum.DM.getCode())) {
+            return DbTypeEnum.DM.getCode();
+        }
 
         return DbTypeEnum.MYSQL.getCode();
     }

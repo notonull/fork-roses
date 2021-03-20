@@ -87,6 +87,8 @@ public class DataBaseInfoPersistence {
             preparedStatement.setString(6, druidProperties.getPassword());
             preparedStatement.setString(7, "主数据源，项目启动数据源！");
             preparedStatement.setString(8, DateUtil.formatDateTime(new Date()));
+            preparedStatement.setString(9, "N");
+
 
             int i = preparedStatement.executeUpdate();
             log.info("初始化master的databaseInfo信息！初始化" + i + "条！");

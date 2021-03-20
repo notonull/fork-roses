@@ -35,7 +35,7 @@ public interface SysFileInfoMapper extends BaseMapper<SysFileInfo> {
      * @author majianguo
      * @date 2020/12/27 12:57
      */
-    List<SysFileInfoListResponse> fileInfoList(@Param("page") Page<SysFileInfoListResponse> page, @Param("sysFileInfoRequest") SysFileInfoRequest sysFileInfoRequest);
+    Page<SysFileInfoListResponse> fileInfoList(@Param("page") Page<SysFileInfo> page, @Param("sysFileInfoRequest") SysFileInfoRequest sysFileInfoRequest);
 
     /**
      * 获取所有附件信息的code集合

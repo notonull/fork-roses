@@ -13,9 +13,9 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class GunsDbInitListenerAutoConfiguration {
 
-    @Bean
-    public InitTableListener initTableListener() {
-        return new InitTableListener();
-    }
+//    @Bean
+//    public InitTableListener initTableListener() {
+//        return new InitTableListener();
+//    }
 
 }

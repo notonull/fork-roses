@@ -2,6 +2,7 @@ package cn.stylefeng.roses.kernel.db.starter;
 
 import cn.stylefeng.roses.kernel.db.mp.dbid.CustomDatabaseIdProvider;
 import cn.stylefeng.roses.kernel.db.mp.fieldfill.CustomMetaObjectHandler;
+import com.baomidou.mybatisplus.annotation.DbType;
 import com.baomidou.mybatisplus.autoconfigure.MybatisPlusAutoConfiguration;
 import com.baomidou.mybatisplus.core.handlers.MetaObjectHandler;
 import com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor;
@@ -44,7 +45,8 @@ public class GunsMyBatisPlusAutoConfiguration {
      */
     @Bean
     public PaginationInnerInterceptor paginationInterceptor() {
-        return new PaginationInnerInterceptor();
+        return new PaginationInnerInterceptor(DbType.DM);
+//        return new PaginationInnerInterceptor();
     }
 
     /**

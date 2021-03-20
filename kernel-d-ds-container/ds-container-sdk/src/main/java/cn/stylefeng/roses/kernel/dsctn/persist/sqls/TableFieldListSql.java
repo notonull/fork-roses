@@ -46,4 +46,16 @@ public class TableFieldListSql extends AbstractSql {
     protected String oracle() {
         return "select column_name as columnName, comments as columnComment from user_col_comments where Table_Name= ?";
     }
+
+    @Override
+    protected String dm() {
+        return "select column_name as columnName, comments as columnComment from user_col_comments where Table_Name= ?";
+
+    }
+
+    @Override
+    protected String kingbase() {
+        return "select column_name as columnName, comments as columnComment from user_col_comments where Table_Name= ?";
+
+    }
 }

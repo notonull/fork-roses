@@ -28,6 +28,12 @@ public abstract class AbstractSql {
         if (jdbcUrl.contains(DbTypeEnum.PG_SQL.getCode())) {
             return pgSql();
         }
+        if (jdbcUrl.contains(DbTypeEnum.DM.getCode())){
+            return dm();
+        }
+        if (jdbcUrl.contains(DbTypeEnum.KINGBASE.getCode())){
+            return kingbase();
+        }
         return mysql();
     }
 
@@ -67,4 +73,24 @@ public abstract class AbstractSql {
      */
     protected abstract String oracle();
 
+
+    /**
+     * 获取达梦的sql语句
+     *
+     * @return 具体的sql
+     * @author lgq
+     * @date 2021/3/15 下午8:32
+     */
+    protected abstract String dm();
+
+
+
+    /**
+     * 获取人大金仓的sql语句
+     *
+     * @return 具体的sql
+     * @author lgq
+     * @date 2021/3/15 下午8:32
+     */
+    protected abstract String kingbase();
 }

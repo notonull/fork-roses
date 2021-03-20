@@ -182,9 +182,8 @@ public class SysFileInfoServiceImpl extends ServiceImpl<SysFileInfoMapper, SysFi
 
     @Override
     public PageResult<SysFileInfoListResponse> fileInfoListPage(SysFileInfoRequest sysFileInfoRequest) {
-        Page<SysFileInfoListResponse> page = PageFactory.defaultPage();
-        List<SysFileInfoListResponse> list = this.baseMapper.fileInfoList(page, sysFileInfoRequest);
-        return PageResultFactory.createPageResult(page.setRecords(list));
+        Page<SysFileInfoListResponse> page = this.baseMapper.fileInfoList(PageFactory.defaultPage(), sysFileInfoRequest);
+        return PageResultFactory.createPageResult(page);
     }
 
     @Override

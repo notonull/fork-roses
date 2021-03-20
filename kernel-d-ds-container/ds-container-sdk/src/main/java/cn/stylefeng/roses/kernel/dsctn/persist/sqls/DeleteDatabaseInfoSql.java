@@ -30,4 +30,14 @@ public class DeleteDatabaseInfoSql extends AbstractSql {
     protected String oracle() {
         return "DELETE from sys_database_info where db_name = ?";
     }
+
+    @Override
+    protected String dm() {
+        return "DELETE from sys_database_info where db_name = ?";
+    }
+
+    @Override
+    protected String kingbase() {
+        return "DELETE from sys_database_info where db_name = ?";
+    }
 }

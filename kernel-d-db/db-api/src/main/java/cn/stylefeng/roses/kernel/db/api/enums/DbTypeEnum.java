@@ -28,6 +28,18 @@ public enum DbTypeEnum {
      */
     ORACLE("oracle", "select 1 from dual"),
 
+
+    /**
+     * 达梦
+     */
+    DM("dm", "select 1 "),
+
+
+    /**
+     * 人大金仓
+     */
+    KINGBASE("kingbase", "select 1 "),
+
     /**
      * mssql
      */

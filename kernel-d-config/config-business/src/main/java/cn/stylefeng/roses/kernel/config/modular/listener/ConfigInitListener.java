@@ -38,7 +38,7 @@ import static cn.stylefeng.roses.kernel.config.api.exception.enums.ConfigExcepti
 @Slf4j
 public class ConfigInitListener implements ApplicationListener<ApplicationContextInitializedEvent>, Ordered {
 
-    private static final String CONFIG_LIST_SQL = "select config_code, config_value from sys_config where status_flag = ? and del_flag = ?";
+    private static final String CONFIG_LIST_SQL = "select config_code as \"config_code\", config_value as \"config_value\" from sys_config where status_flag = ? and del_flag = ?";
 
     @Override
     public int getOrder() {
@@ -61,6 +61,7 @@ public class ConfigInitListener implements ApplicationListener<ApplicationContex
 
         // 获取数据库连接配置
         String dataSourceUrl = environment.getProperty("spring.datasource.url");
+        String driverClassName = environment.getProperty("spring.datasource.driver-class-name");
         String dataSourceUsername = environment.getProperty("spring.datasource.username");
         String dataSourcePassword = environment.getProperty("spring.datasource.password");
 
@@ -71,7 +72,7 @@ public class ConfigInitListener implements ApplicationListener<ApplicationContex
 
         Connection conn = null;
         try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
+            Class.forName(driverClassName);
             assert dataSourceUrl != null;
             conn = DriverManager.getConnection(dataSourceUrl, dataSourceUsername, dataSourcePassword);
 

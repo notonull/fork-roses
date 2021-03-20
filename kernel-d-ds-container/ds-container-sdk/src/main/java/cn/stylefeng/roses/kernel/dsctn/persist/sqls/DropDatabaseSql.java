@@ -30,4 +30,14 @@ public class DropDatabaseSql extends AbstractSql {
     protected String oracle() {
         return "";
     }
+
+    @Override
+    protected String dm() {
+        return "";
+    }
+
+    @Override
+    protected String kingbase() {
+        return "";
+    }
 }

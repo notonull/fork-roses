@@ -49,4 +49,18 @@ public class TableListSql extends AbstractSql {
                 "left join user_tab_comments co on ut.table_name = co.table_name\n" +
                 "where tablespace_name is not null and  user= ?";
     }
+
+    @Override
+    protected String dm() {
+        return "select ut.table_name as tableName, co.comments as tableComment from user_tables ut\n" +
+                "left join user_tab_comments co on ut.table_name = co.table_name\n" +
+                "where tablespace_name is not null and  user= ?";
+    }
+
+    @Override
+    protected String kingbase() {
+        return "select ut.table_name as tableName, co.comments as tableComment from user_tables ut\n" +
+                "left join user_tab_comments co on ut.table_name = co.table_name\n" +
+                "where tablespace_name is not null and  user= ?";
+    }
 }
