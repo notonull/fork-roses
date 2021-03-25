@@ -78,6 +78,7 @@ public class SysUserDTO {
      * 用户所属机构的职务
      */
     private Long positionId;
+    private String positionName;
 
     /**
      * 状态

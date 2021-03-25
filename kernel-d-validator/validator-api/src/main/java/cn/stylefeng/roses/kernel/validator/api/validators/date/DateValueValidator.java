@@ -27,17 +27,22 @@ public class DateValueValidator implements ConstraintValidator<DateValue, String
     @Override
     public boolean isValid(String dateValue, ConstraintValidatorContext context) {
 
-        // 如果是必填的
-        if (required && StrUtil.isEmpty(dateValue)) {
-            return false;
+        //是不是空
+        if (StrUtil.isEmpty(dateValue)) {
+            if (required) { //是不是必填
+                return false;
+            }else {
+                return true;
+            }
+        }else {
+            try {
+                // 校验格式
+                DateUtil.parse(dateValue, format);
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
         }
 
-        try {
-            // 校验格式
-            DateUtil.parse(dateValue, format);
-            return true;
-        } catch (Exception e) {
-            return false;
-        }
     }
 }
