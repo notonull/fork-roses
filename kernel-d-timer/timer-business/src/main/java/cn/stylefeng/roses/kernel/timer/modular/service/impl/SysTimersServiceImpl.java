@@ -109,10 +109,7 @@ public class SysTimersServiceImpl extends ServiceImpl<SysTimersMapper, SysTimers
         // 如果任务正在运行，则停掉这个任务，从新运行任务
         if (jobStatus.equals(TimerJobStatusEnum.RUNNING.getCode())) {
             CronUtil.remove(String.valueOf(oldTimer.getTimerId()));
-            timerExeService.startTimer(
-                    String.valueOf(sysTimersParam.getTimerId()),
-                    sysTimersParam.getCron(),
-                    sysTimersParam.getActionClass());
+            timerExeService.startTimer(String.valueOf(sysTimersParam.getTimerId()), sysTimersParam.getCron(), sysTimersParam.getActionClass(), sysTimersParam.getParams());
         }
     }
 
@@ -122,13 +119,12 @@ public class SysTimersServiceImpl extends ServiceImpl<SysTimersMapper, SysTimers
 
         // 更新库中的状态
         LambdaUpdateWrapper<SysTimers> wrapper = new LambdaUpdateWrapper<>();
-        wrapper.set(SysTimers::getJobStatus, TimerJobStatusEnum.RUNNING.getCode())
-                .eq(SysTimers::getTimerId, sysTimersParam.getTimerId());
+        wrapper.set(SysTimers::getJobStatus, TimerJobStatusEnum.RUNNING.getCode()).eq(SysTimers::getTimerId, sysTimersParam.getTimerId());
         this.update(wrapper);
 
         // 添加定时任务调度
         SysTimers sysTimers = this.querySysTimers(sysTimersParam);
-        timerExeService.startTimer(String.valueOf(sysTimers.getTimerId()), sysTimers.getCron(), sysTimers.getActionClass());
+        timerExeService.startTimer(String.valueOf(sysTimers.getTimerId()), sysTimers.getCron(), sysTimers.getActionClass(), sysTimers.getParams());
     }
 
     @Transactional(rollbackFor = Exception.class)
@@ -137,8 +133,7 @@ public class SysTimersServiceImpl extends ServiceImpl<SysTimersMapper, SysTimers
 
         // 更新库中的状态
         LambdaUpdateWrapper<SysTimers> wrapper = new LambdaUpdateWrapper<>();
-        wrapper.set(SysTimers::getJobStatus, TimerJobStatusEnum.STOP.getCode())
-                .eq(SysTimers::getTimerId, sysTimersParam.getTimerId());
+        wrapper.set(SysTimers::getJobStatus, TimerJobStatusEnum.STOP.getCode()).eq(SysTimers::getTimerId, sysTimersParam.getTimerId());
         this.update(wrapper);
 
         // 关闭定时任务调度
