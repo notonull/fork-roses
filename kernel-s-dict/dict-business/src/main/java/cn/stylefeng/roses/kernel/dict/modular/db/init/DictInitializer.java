@@ -24,6 +24,7 @@
  */
 package cn.stylefeng.roses.kernel.dict.modular.db.init;
 
+import cn.hutool.core.util.StrUtil;
 import cn.stylefeng.roses.kernel.db.init.actuator.DbInitializer;
 import cn.stylefeng.roses.kernel.dict.modular.entity.SysDict;
 import org.springframework.stereotype.Component;
@@ -39,26 +40,75 @@ public class DictInitializer extends DbInitializer {
 
     @Override
     protected String getTableInitSql() {
-        return "CREATE TABLE `sys_dict`  (\n" +
-                "  `dict_id` bigint(20) NOT NULL COMMENT '字典id',\n" +
-                "  `dict_code` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '字典编码',\n" +
-                "  `dict_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '字典名称',\n" +
-                "  `dict_name_pinyin` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '字典名称首字母',\n" +
-                "  `dict_encode` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '字典编码',\n" +
-                "  `dict_type_code` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '字典类型的编码',\n" +
-                "  `dict_short_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '字典简称',\n" +
-                "  `dict_short_code` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '字典简称的编码',\n" +
-                "  `dict_parent_id` bigint(20) NOT NULL COMMENT '上级字典的id(如果没有上级字典id，则为-1)',\n" +
-                "  `status_flag` tinyint(4) NOT NULL COMMENT '状态：(1-启用,2-禁用),参考 StatusEnum',\n" +
-                "  `dict_sort` decimal(10, 2) NULL DEFAULT NULL COMMENT '排序，带小数点',\n" +
-                "  `dict_pids` varchar(1000) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '父id集合',\n" +
-                "  `del_flag` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'N' COMMENT '是否删除，Y-被删除，N-未删除',\n" +
-                "  `create_time` datetime(0) NULL DEFAULT NULL COMMENT '创建时间',\n" +
-                "  `create_user` bigint(20) NULL DEFAULT NULL COMMENT '创建用户id',\n" +
-                "  `update_time` datetime(0) NULL DEFAULT NULL COMMENT '修改时间',\n" +
-                "  `update_user` bigint(20) NULL DEFAULT NULL COMMENT '修改用户id',\n" +
-                "  PRIMARY KEY (`dict_id`) USING BTREE\n" +
-                ") ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '字典表' ROW_FORMAT = Dynamic;";
+        if (StrUtil.equals(getDbType(), POSTGRES)) {
+            return "CREATE TABLE IF NOT EXISTS \"sys_dict\" (\n" +
+                    "  \"dict_id\" int8 NOT NULL,\n" +
+                    "  \"dict_code\" varchar(255) COLLATE \"pg_catalog\".\"default\" NOT NULL,\n" +
+                    "  \"dict_name\" varchar(255) COLLATE \"pg_catalog\".\"default\" NOT NULL,\n" +
+                    "  \"dict_name_pinyin\" varchar(255) COLLATE \"pg_catalog\".\"default\",\n" +
+                    "  \"dict_encode\" varchar(255) COLLATE \"pg_catalog\".\"default\",\n" +
+                    "  \"dict_type_code\" varchar(255) COLLATE \"pg_catalog\".\"default\" NOT NULL,\n" +
+                    "  \"dict_short_name\" varchar(255) COLLATE \"pg_catalog\".\"default\",\n" +
+                    "  \"dict_short_code\" varchar(255) COLLATE \"pg_catalog\".\"default\",\n" +
+                    "  \"dict_parent_id\" int8 NOT NULL,\n" +
+                    "  \"status_flag\" int2 NOT NULL,\n" +
+                    "  \"dict_sort\" numeric(10,2),\n" +
+                    "  \"dict_pids\" varchar(1000) COLLATE \"pg_catalog\".\"default\" NOT NULL,\n" +
+                    "  \"del_flag\" char(1) COLLATE \"pg_catalog\".\"default\" NOT NULL,\n" +
+                    "  \"create_time\" timestamp(6),\n" +
+                    "  \"create_user\" int8,\n" +
+                    "  \"update_time\" timestamp(6),\n" +
+                    "  \"update_user\" int8\n" +
+                    ");";
+        } else {
+            return "CREATE TABLE `sys_dict`  (\n" +
+                    "  `dict_id` bigint(20) NOT NULL COMMENT '字典id',\n" +
+                    "  `dict_code` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '字典编码',\n" +
+                    "  `dict_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '字典名称',\n" +
+                    "  `dict_name_pinyin` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '字典名称首字母',\n" +
+                    "  `dict_encode` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '字典编码',\n" +
+                    "  `dict_type_code` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '字典类型的编码',\n" +
+                    "  `dict_short_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '字典简称',\n" +
+                    "  `dict_short_code` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '字典简称的编码',\n" +
+                    "  `dict_parent_id` bigint(20) NOT NULL COMMENT '上级字典的id(如果没有上级字典id，则为-1)',\n" +
+                    "  `status_flag` tinyint(4) NOT NULL COMMENT '状态：(1-启用,2-禁用),参考 StatusEnum',\n" +
+                    "  `dict_sort` decimal(10, 2) NULL DEFAULT NULL COMMENT '排序，带小数点',\n" +
+                    "  `dict_pids` varchar(1000) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '父id集合',\n" +
+                    "  `del_flag` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'N' COMMENT '是否删除，Y-被删除，N-未删除',\n" +
+                    "  `create_time` datetime(0) NULL DEFAULT NULL COMMENT '创建时间',\n" +
+                    "  `create_user` bigint(20) NULL DEFAULT NULL COMMENT '创建用户id',\n" +
+                    "  `update_time` datetime(0) NULL DEFAULT NULL COMMENT '修改时间',\n" +
+                    "  `update_user` bigint(20) NULL DEFAULT NULL COMMENT '修改用户id',\n" +
+                    "  PRIMARY KEY (`dict_id`) USING BTREE\n" +
+                    ") ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '字典表' ROW_FORMAT = Dynamic;";
+        }
+    }
+
+    /**
+     * 获取所有表名
+     *
+     * @author stylefeng
+     * @date 2018/7/29 22:49
+     */
+    @Override
+    protected String showTablesSql() {
+        if (StrUtil.equals(getDbType(), POSTGRES)) {
+            return "SELECT tablename FROM pg_catalog.pg_tables;";
+        } else {
+            return "SHOW TABLES";
+        }
+
+    }
+
+    @Override
+    protected String showColumnsSql() {
+        if (StrUtil.equals(getDbType(), POSTGRES)) {
+            return "SELECT column_name AS \"COLUMN_NAME\"\n" +
+                    "FROM information_schema.columns\n" +
+                    "WHERE table_name   = '" + this.getTableName() + "'";
+        } else {
+            return "SHOW COLUMNS FROM " + this.getTableName();
+        }
     }
 
     @Override
