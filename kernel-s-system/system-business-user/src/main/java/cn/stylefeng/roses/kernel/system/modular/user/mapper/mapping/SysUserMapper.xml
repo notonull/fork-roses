@@ -7,6 +7,7 @@
         select
         suser.user_id as userId,
         suser.account as account,
+        suser.user_type AS userType,
         suser.nick_name as nickName,
         suser.real_name as realName,
         suser.avatar as avatar,
@@ -47,6 +48,7 @@
         select
         suser.user_id as userId,
         suser.account as account,
+        suser.user_type AS userType,
         suser.nick_name as nickName,
         suser.real_name as realName,
         suser.avatar as avatar,

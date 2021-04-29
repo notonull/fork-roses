@@ -24,6 +24,7 @@
  */
 package cn.stylefeng.roses.kernel.system.modular.user.entity;
 
+import cn.hutool.core.util.StrUtil;
 import cn.stylefeng.roses.kernel.db.api.pojo.entity.BaseEntity;
 import com.alibaba.excel.annotation.ExcelProperty;
 import com.baomidou.mybatisplus.annotation.*;
@@ -31,6 +32,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.util.Date;
+import java.util.List;
 
 /**
  * 系统用户表
@@ -154,4 +156,15 @@ public class SysUser extends BaseEntity {
     @TableField(value = "del_flag", fill = FieldFill.INSERT)
     private String delFlag;
 
+
+    /**
+     * 用户类型(可多选：admin_user-管理端用户,wechat_user-微信用户,acs_user-考勤机用户)
+     */
+    @ExcelProperty(value = {"用户类型"}, index = 15)
+    @TableField("user_type")
+    private List<String> userType;
+
+    public String getUserType() {
+        return StrUtil.join(StrUtil.COMMA, userType);
+    }
 }

@@ -33,6 +33,9 @@ import cn.stylefeng.roses.kernel.scanner.api.annotation.ApiResource;
 import cn.stylefeng.roses.kernel.scanner.api.annotation.GetResource;
 import cn.stylefeng.roses.kernel.scanner.api.annotation.PostResource;
 import cn.stylefeng.roses.kernel.system.api.pojo.user.request.SysUserRequest;
+import cn.stylefeng.roses.kernel.system.modular.user.entity.SysUserGrantRole;
+import cn.stylefeng.roses.kernel.system.modular.user.entity.SysUserRole;
+import cn.stylefeng.roses.kernel.system.modular.user.service.SysUserGrantRoleService;
 import cn.stylefeng.roses.kernel.system.modular.user.service.SysUserRoleService;
 import cn.stylefeng.roses.kernel.system.modular.user.service.SysUserService;
 import org.springframework.validation.annotation.Validated;
@@ -41,7 +44,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletResponse;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 用户管理控制器
@@ -58,6 +63,9 @@ public class SysUserController {
 
     @Resource
     private SysUserRoleService sysUserRoleService;
+
+    @Resource
+    private SysUserGrantRoleService sysUserGrantRoleService;
 
     /**
      * 注册用户
@@ -247,7 +255,18 @@ public class SysUserController {
     @GetResource(name = "系统用户_获取用户的角色列表", path = "/sysUser/getUserRoles")
     public ResponseData ownRole(@Validated(SysUserRequest.detail.class) SysUserRequest sysUserRequest) {
         Long userId = sysUserRequest.getUserId();
-        return new SuccessResponseData(sysUserRoleService.findListByUserId(userId));
+
+        List<SysUserRole> userRoles = sysUserRoleService.findListByUserId(userId);
+        List<SysUserGrantRole> userGrantRoles = sysUserGrantRoleService.findListByUserId(userId);
+
+        Map<String, Object> result = new HashMap<String, Object>(2) {
+            {
+                put("userRoles", userRoles);
+                put("userGrantRoles", userGrantRoles);
+            }
+        };
+
+        return new SuccessResponseData(result);
     }
 
     /**

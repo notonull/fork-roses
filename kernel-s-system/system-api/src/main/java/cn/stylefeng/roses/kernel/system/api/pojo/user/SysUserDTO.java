@@ -24,8 +24,10 @@
  */
 package cn.stylefeng.roses.kernel.system.api.pojo.user;
 
+import cn.hutool.core.util.StrUtil;
 import lombok.Data;
 
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 
@@ -47,6 +49,11 @@ public class SysUserDTO {
      * 账号
      */
     private String account;
+
+    /**
+     * 用户类型
+     */
+    private List<String> userType;
 
     /**
      * 昵称
@@ -123,4 +130,7 @@ public class SysUserDTO {
      */
     private String superAdminFlag;
 
+    public void setUserType(String userType) {
+        this.userType = Arrays.asList(StrUtil.split(userType, StrUtil.COMMA));
+    }
 }

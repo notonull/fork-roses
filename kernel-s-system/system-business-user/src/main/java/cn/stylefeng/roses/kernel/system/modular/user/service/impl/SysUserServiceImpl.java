@@ -69,10 +69,7 @@ import cn.stylefeng.roses.kernel.system.modular.user.factory.OnlineUserCreateFac
 import cn.stylefeng.roses.kernel.system.modular.user.factory.SysUserCreateFactory;
 import cn.stylefeng.roses.kernel.system.modular.user.factory.UserLoginInfoFactory;
 import cn.stylefeng.roses.kernel.system.modular.user.mapper.SysUserMapper;
-import cn.stylefeng.roses.kernel.system.modular.user.service.SysUserDataScopeService;
-import cn.stylefeng.roses.kernel.system.modular.user.service.SysUserOrgService;
-import cn.stylefeng.roses.kernel.system.modular.user.service.SysUserRoleService;
-import cn.stylefeng.roses.kernel.system.modular.user.service.SysUserService;
+import cn.stylefeng.roses.kernel.system.modular.user.service.*;
 import com.alibaba.excel.support.ExcelTypeEnum;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
@@ -106,6 +103,9 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 
     @Resource
     private SysUserRoleService sysUserRoleService;
+
+    @Resource
+    private SysUserGrantRoleService sysUserGrantRoleService;
 
     @Resource
     private SysUserDataScopeService sysUserDataScopeService;
@@ -364,6 +364,8 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 
         // 给用户授权角色
         sysUserRoleService.assignRoles(sysUserRequest);
+        // 给用户可授权角色
+        sysUserGrantRoleService.assignRoles(sysUserRequest);
     }
 
     @Override
