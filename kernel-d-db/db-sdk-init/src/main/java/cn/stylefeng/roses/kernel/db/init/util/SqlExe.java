@@ -209,4 +209,24 @@ public class SqlExe {
         return delete(dataSource, sql, params);
     }
 
+    /**
+     * 获取当前连接的数据库类型(MySQL/PgSql/Oracle)
+     *
+     * @return
+     */
+    public static String getDatabaseType() {
+        DataSource dataSource = SpringUtil.getBean(DataSource.class);
+
+        Connection conn = null;
+        try {
+            conn = dataSource.getConnection();
+            return dataSource.getConnection().getMetaData().getDatabaseProductName();
+
+        } catch (SQLException e) {
+            log.error("获取数据库类型失败!", e);
+            return null;
+        } finally {
+            DbUtil.close(conn);
+        }
+    }
 }

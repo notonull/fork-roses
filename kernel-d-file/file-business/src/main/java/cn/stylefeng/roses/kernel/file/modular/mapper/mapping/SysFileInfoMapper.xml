@@ -36,11 +36,11 @@
             file.file_suffix       AS fileSuffix,
             file.file_size_info    AS fileSizeInfo,
             file.file_version      AS fileVersion,
-            user.real_name   AS createUserName,
+            su.real_name           AS createUserName,
             file.create_time       AS createTime,
             file.del_flag          AS delFlag
         FROM sys_file_info file
-        LEFT JOIN sys_user user ON user.user_id = file.create_user
+        LEFT JOIN sys_user su ON su.user_id = file.create_user
         <where>
             <if test="sysFileInfoRequest.fileOriginName != null and sysFileInfoRequest.fileOriginName != '' ">
                 AND file.file_origin_name LIKE CONCAT('%',#{sysFileInfoRequest.fileOriginName},'%')
