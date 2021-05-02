@@ -164,6 +164,12 @@ public class SysUser extends BaseEntity {
     @TableField("user_type")
     private List<String> userType;
 
+    /**
+     * 用户所属租户.
+     */
+    @TableField(exist = false)
+    private String tenant;
+
     public String getUserType() {
         return StrUtil.join(StrUtil.COMMA, userType);
     }

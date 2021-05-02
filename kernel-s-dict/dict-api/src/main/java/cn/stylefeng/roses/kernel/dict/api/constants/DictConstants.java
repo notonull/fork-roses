@@ -48,6 +48,11 @@ public interface DictConstants {
     Long DEFAULT_DICT_PARENT_ID = -1L;
 
     /**
+     * 角色类型
+     */
+    String ROLE_TYPE_DICT_TYPE_CODE = "role_type";
+
+    /**
      * 系统配置分组code
      */
     String CONFIG_GROUP_DICT_TYPE_CODE = "config_group";

@@ -25,8 +25,10 @@
 package cn.stylefeng.roses.kernel.system.modular.role.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.util.ObjectUtil;
+import cn.hutool.core.util.StrUtil;
 import cn.stylefeng.roses.kernel.auth.api.context.LoginContext;
 import cn.stylefeng.roses.kernel.auth.api.enums.DataScopeTypeEnum;
 import cn.stylefeng.roses.kernel.auth.api.exception.AuthException;
@@ -342,6 +344,31 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
         return sysRoleResponses;
     }
 
+    /**
+     * 获取所有未删除角色id
+     *
+     * @return 角色信息id集合
+     * @author fengshuonan
+     * @date 2020/11/21 9:17
+     */
+    @Override
+    public List<Long> getRoleIds(){
+        List<Long> roleIds = CollUtil.newArrayList();
+        LambdaQueryWrapper<SysRole> queryWrapper = new LambdaQueryWrapper<>();
+
+        // 只查询正常状态
+        queryWrapper.eq(SysRole::getStatusFlag, StatusEnum.ENABLE.getCode());
+
+        // 根据排序升序排列，序号越小越在前
+        queryWrapper.orderByAsc(SysRole::getRoleSort);
+
+        this.list(queryWrapper).forEach(sysRole -> {
+            roleIds.add(sysRole.getRoleId());
+        });
+
+        return roleIds;
+    }
+
     @Override
     public List<Long> getRoleDataScopes(List<Long> roleIds) {
         LambdaQueryWrapper<SysRoleDataScope> queryWrapper = new LambdaQueryWrapper<>();
@@ -450,6 +477,9 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
         if (ObjectUtil.isEmpty(sysRoleRequest)) {
             return queryWrapper;
         }
+
+        // 根据角色类型糊查询
+        queryWrapper.eq(ObjectUtil.isNotEmpty(sysRoleRequest.getRoleTypeCode()), SysRole::getRoleTypeCode, sysRoleRequest.getRoleTypeCode());
 
         // 根据名称模糊查询
         queryWrapper.like(ObjectUtil.isNotEmpty(sysRoleRequest.getRoleName()), SysRole::getRoleName, sysRoleRequest.getRoleName());

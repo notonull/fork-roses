@@ -97,7 +97,6 @@ public class SysUserGrantRoleServiceImpl extends ServiceImpl<SysUserGrantRoleMap
     }
 
     @Override
-
     public List<Long> findRoleIdsByUserId(Long userId) {
         UserGrantRoleRequest userRoleRequest = new UserGrantRoleRequest();
         userRoleRequest.setUserId(userId);

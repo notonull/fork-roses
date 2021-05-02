@@ -67,7 +67,8 @@ public class UserLoginInfoFactory {
                                                     DataScopeDTO dataScopeResponse,
                                                     SysUserOrgDTO userOrgInfo,
                                                     Set<String> resourceUrlsListByCodes,
-                                                    Set<String> roleButtonCodes) {
+                                                    Set<String> roleButtonCodes,
+                                                    List<Long> grantRoleIds) {
 
         UserLoginInfoDTO userLoginInfoDTO = new UserLoginInfoDTO();
 
@@ -81,7 +82,9 @@ public class UserLoginInfoFactory {
         // 填充用户账号，账号id，管理员类型
         loginUser.setAccount(sysUser.getAccount());
         loginUser.setUserId(sysUser.getUserId());
+        loginUser.setTenant(sysUser.getTenant());
         loginUser.setSuperAdmin(YesOrNotEnum.Y.getCode().equals(sysUser.getSuperAdminFlag()));
+        loginUser.setCanGrantRoleIds(grantRoleIds);
 
         // 填充用户基本信息
         SimpleUserInfo simpleUserInfo = new SimpleUserInfo();

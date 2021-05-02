@@ -25,6 +25,7 @@
 package cn.stylefeng.roses.kernel.system.modular.user.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.ObjectUtil;
@@ -39,6 +40,8 @@ import cn.stylefeng.roses.kernel.cache.api.CacheOperatorApi;
 import cn.stylefeng.roses.kernel.db.api.factory.PageFactory;
 import cn.stylefeng.roses.kernel.db.api.factory.PageResultFactory;
 import cn.stylefeng.roses.kernel.db.api.pojo.page.PageResult;
+import cn.stylefeng.roses.kernel.dsctn.api.context.CurrentDataSourceContext;
+import cn.stylefeng.roses.kernel.dsctn.context.DataSourceContext;
 import cn.stylefeng.roses.kernel.file.api.FileInfoApi;
 import cn.stylefeng.roses.kernel.file.api.constants.FileConstants;
 import cn.stylefeng.roses.kernel.office.api.OfficeExcelApi;
@@ -64,6 +67,7 @@ import cn.stylefeng.roses.kernel.system.api.pojo.user.request.SysUserRequest;
 import cn.stylefeng.roses.kernel.system.api.util.DataScopeUtil;
 import cn.stylefeng.roses.kernel.system.modular.user.entity.SysUser;
 import cn.stylefeng.roses.kernel.system.modular.user.entity.SysUserDataScope;
+import cn.stylefeng.roses.kernel.system.modular.user.entity.SysUserGrantRole;
 import cn.stylefeng.roses.kernel.system.modular.user.entity.SysUserRole;
 import cn.stylefeng.roses.kernel.system.modular.user.factory.OnlineUserCreateFactory;
 import cn.stylefeng.roses.kernel.system.modular.user.factory.SysUserCreateFactory;
@@ -81,10 +85,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletResponse;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Set;
+import javax.sql.DataSource;
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -454,19 +456,33 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         queryWrapper.eq(SysUser::getAccount, account);
         queryWrapper.ne(SysUser::getDelFlag, YesOrNotEnum.Y.getCode());
 
-        List<SysUser> list = this.list(queryWrapper);
+        //为适配多租户：当用户登录时去所有租户里面查询一遍,匹配到的第一个租户 直接返回 add by xiay@wisdomsh.net at 2021/05/02 20:37
+        Map<String, DataSource> dataSourceMap = DataSourceContext.getDataSources();
+        SysUser sysUser;
+        for (String dataSourceName : dataSourceMap.keySet()) {
+            CurrentDataSourceContext.setDataSourceName(dataSourceName);
 
-        // 用户不存在
-        if (list.isEmpty()) {
-            throw new SystemModularException(SysUserExceptionEnum.USER_NOT_EXIST, account);
+            List<SysUser> list = this.list(queryWrapper);
+
+            if (CollUtil.isEmpty(list)) {
+                continue;
+            }
+
+            // 同一租户账号存在多个
+            if (list.size() > 1) {
+                CurrentDataSourceContext.clearDataSourceName();
+                throw new SystemModularException(SysUserExceptionEnum.ACCOUNT_HAVE_MANY, account);
+            }
+
+            sysUser = list.get(0);
+            sysUser.setTenant(dataSourceName);
+
+            return sysUser;
         }
 
-        // 账号存在多个
-        if (list.size() > 1) {
-            throw new SystemModularException(SysUserExceptionEnum.ACCOUNT_HAVE_MANY, account);
-        }
-
-        return list.get(0);
+        //如果循环所有租户未找到直接抛出用户不存在异常
+        CurrentDataSourceContext.clearDataSourceName();
+        throw new SystemModularException(SysUserExceptionEnum.USER_NOT_EXIST, account);
     }
 
     @Override
@@ -563,8 +579,11 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         // 6. 获取用户的所有按钮code集合
         Set<String> roleButtonCodes = roleServiceApi.getRoleButtonCodes(roleIds);
 
-        // 7. 组装响应结果
-        return UserLoginInfoFactory.userLoginInfoDTO(sysUser, roleResponseList, dataScopeResponse, userOrgInfo, resourceUrlsListByCodes, roleButtonCodes);
+        // 7. 获取用户的可授权角色集合
+        List<Long> grantRoleIds = sysUserGrantRoleService.findRoleIdsByUserId(userId);
+
+        // 8. 组装响应结果
+        return UserLoginInfoFactory.userLoginInfoDTO(sysUser, roleResponseList, dataScopeResponse, userOrgInfo, resourceUrlsListByCodes, roleButtonCodes, grantRoleIds);
     }
 
     @Transactional(rollbackFor = Exception.class)
@@ -604,6 +623,24 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 
         List<SysUserRole> list = sysUserRoleService.list(queryWrapper);
         return list.stream().map(SysUserRole::getRoleId).collect(Collectors.toList());
+    }
+
+    /**
+     * 获取用户的可授权角色id集合
+     *
+     * @param userId 用户id
+     * @return 角色id集合
+     * @author majianguo
+     * @date 2020/11/5 下午3:57
+     */
+    @Override
+    public List<Long> getUserGrantRoleIdList(Long userId) {
+        LambdaQueryWrapper<SysUserGrantRole> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(SysUserGrantRole::getUserId, userId);
+        queryWrapper.select(SysUserGrantRole::getRoleId);
+
+        List<SysUserGrantRole> list = sysUserGrantRoleService.list(queryWrapper);
+        return list.stream().map(SysUserGrantRole::getRoleId).collect(Collectors.toList());
     }
 
     @Transactional(rollbackFor = Exception.class)
