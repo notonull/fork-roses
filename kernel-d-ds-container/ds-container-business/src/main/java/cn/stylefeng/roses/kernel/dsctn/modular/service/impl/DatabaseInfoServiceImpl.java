@@ -112,6 +112,32 @@ public class DatabaseInfoServiceImpl extends ServiceImpl<DatabaseInfoMapper, Dat
 
     @Override
     @Transactional(rollbackFor = Exception.class)
+    public void delByDbName(DatabaseInfoRequest databaseInfoRequest) {
+
+        DatabaseInfo databaseInfo = this.queryDatabaseInfoByDbName(databaseInfoRequest);
+
+        // 如果是租户数据库不能删除
+        if (databaseInfo.getDbName().startsWith(TENANT_DB_PREFIX)) {
+            throw new DatasourceContainerException(TENANT_DATASOURCE_CANT_DELETE);
+        }
+
+        // 不能删除主数据源
+        if (MASTER_DATASOURCE_NAME.equals(databaseInfo.getDbName())) {
+            throw new DatasourceContainerException(MASTER_DATASOURCE_CANT_DELETE);
+        }
+
+        // 删除库中的数据源记录
+        LambdaUpdateWrapper<DatabaseInfo> updateWrapper = new LambdaUpdateWrapper<>();
+        updateWrapper.set(DatabaseInfo::getDelFlag, YesOrNotEnum.Y.getCode());
+        updateWrapper.eq(DatabaseInfo::getDbId, databaseInfoRequest.getDbName());
+        this.update(updateWrapper);
+
+        // 删除容器中的数据源记录
+        DataSourceContext.removeDataSource(databaseInfo.getDbName());
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
     public void edit(DatabaseInfoRequest databaseInfoRequest) {
 
         DatabaseInfo databaseInfo = this.queryDatabaseInfoById(databaseInfoRequest);
@@ -244,6 +270,21 @@ public class DatabaseInfoServiceImpl extends ServiceImpl<DatabaseInfoMapper, Dat
      */
     private DatabaseInfo queryDatabaseInfoById(DatabaseInfoRequest databaseInfoRequest) {
         DatabaseInfo databaseInfo = this.getById(databaseInfoRequest.getDbId());
+        if (databaseInfo == null) {
+            throw new DatasourceContainerException(DATASOURCE_INFO_NOT_EXISTED, databaseInfoRequest.getDbId());
+        }
+        return databaseInfo;
+    }
+
+    /**
+     * 查询数据库信息通过数据库名称
+     *
+     * @author fengshuonan
+     * @date 2021/2/8 9:53
+     */
+    private DatabaseInfo queryDatabaseInfoByDbName(DatabaseInfoRequest databaseInfoRequest) {
+        LambdaQueryWrapper<DatabaseInfo> queryWrapper = createWrapper(databaseInfoRequest);
+        DatabaseInfo databaseInfo = this.getOne(queryWrapper);
         if (databaseInfo == null) {
             throw new DatasourceContainerException(DATASOURCE_INFO_NOT_EXISTED, databaseInfoRequest.getDbId());
         }
