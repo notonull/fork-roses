@@ -1673,7 +1673,8 @@ ALTER TABLE "sys_user_role"
 ALTER TABLE "sys_user_grant_role"
     ADD CONSTRAINT "sys_user_grant_role_pkey" PRIMARY KEY ("user_grant_role_id");
 
-
+ALTER TABLE "sys_database_info"
+    ADD CONSTRAINT "sys_database_info_pkey" PRIMARY KEY ("db_id");
 -- ----------------------------
 -- 初始化业务功能数据
 -- ----------------------------

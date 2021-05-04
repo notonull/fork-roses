@@ -42,12 +42,12 @@ public class CreateSchemaSql extends AbstractSql {
 
     @Override
     protected String sqlServer() {
-        return "CREATE SCHEMA IF NOT EXISTS ?";
+        return "";
     }
 
     @Override
     protected String pgSql() {
-        return "";
+        return "CREATE SCHEMA IF NOT EXISTS ?";
     }
 
     @Override
