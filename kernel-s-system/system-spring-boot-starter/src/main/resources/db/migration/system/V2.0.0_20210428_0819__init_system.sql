@@ -267,6 +267,9 @@ COMMENT ON COLUMN "hr_position"."update_time" IS '更新时间';
 COMMENT ON COLUMN "hr_position"."update_user" IS '更新人';
 COMMENT ON TABLE "hr_position" IS '职位信息';
 
+INSERT INTO "hr_position"
+VALUES (1339554696976781332, '职员', 'kfgcs', 1.00, 1, '', 'N', '2020-12-16 13:35:58', -1, NULL, NULL);
+
 -- ----------------------------
 -- Table structure for sys_app
 -- ----------------------------
@@ -1327,27 +1330,29 @@ VALUES (1355392385093332994, 'BTN_CANCEL', '按钮_取消', 'english', 'cancel',
 -- ----------------------------
 CREATE TABLE IF NOT EXISTS "sys_user"
 (
-    "user_id"          int8                                        NOT NULL,
-    "real_name"        varchar(100) COLLATE "pg_catalog"."default" NOT NULL,
+    "user_id"          int8                                         NOT NULL,
+    "real_name"        varchar(100) COLLATE "pg_catalog"."default"  NOT NULL,
     "nick_name"        varchar(50) COLLATE "pg_catalog"."default",
-    "account"          varchar(50) COLLATE "pg_catalog"."default"  NOT NULL,
-    "password"         varchar(100) COLLATE "pg_catalog"."default" NOT NULL,
+    "account"          varchar(50) COLLATE "pg_catalog"."default"   NOT NULL,
+    "password"         varchar(100) COLLATE "pg_catalog"."default"  NOT NULL,
     "avatar"           int8,
     "birthday"         date,
-    "sex"              char(1) COLLATE "pg_catalog"."default"      NOT NULL,
+    "sex"              char(1) COLLATE "pg_catalog"."default"       NOT NULL,
     "email"            varchar(50) COLLATE "pg_catalog"."default",
     "phone"            varchar(50) COLLATE "pg_catalog"."default",
     "tel"              varchar(50) COLLATE "pg_catalog"."default",
-    "super_admin_flag" char(1) COLLATE "pg_catalog"."default"      NOT NULL,
-    "status_flag"      int2                                        NOT NULL,
+    "id_number"        varchar(32) COLLATE "pg_catalog"."default",
+    "face_url"         varchar(100) COLLATE "pg_catalog"."default",
+    "super_admin_flag" char(1) COLLATE "pg_catalog"."default"       NOT NULL,
+    "status_flag"      int2                                         NOT NULL,
     "last_login_ip"    varchar(100) COLLATE "pg_catalog"."default",
     "last_login_time"  timestamp(6),
-    "del_flag"         char(1) COLLATE "pg_catalog"."default"      NOT NULL,
+    "del_flag"         char(1) COLLATE "pg_catalog"."default"       NOT NULL,
     "create_time"      timestamp(6),
     "create_user"      int8,
     "update_time"      timestamp(6),
     "update_user"      int8,
-    "user_type"        varchar(50) COLLATE "pg_catalog"."default"  NOT NULL DEFAULT 'admin_user'
+    "user_type"        varchar(50)[] COLLATE "pg_catalog"."default" NOT NULL DEFAULT '{admin_user}'
 )
 ;
 COMMENT ON COLUMN "sys_user"."user_id" IS '主键';
@@ -1361,6 +1366,8 @@ COMMENT ON COLUMN "sys_user"."sex" IS '性别：M-男，F-女';
 COMMENT ON COLUMN "sys_user"."email" IS '邮箱';
 COMMENT ON COLUMN "sys_user"."phone" IS '手机';
 COMMENT ON COLUMN "sys_user"."tel" IS '电话';
+COMMENT ON COLUMN "sys_user"."id_number" IS '身份证号';
+COMMENT ON COLUMN "sys_user"."face_url" IS '人脸图片URL';
 COMMENT ON COLUMN "sys_user"."super_admin_flag" IS '是否是超级管理员：Y-是，N-否';
 COMMENT ON COLUMN "sys_user"."status_flag" IS '状态：1-正常，2-冻结';
 COMMENT ON COLUMN "sys_user"."last_login_ip" IS '最后登陆IP';
@@ -1378,7 +1385,7 @@ COMMENT ON TABLE "sys_user" IS '系统用户';
 -- Records of sys_user
 -- ----------------------------
 INSERT INTO "sys_user"
-VALUES (1339550467939639299, '管理员', '超管', 'admin', '$2a$10$g1QFpiTRcxuz/vIKxbQlmeIvh0SA2rt1lr/Q2v3lua57pVaTTR5FW', 10000, '2020-12-01', 'M', 'sn93@qq.com', '', '123456', 'Y', 1, '127.0.0.1', '2021-04-25 10:57:19', 'N', '2020-12-17 20:40:31', -1, '2021-04-25 10:57:19', -1, 'admin_user');
+VALUES (1339550467939639299, '管理员', '超管', 'admin', '$2a$10$g1QFpiTRcxuz/vIKxbQlmeIvh0SA2rt1lr/Q2v3lua57pVaTTR5FW', 10000, '2020-12-01', 'M', 'sn93@qq.com', '', '123456', NULL, NULL, 'Y', 1, '127.0.0.1', '2021-04-25 10:57:19', 'N', '2020-12-17 20:40:31', -1, '2021-04-25 10:57:19', -1, '{admin_user}');
 
 -- ----------------------------
 -- Table structure for sys_user_data_scope

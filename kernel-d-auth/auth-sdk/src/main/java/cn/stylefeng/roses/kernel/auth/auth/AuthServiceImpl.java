@@ -156,10 +156,6 @@ public class AuthServiceImpl implements AuthServiceApi {
 
         // 2. 校验用户token是否正确，校验失败会抛出异常
         this.validateToken(token);
-
-        // 3.根据登录用户 租户名称切换租户
-        Map<String, Object> claims = JwtContext.me().getJwtPayloadClaims(token);
-        CurrentDataSourceContext.setDataSourceName(claims.get("tenant").toString());
     }
 
     /**

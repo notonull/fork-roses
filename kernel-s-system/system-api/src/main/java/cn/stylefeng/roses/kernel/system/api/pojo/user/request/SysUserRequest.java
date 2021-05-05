@@ -71,7 +71,7 @@ public class SysUserRequest extends BaseRequest {
      * 用户类型
      */
     @NotNull(message = "用户类型不能为空", groups = {add.class, edit.class, reg.class})
-    private List<String> userType;
+    private String[] userType;
 
     /**
      * 原密码

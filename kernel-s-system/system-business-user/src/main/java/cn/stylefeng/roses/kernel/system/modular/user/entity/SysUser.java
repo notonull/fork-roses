@@ -30,9 +30,10 @@ import com.alibaba.excel.annotation.ExcelProperty;
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import org.apache.ibatis.type.ArrayTypeHandler;
+import org.apache.ibatis.type.JdbcType;
 
 import java.util.Date;
-import java.util.List;
 
 /**
  * 系统用户表
@@ -42,7 +43,7 @@ import java.util.List;
  */
 @EqualsAndHashCode(callSuper = true)
 @Data
-@TableName("sys_user")
+@TableName(value = "sys_user", autoResultMap = true)
 public class SysUser extends BaseEntity {
 
     /**
@@ -161,16 +162,12 @@ public class SysUser extends BaseEntity {
      * 用户类型(可多选：admin_user-管理端用户,wechat_user-微信用户,acs_user-考勤机用户)
      */
     @ExcelProperty(value = {"用户类型"}, index = 15)
-    @TableField("user_type")
-    private List<String> userType;
+    @TableField(value = "user_type", typeHandler = ArrayTypeHandler.class, jdbcType = JdbcType.ARRAY)
+    private String[] userType;
 
     /**
      * 用户所属租户.
      */
     @TableField(exist = false)
     private String tenant;
-
-    public String getUserType() {
-        return StrUtil.join(StrUtil.COMMA, userType);
-    }
 }

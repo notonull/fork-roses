@@ -24,10 +24,8 @@
  */
 package cn.stylefeng.roses.kernel.system.api.pojo.user;
 
-import cn.hutool.core.util.StrUtil;
 import lombok.Data;
 
-import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 
@@ -53,7 +51,7 @@ public class SysUserDTO {
     /**
      * 用户类型
      */
-    private List<String> userType;
+    private String[] userType;
 
     /**
      * 昵称
@@ -101,6 +99,16 @@ public class SysUserDTO {
     private String tel;
 
     /**
+     * 身份证号
+     */
+    private String idNumber;
+
+    /**
+     * 人脸图片URL
+     */
+    private String faceUrl;
+
+    /**
      * 用户所属机构
      */
     private Long orgId;
@@ -129,8 +137,4 @@ public class SysUserDTO {
      * 是否是超级管理员，超级管理员可以拥有所有权限（Y-是，N-否）
      */
     private String superAdminFlag;
-
-    public void setUserType(String userType) {
-        this.userType = Arrays.asList(StrUtil.split(userType, StrUtil.COMMA));
-    }
 }
