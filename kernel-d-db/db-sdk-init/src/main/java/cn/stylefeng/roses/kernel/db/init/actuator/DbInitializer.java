@@ -58,6 +58,13 @@ public abstract class DbInitializer {
      */
     private Boolean fieldValidatorExceptionFlag = true;
 
+    /**
+     * 当前连接数据库类型
+     */
+    private String dbType;
+
+    public static final String POSTGRES = "PostgreSQL";
+
     public DbInitializer() {
 
     }
@@ -92,8 +99,8 @@ public abstract class DbInitializer {
      * @date 2018/7/30 上午10:24
      */
     private void initTable() {
-
         //校验参数
+        this.dbType = SqlExe.getDatabaseType();
         String tableName = this.getTableName();
         String tableInitSql = this.getTableInitSql();
         if (ObjectUtil.isEmpty(tableName) || ObjectUtil.isEmpty(tableInitSql)) {
@@ -103,7 +110,7 @@ public abstract class DbInitializer {
         }
 
         //列出数据库中所有的表
-        List<Map<String, Object>> tables = SqlExe.selectList("SHOW TABLES");
+        List<Map<String, Object>> tables = SqlExe.selectList(this.showTablesSql());
         boolean haveSmsTableFlag = false;
         for (Map<String, Object> tableInfo : tables) {
             if (tableInfo.containsValue(tableName.toUpperCase()) || tableInfo.containsValue(tableName.toLowerCase())) {
@@ -190,14 +197,20 @@ public abstract class DbInitializer {
     }
 
     /**
+     * 获取所有表名
+     *
+     * @author stylefeng
+     * @date 2018/7/29 22:49
+     */
+    protected abstract String showTablesSql();
+
+    /**
      * 获取表的字段
      *
      * @author stylefeng
      * @date 2018/7/29 22:49
      */
-    private String showColumnsSql() {
-        return "SHOW COLUMNS FROM " + this.getTableName();
-    }
+    protected abstract String showColumnsSql();
 
     /**
      * 获取表的初始化语句

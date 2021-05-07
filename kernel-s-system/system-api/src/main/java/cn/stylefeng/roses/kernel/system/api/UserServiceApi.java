@@ -83,6 +83,16 @@ public interface UserServiceApi {
     List<Long> getUserRoleIdList(Long userId);
 
     /**
+     * 获取用户的可授权角色id集合
+     *
+     * @param userId 用户id
+     * @return 角色id集合
+     * @author majianguo
+     * @date 2020/11/5 下午3:57
+     */
+    List<Long> getUserGrantRoleIdList(Long userId);
+
+    /**
      * 根据角色id删除对应的用户-角色表关联信息
      *
      * @param roleId 角色id

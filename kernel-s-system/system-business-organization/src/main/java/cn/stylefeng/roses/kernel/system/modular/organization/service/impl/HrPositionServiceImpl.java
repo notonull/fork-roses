@@ -35,6 +35,7 @@ import cn.stylefeng.roses.kernel.rule.enums.YesOrNotEnum;
 import cn.stylefeng.roses.kernel.system.api.UserOrgServiceApi;
 import cn.stylefeng.roses.kernel.system.api.exception.SystemModularException;
 import cn.stylefeng.roses.kernel.system.api.exception.enums.organization.PositionExceptionEnum;
+import cn.stylefeng.roses.kernel.system.api.pojo.organization.HrPositionDTO;
 import cn.stylefeng.roses.kernel.system.api.pojo.organization.HrPositionRequest;
 import cn.stylefeng.roses.kernel.system.modular.organization.entity.HrPosition;
 import cn.stylefeng.roses.kernel.system.modular.organization.mapper.HrPositionMapper;
@@ -100,8 +101,12 @@ public class HrPositionServiceImpl extends ServiceImpl<HrPositionMapper, HrPosit
     }
 
     @Override
-    public HrPosition detail(HrPositionRequest hrPositionRequest) {
-        return this.querySysPositionById(hrPositionRequest);
+    public HrPositionDTO detail(HrPositionRequest hrPositionRequest) {
+        HrPosition hrPosition = this.querySysPositionById(hrPositionRequest);
+        HrPositionDTO hrPositionDTO = new HrPositionDTO();
+        BeanUtil.copyProperties(hrPosition, hrPositionDTO);
+
+        return hrPositionDTO;
     }
 
     @Override

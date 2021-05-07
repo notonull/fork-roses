@@ -97,7 +97,6 @@ public class SysUserRoleServiceImpl extends ServiceImpl<SysUserRoleMapper, SysUs
     }
 
     @Override
-
     public List<Long> findRoleIdsByUserId(Long userId) {
         UserRoleRequest userRoleRequest = new UserRoleRequest();
         userRoleRequest.setUserId(userId);

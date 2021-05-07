@@ -80,16 +80,6 @@ public interface HrOrganizationService extends IService<HrOrganization>, Organiz
     void updateStatus(HrOrganizationRequest hrOrganizationRequest);
 
     /**
-     * 查看详情系统组织机构
-     *
-     * @param hrOrganizationRequest 组织机构请求参数
-     * @return 组织机构详情
-     * @author fengshuonan
-     * @date 2020/11/04 11:05
-     */
-    HrOrganization detail(HrOrganizationRequest hrOrganizationRequest);
-
-    /**
      * 分页查询系统组织机构
      *
      * @param hrOrganizationRequest 组织机构请求参数

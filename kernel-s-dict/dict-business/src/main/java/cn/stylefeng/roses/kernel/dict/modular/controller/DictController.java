@@ -145,6 +145,19 @@ public class DictController {
      * @author chenjinlong
      * @date 2021/1/25 11:47
      */
+    @GetResource(name = "获取角色类型字典列表", path = "/dict/getRoleTypePage", requiredPermission = false)
+    public ResponseData getRoleTypePage(DictRequest dictRequest) {
+        dictRequest.setDictTypeCode(DictConstants.ROLE_TYPE_DICT_TYPE_CODE);
+        PageResult<SysDict> page = this.dictService.findPage(dictRequest);
+        return new SuccessResponseData(page);
+    }
+
+    /**
+     * 获取系统配置分组字典列表(分页)（给系统配置界面，左侧获取配置的分类用）
+     *
+     * @author chenjinlong
+     * @date 2021/1/25 11:47
+     */
     @GetResource(name = "获取系统配置分组字典列表", path = "/dict/getConfigGroupPage", requiredPermission = false)
     public ResponseData getConfigGroupPage(DictRequest dictRequest) {
         dictRequest.setDictTypeCode(DictConstants.CONFIG_GROUP_DICT_TYPE_CODE);

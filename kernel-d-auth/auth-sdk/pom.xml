@@ -24,6 +24,13 @@
             <version>7.0.3</version>
         </dependency>
 
+        <!--多数据源api-->
+        <dependency>
+            <groupId>cn.stylefeng.roses</groupId>
+            <artifactId>ds-container-api</artifactId>
+            <version>7.0.3</version>
+        </dependency>
+
         <!--定时任务的api-->
         <!--用来自动清理过期的登录用户缓存-->
         <dependency>

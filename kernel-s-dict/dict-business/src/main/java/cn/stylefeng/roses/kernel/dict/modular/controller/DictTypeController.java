@@ -136,6 +136,19 @@ public class DictTypeController {
     }
 
     /**
+     * 获取角色类型字典类型详情
+     *
+     * @author fengshuonan
+     * @date 2021/1/13 11:25
+     */
+    @GetResource(name = "获取角色类型字典类型详情", path = "/dictType/getRoleDictTypeDetail", requiredPermission = false)
+    public ResponseData getRoleTypeDictTypeDetail(DictTypeRequest dictTypeRequest) {
+        dictTypeRequest.setDictTypeCode(DictConstants.ROLE_TYPE_DICT_TYPE_CODE);
+        SysDictType detail = this.dictTypeService.detail(dictTypeRequest);
+        return new SuccessResponseData(detail);
+    }
+
+    /**
      * 获取字典类型详情
      *
      * @author fengshuonan

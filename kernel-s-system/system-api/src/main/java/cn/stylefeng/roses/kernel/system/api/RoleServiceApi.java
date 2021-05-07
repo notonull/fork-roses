@@ -51,6 +51,15 @@ public interface RoleServiceApi {
     List<SysRoleDTO> getRolesByIds(List<Long> roleIds);
 
     /**
+     * 获取所有未删除角色id
+     *
+     * @return 角色信息id集合
+     * @author fengshuonan
+     * @date 2020/11/21 9:17
+     */
+    List<Long> getRoleIds();
+
+    /**
      * 获取角色对应的组织机构范围集合
      *
      * @param roleIds 角色id集合

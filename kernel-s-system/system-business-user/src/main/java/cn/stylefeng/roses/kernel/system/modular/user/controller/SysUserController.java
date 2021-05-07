@@ -24,15 +24,25 @@
  */
 package cn.stylefeng.roses.kernel.system.modular.user.controller;
 
+import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.collection.ListUtil;
 import cn.stylefeng.roses.kernel.auth.api.context.LoginContext;
 import cn.stylefeng.roses.kernel.auth.api.pojo.login.LoginUser;
+import cn.stylefeng.roses.kernel.dict.api.DictApi;
+import cn.stylefeng.roses.kernel.dict.api.constants.DictConstants;
+import cn.stylefeng.roses.kernel.rule.pojo.dict.SimpleDict;
 import cn.stylefeng.roses.kernel.rule.pojo.request.BaseRequest;
 import cn.stylefeng.roses.kernel.rule.pojo.response.ResponseData;
 import cn.stylefeng.roses.kernel.rule.pojo.response.SuccessResponseData;
 import cn.stylefeng.roses.kernel.scanner.api.annotation.ApiResource;
 import cn.stylefeng.roses.kernel.scanner.api.annotation.GetResource;
 import cn.stylefeng.roses.kernel.scanner.api.annotation.PostResource;
+import cn.stylefeng.roses.kernel.system.api.RoleServiceApi;
+import cn.stylefeng.roses.kernel.system.api.pojo.role.dto.SysOwnChildrenDTO;
+import cn.stylefeng.roses.kernel.system.api.pojo.role.dto.SysOwnRoleDTO;
+import cn.stylefeng.roses.kernel.system.api.pojo.role.dto.SysRoleDTO;
 import cn.stylefeng.roses.kernel.system.api.pojo.user.request.SysUserRequest;
+import cn.stylefeng.roses.kernel.system.modular.user.service.SysUserGrantRoleService;
 import cn.stylefeng.roses.kernel.system.modular.user.service.SysUserRoleService;
 import cn.stylefeng.roses.kernel.system.modular.user.service.SysUserService;
 import org.springframework.validation.annotation.Validated;
@@ -42,6 +52,9 @@ import org.springframework.web.bind.annotation.RestController;
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletResponse;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * 用户管理控制器
@@ -58,6 +71,15 @@ public class SysUserController {
 
     @Resource
     private SysUserRoleService sysUserRoleService;
+
+    @Resource
+    private RoleServiceApi roleServiceApi;
+
+    @Resource
+    private DictApi dictApi;
+
+    @Resource
+    private SysUserGrantRoleService sysUserGrantRoleService;
 
     /**
      * 注册用户
@@ -247,7 +269,49 @@ public class SysUserController {
     @GetResource(name = "系统用户_获取用户的角色列表", path = "/sysUser/getUserRoles")
     public ResponseData ownRole(@Validated(SysUserRequest.detail.class) SysUserRequest sysUserRequest) {
         Long userId = sysUserRequest.getUserId();
-        return new SuccessResponseData(sysUserRoleService.findListByUserId(userId));
+
+        LoginUser loginUser = LoginContext.me().getLoginUser();
+        List<Long> loginUserGrantRoleIds;
+
+        //如果当前登录用户是超级管理员,则具备所有可授权角色
+        if (loginUser.getSuperAdmin()) {
+            loginUserGrantRoleIds = roleServiceApi.getRoleIds();
+        } else {
+            loginUserGrantRoleIds = loginUser.getCanGrantRoleIds();
+        }
+
+        //获取所有的去重交集,方便判断前端选中
+        List<Long> userRoleIds = sysUserRoleService.findRoleIdsByUserId(userId);
+        List<Long> grantRoleIds = sysUserGrantRoleService.findRoleIdsByUserId(userId);
+        Set<Long> unionRoleSetIds = CollUtil.unionDistinct(loginUserGrantRoleIds, userRoleIds, grantRoleIds);
+        List<Long> unionRoleListIds = ListUtil.toList(unionRoleSetIds);
+
+        List<SysRoleDTO> roleDTOS = roleServiceApi.getRolesByIds(unionRoleListIds);
+
+        List<SysOwnRoleDTO> ownRoleDTOs = CollUtil.newArrayList();
+
+        Map<String, List<SysRoleDTO>> groupedRoleDTOs = roleDTOS.stream().collect(Collectors.groupingBy(SysRoleDTO::getRoleTypeCode));
+        groupedRoleDTOs.forEach((key, list) -> {
+            SysOwnRoleDTO ownRoleDTO = new SysOwnRoleDTO();
+
+            ownRoleDTO.setRoleTypeCode(key);
+            ownRoleDTO.setRoleTypeName(dictApi.getDictName(DictConstants.ROLE_TYPE_DICT_TYPE_CODE, key));
+            List<SysOwnChildrenDTO> ownChildrenDTOs = CollUtil.newArrayList();
+            list.forEach(roleDTO -> {
+                SysOwnChildrenDTO childrenDTO = new SysOwnChildrenDTO();
+                childrenDTO.setRoleId(roleDTO.getRoleId());
+                childrenDTO.setRoleName(roleDTO.getRoleName());
+                childrenDTO.setRoleChecked(userRoleIds.contains(roleDTO.getRoleId()) ? true : false);
+                childrenDTO.setGrantRoleChecked(grantRoleIds.contains(roleDTO.getRoleId()) ? true : false);
+                childrenDTO.setDisabled(!loginUserGrantRoleIds.contains(roleDTO.getRoleId()) ? true : false);
+
+                ownChildrenDTOs.add(childrenDTO);
+            });
+            ownRoleDTO.setRoleChildren(ownChildrenDTOs);
+            ownRoleDTOs.add(ownRoleDTO);
+        });
+
+        return new SuccessResponseData(ownRoleDTOs);
     }
 
     /**

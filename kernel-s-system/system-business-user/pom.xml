@@ -31,6 +31,13 @@
             <version>7.0.3</version>
         </dependency>
 
+        <!--dict模块的api-->
+        <dependency>
+            <groupId>cn.stylefeng.roses</groupId>
+            <artifactId>dict-api</artifactId>
+            <version>7.0.3</version>
+        </dependency>
+
         <!--office模块api-->
         <dependency>
             <groupId>cn.stylefeng.roses</groupId>
@@ -96,6 +103,13 @@
             <artifactId>cache-sdk-redis</artifactId>
             <version>7.0.3</version>
             <optional>true</optional>
+        </dependency>
+
+        <!--多数据源操作sdk-->
+        <dependency>
+            <groupId>cn.stylefeng.roses</groupId>
+            <artifactId>ds-container-sdk</artifactId>
+            <version>7.0.3</version>
         </dependency>
 
         <!--数据库sdk-->

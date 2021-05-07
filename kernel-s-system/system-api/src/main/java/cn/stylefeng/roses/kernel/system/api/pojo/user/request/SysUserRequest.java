@@ -68,6 +68,12 @@ public class SysUserRequest extends BaseRequest {
     private String account;
 
     /**
+     * 用户类型
+     */
+    @NotNull(message = "用户类型不能为空", groups = {add.class, edit.class, reg.class})
+    private String[] userType;
+
+    /**
      * 原密码
      */
     @NotBlank(message = "原密码不能为空", groups = {updatePwd.class, reg.class})
@@ -129,6 +135,12 @@ public class SysUserRequest extends BaseRequest {
      */
     @NotNull(message = "授权角色不能为空", groups = {grantRole.class})
     private List<Long> grantRoleIdList;
+
+    /**
+     * 授权角色，角色id集合
+     */
+    @NotNull(message = "可授权角色不能为空", groups = {grantRole.class})
+    private List<Long> canGrantRoleIdList;
 
     /**
      * 授权数据范围，组织机构id集合

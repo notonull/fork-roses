@@ -73,6 +73,11 @@ public class LoginUser implements Serializable {
     private List<SimpleRoleInfo> simpleRoleInfoList;
 
     /**
+     * 用户可授权角色清单
+     */
+    private List<Long> canGrantRoleIds;
+
+    /**
      * 公司/组织id
      */
     private Long organizationId;
@@ -118,6 +123,11 @@ public class LoginUser implements Serializable {
      * 用户的ws-url
      */
     private String wsUrl;
+
+    /**
+     * 用户所属租户.
+     */
+    private String tenant;
 
     /**
      * 当前用户语种的标识，例如：chinese，english

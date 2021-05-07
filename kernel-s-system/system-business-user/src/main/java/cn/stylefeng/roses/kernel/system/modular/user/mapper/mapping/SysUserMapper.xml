@@ -2,11 +2,34 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="cn.stylefeng.roses.kernel.system.modular.user.mapper.SysUserMapper">
 
+    <resultMap id="sysUserResultMap" type="cn.stylefeng.roses.kernel.system.api.pojo.user.SysUserDTO">
+        <result column="userId" property="userId"/>
+        <result column="account" property="account"/>
+        <result column="userType" property="userType" jdbcType="ARRAY" typeHandler="org.apache.ibatis.type.ArrayTypeHandler"/>
+        <result column="nickName" property="nickName"/>
+        <result column="realName" property="realName"/>
+        <result column="avatar" property="avatar"/>
+        <result column="birthday" property="birthday"/>
+        <result column="sex" property="sex"/>
+        <result column="email" property="email"/>
+        <result column="phone" property="phone"/>
+        <result column="password" property="password"/>
+        <result column="tel" property="tel"/>
+        <result column="idNumber" property="idNumber"/>
+        <result column="faceUrl" property="faceUrl"/>
+        <result column="orgId" property="orgId"/>
+        <result column="positionId" property="positionId"/>
+        <result column="positionName" property="positionName"/>
+        <result column="statusFlag" property="statusFlag"/>
+        <result column="grantRoleNames" property="grantRoleNames"/>
+    </resultMap>
+
     <!--获取用户分页列表-->
-    <select id="findUserPage" resultType="cn.stylefeng.roses.kernel.system.api.pojo.user.SysUserDTO">
+    <select id="findUserPage" resultMap="sysUserResultMap">
         select
         suser.user_id as userId,
         suser.account as account,
+        suser.user_type as userType,
         suser.nick_name as nickName,
         suser.real_name as realName,
         suser.avatar as avatar,
@@ -15,6 +38,8 @@
         suser.email as email,
         suser.phone as phone,
         suser.tel as tel,
+        suser.id_number as idNumber,
+        suser.face_url as faceUrl,
         suser.status_flag as statusFlag,
         suorg.org_id as orgId,
         suorg.position_id as positionId,
@@ -43,10 +68,11 @@
     </select>
 
     <!--获取用户列表-->
-    <select id="findUserList" resultType="cn.stylefeng.roses.kernel.system.api.pojo.user.SysUserDTO">
+    <select id="findUserList" resultMap="sysUserResultMap">
         select
         suser.user_id as userId,
         suser.account as account,
+        suser.user_type AS userType,
         suser.nick_name as nickName,
         suser.real_name as realName,
         suser.avatar as avatar,
@@ -55,6 +81,8 @@
         suser.email as email,
         suser.phone as phone,
         suser.tel as tel,
+        suser.id_number as idNumber,
+        suser.face_url as faceUrl,
         suser.status_flag as statusFlag,
         suorg.org_id as orgId,
         suorg.position_id as positionId,

@@ -49,6 +49,11 @@ public class DefaultJwtPayload {
     private String account;
 
     /**
+     * 所属租户.
+     */
+    private String tenant;
+
+    /**
      * 唯一表示id, 用于缓存登录用户的唯一凭证
      */
     private String uuid;
@@ -71,9 +76,10 @@ public class DefaultJwtPayload {
     public DefaultJwtPayload() {
     }
 
-    public DefaultJwtPayload(Long userId, String account, boolean rememberMe) {
+    public DefaultJwtPayload(Long userId, String account, String tenant, boolean rememberMe) {
         this.userId = userId;
         this.account = account;
+        this.tenant = tenant;
         this.uuid = IdUtil.fastUUID();
         this.rememberMe = rememberMe;
     }
