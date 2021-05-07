@@ -25,6 +25,7 @@
 package cn.stylefeng.roses.kernel.system.api;
 
 import cn.stylefeng.roses.kernel.system.api.pojo.organization.HrOrganizationDTO;
+import cn.stylefeng.roses.kernel.system.api.pojo.organization.HrOrganizationRequest;
 
 import java.util.List;
 
@@ -44,5 +45,25 @@ public interface OrganizationServiceApi {
      * @date 2021/1/15 10:41
      */
     List<HrOrganizationDTO> orgList();
+
+    /**
+     * 通过父节点id查询系统组织机构
+     *
+     * @return 组织机构列表
+     * @author liuhanqing
+     * @date 2021/1/15 10:41
+     */
+    List<HrOrganizationDTO> listOrganizationByPid(Long pid);
+
+
+    /**
+     * 查看详情系统组织机构
+     *
+     * @param hrOrganizationRequest 组织机构请求参数
+     * @return 组织机构详情
+     * @author fengshuonan
+     * @date 2020/11/04 11:05
+     */
+    HrOrganizationDTO detail(HrOrganizationRequest hrOrganizationRequest);
 
 }

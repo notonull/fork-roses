@@ -42,6 +42,7 @@ import cn.stylefeng.roses.kernel.rule.enums.StatusEnum;
 import cn.stylefeng.roses.kernel.rule.enums.YesOrNotEnum;
 import cn.stylefeng.roses.kernel.rule.tree.factory.DefaultTreeBuildFactory;
 import cn.stylefeng.roses.kernel.rule.tree.ztree.ZTreeNode;
+import cn.stylefeng.roses.kernel.rule.util.CopyUtil;
 import cn.stylefeng.roses.kernel.system.api.RoleDataScopeServiceApi;
 import cn.stylefeng.roses.kernel.system.api.RoleServiceApi;
 import cn.stylefeng.roses.kernel.system.api.UserOrgServiceApi;
@@ -170,8 +171,12 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
     }
 
     @Override
-    public HrOrganization detail(HrOrganizationRequest hrOrganizationRequest) {
-        return this.getOne(this.createWrapper(hrOrganizationRequest), false);
+    public HrOrganizationDTO detail(HrOrganizationRequest hrOrganizationRequest) {
+        HrOrganization hrOrganization = this.getOne(this.createWrapper(hrOrganizationRequest), false);
+        HrOrganizationDTO hrOrganizationDTO = new HrOrganizationDTO();
+        BeanUtil.copyProperties(hrOrganization, hrOrganizationDTO);
+
+        return hrOrganizationDTO;
     }
 
     @Override
@@ -283,6 +288,23 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
             }
         }
         return allLevelParentIds;
+    }
+
+
+    /**
+     * 通过父节点id查询系统组织机构
+     *
+     * @return 组织机构列表
+     * @author liuhanqing
+     * @date 2021/1/15 10:41
+     */
+    @Override
+    public List<HrOrganizationDTO> listOrganizationByPid(Long pid) {
+        LambdaQueryWrapper<HrOrganization> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(HrOrganization::getOrgParentId, pid);
+        List<HrOrganization> hrOrganizationList = this.list(queryWrapper);
+
+        return CopyUtil.copyList(hrOrganizationList, HrOrganizationDTO.class);
     }
 
     @Override
