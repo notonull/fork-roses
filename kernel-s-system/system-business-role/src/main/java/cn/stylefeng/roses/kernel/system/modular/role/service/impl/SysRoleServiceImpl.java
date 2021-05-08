@@ -28,7 +28,6 @@ import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.util.ObjectUtil;
-import cn.hutool.core.util.StrUtil;
 import cn.stylefeng.roses.kernel.auth.api.context.LoginContext;
 import cn.stylefeng.roses.kernel.auth.api.enums.DataScopeTypeEnum;
 import cn.stylefeng.roses.kernel.auth.api.exception.AuthException;
@@ -42,13 +41,11 @@ import cn.stylefeng.roses.kernel.rule.enums.StatusEnum;
 import cn.stylefeng.roses.kernel.rule.enums.YesOrNotEnum;
 import cn.stylefeng.roses.kernel.rule.exception.base.ServiceException;
 import cn.stylefeng.roses.kernel.rule.pojo.dict.SimpleDict;
+import cn.stylefeng.roses.kernel.rule.util.CopyUtil;
 import cn.stylefeng.roses.kernel.system.api.UserServiceApi;
 import cn.stylefeng.roses.kernel.system.api.constants.SystemConstants;
 import cn.stylefeng.roses.kernel.system.api.exception.SystemModularException;
 import cn.stylefeng.roses.kernel.system.api.exception.enums.role.SysRoleExceptionEnum;
-import cn.stylefeng.roses.kernel.system.modular.role.entity.*;
-import cn.stylefeng.roses.kernel.system.modular.role.mapper.SysRoleMapper;
-import cn.stylefeng.roses.kernel.system.modular.role.service.*;
 import cn.stylefeng.roses.kernel.system.api.pojo.role.dto.SysRoleDTO;
 import cn.stylefeng.roses.kernel.system.api.pojo.role.dto.SysRoleMenuButtonDTO;
 import cn.stylefeng.roses.kernel.system.api.pojo.role.dto.SysRoleMenuDTO;
@@ -56,6 +53,9 @@ import cn.stylefeng.roses.kernel.system.api.pojo.role.dto.SysRoleResourceDTO;
 import cn.stylefeng.roses.kernel.system.api.pojo.role.request.SysRoleMenuButtonRequest;
 import cn.stylefeng.roses.kernel.system.api.pojo.role.request.SysRoleRequest;
 import cn.stylefeng.roses.kernel.system.api.util.DataScopeUtil;
+import cn.stylefeng.roses.kernel.system.modular.role.entity.*;
+import cn.stylefeng.roses.kernel.system.modular.role.mapper.SysRoleMapper;
+import cn.stylefeng.roses.kernel.system.modular.role.service.*;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -321,6 +321,23 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
         return sysRoleDataScopeService.getRoleDataScopeIdList(CollectionUtil.newArrayList(sysRole.getRoleId()));
     }
 
+    /**
+     * 通过对应条件获取角色
+     *
+     * @param sysRoleRequest 对应条件
+     * @return 执行角色
+     */
+    @Override
+    public SysRoleDTO getRoleByRoleRequest(SysRoleRequest sysRoleRequest) {
+        LambdaQueryWrapper<SysRole> wrapper = this.createWrapper(sysRoleRequest);
+        SysRole sysRole = this.getOne(wrapper);
+
+        SysRoleDTO sysRoleDTO = new SysRoleDTO();
+        BeanUtil.copyProperties(sysRole, sysRoleDTO);
+
+        return sysRoleDTO;
+    }
+
     @Override
     public List<SysRoleDTO> getRolesByIds(List<Long> roleIds) {
 
@@ -344,6 +361,24 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
         return sysRoleResponses;
     }
 
+
+    /**
+     * 获取角色，通过传递角色编码列表
+     *
+     * @param roleCodes 角色编码列表
+     * @return 角色信息列表
+     * @author fengshuonan
+     * @date 2020/11/21 9:17
+     */
+    @Override
+    public List<SysRoleDTO> getRolesByRoleCodes(String[] roleCodes) {
+        LambdaQueryWrapper<SysRole> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.in(SysRole::getRoleCode, roleCodes);
+        List<SysRole> sysRoles = this.list(queryWrapper);
+
+        return CopyUtil.copyList(sysRoles, SysRoleDTO.class);
+    }
+
     /**
      * 获取所有未删除角色id
      *
@@ -352,7 +387,7 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
      * @date 2020/11/21 9:17
      */
     @Override
-    public List<Long> getRoleIds(){
+    public List<Long> getRoleIds() {
         List<Long> roleIds = CollUtil.newArrayList();
         LambdaQueryWrapper<SysRole> queryWrapper = new LambdaQueryWrapper<>();
 

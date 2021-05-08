@@ -51,8 +51,6 @@ public class FlywayInitListener implements ApplicationListener<ApplicationContex
 
     @Override
     public void onApplicationEvent(ApplicationContextInitializedEvent applicationEnvironmentPreparedEvent) {
-
-
         ConfigurableEnvironment environment = applicationEnvironmentPreparedEvent.getApplicationContext().getEnvironment();
 
         // 获取数据库连接配置
@@ -90,7 +88,7 @@ public class FlywayInitListener implements ApplicationListener<ApplicationContex
         }
 
         // 如果未设置flyway路径，则设置为默认flyway路径
-        if (StrUtil.isBlank(locations)) {
+        if (StrUtil.isEmpty(locations)) {
             locations = FLYWAY_LOCATIONS;
         }
 
@@ -100,7 +98,7 @@ public class FlywayInitListener implements ApplicationListener<ApplicationContex
             outOfOrder = Boolean.parseBoolean(outOfOrderStr);
         }
 
-        DriverManagerDataSource dmDataSource = null;
+        DriverManagerDataSource dmDataSource;
         try {
             assert dataSourceUrl != null;
             // 手动创建数据源
@@ -115,7 +113,7 @@ public class FlywayInitListener implements ApplicationListener<ApplicationContex
                     .dataSource(dmDataSource)
 
                     // 迁移脚本的位置
-                    .locations(locations)
+                    .locations(StrUtil.split(locations, StrUtil.COMMA))
 
                     // 当迁移时发现目标schema非空，而且带有没有元数据的表时，是否自动执行基准迁移
                     .baselineOnMigrate(baselineOnMigrate)

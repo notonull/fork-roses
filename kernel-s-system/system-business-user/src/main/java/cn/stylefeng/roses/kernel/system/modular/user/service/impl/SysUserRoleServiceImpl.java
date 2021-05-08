@@ -27,11 +27,13 @@ package cn.stylefeng.roses.kernel.system.modular.user.service.impl;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ObjectUtil;
+import cn.stylefeng.roses.kernel.rule.util.CopyUtil;
+import cn.stylefeng.roses.kernel.system.api.pojo.user.SysUserRoleDTO;
+import cn.stylefeng.roses.kernel.system.api.pojo.user.request.SysUserRequest;
+import cn.stylefeng.roses.kernel.system.api.pojo.user.request.UserRoleRequest;
 import cn.stylefeng.roses.kernel.system.modular.user.entity.SysUserRole;
 import cn.stylefeng.roses.kernel.system.modular.user.mapper.SysUserRoleMapper;
 import cn.stylefeng.roses.kernel.system.modular.user.service.SysUserRoleService;
-import cn.stylefeng.roses.kernel.system.api.pojo.user.request.SysUserRequest;
-import cn.stylefeng.roses.kernel.system.api.pojo.user.request.UserRoleRequest;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
@@ -90,10 +92,12 @@ public class SysUserRoleServiceImpl extends ServiceImpl<SysUserRoleMapper, SysUs
     }
 
     @Override
-    public List<SysUserRole> findListByUserId(Long userId) {
+    public List<SysUserRoleDTO> findListByUserId(Long userId) {
         UserRoleRequest userRoleRequest = new UserRoleRequest();
         userRoleRequest.setUserId(userId);
-        return this.findList(userRoleRequest);
+        List<SysUserRole> userRoleList = this.findList(userRoleRequest);
+
+        return CopyUtil.copyList(userRoleList, SysUserRoleDTO.class);
     }
 
     @Override
@@ -104,6 +108,39 @@ public class SysUserRoleServiceImpl extends ServiceImpl<SysUserRoleMapper, SysUs
         return sysUserRoleList.stream().map(SysUserRole::getRoleId).collect(Collectors.toList());
     }
 
+    /**
+     * 根据roleId查询用户集合
+     *
+     * @param roleId 橘色id
+     * @return 用户集合
+     * @author chenjinlong
+     * @date 2021/2/3 15:09
+     */
+    @Override
+    public List<Long> findUserIdsByRoleId(Long roleId) {
+        UserRoleRequest userRoleRequest = new UserRoleRequest();
+        userRoleRequest.setRoleId(roleId);
+        List<SysUserRole> sysUserRoleList = this.findList(userRoleRequest);
+        return sysUserRoleList.stream().map(SysUserRole::getUserId).collect(Collectors.toList());
+    }
+
+
+    /**
+     * 根据roleIds查询用户集合
+     *
+     * @param roleIds 角色id
+     * @return 用户集合
+     * @author chenjinlong
+     * @date 2021/2/3 15:09
+     */
+    @Override
+    public List<Long> findUserIdsByRoleIds(List<Long> roleIds) {
+        LambdaQueryWrapper<SysUserRole> wrapper = new LambdaQueryWrapper<>();
+        wrapper.in(ObjectUtil.isNotNull(roleIds), SysUserRole::getRoleId, roleIds);
+        List<SysUserRole> userRoles = this.list(wrapper);
+
+        return userRoles.stream().map(userRole -> userRole.getUserId()).collect(Collectors.toList());
+    }
 
     @Override
     @Transactional(rollbackFor = Exception.class)

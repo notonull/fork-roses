@@ -28,6 +28,7 @@ import cn.stylefeng.roses.kernel.system.api.pojo.role.dto.SysRoleDTO;
 import cn.stylefeng.roses.kernel.system.api.pojo.role.dto.SysRoleMenuButtonDTO;
 import cn.stylefeng.roses.kernel.system.api.pojo.role.dto.SysRoleMenuDTO;
 import cn.stylefeng.roses.kernel.system.api.pojo.role.dto.SysRoleResourceDTO;
+import cn.stylefeng.roses.kernel.system.api.pojo.role.request.SysRoleRequest;
 
 import java.util.List;
 import java.util.Set;
@@ -49,6 +50,24 @@ public interface RoleServiceApi {
      * @date 2020/11/21 9:17
      */
     List<SysRoleDTO> getRolesByIds(List<Long> roleIds);
+
+    /**
+     * 获取角色，通过传递角色编码列表
+     *
+     * @param roleCodes 角色编码列表
+     * @return 角色信息列表
+     * @author fengshuonan
+     * @date 2020/11/21 9:17
+     */
+    List<SysRoleDTO> getRolesByRoleCodes(String[] roleCodes);
+
+    /**
+     * 通过对应条件获取角色
+     *
+     * @param sysRoleRequest 对应条件
+     * @return 执行角色
+     */
+    SysRoleDTO getRoleByRoleRequest(SysRoleRequest sysRoleRequest);
 
     /**
      * 获取所有未删除角色id

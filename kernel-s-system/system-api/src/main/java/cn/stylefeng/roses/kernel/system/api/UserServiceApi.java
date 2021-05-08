@@ -129,6 +129,16 @@ public interface UserServiceApi {
     SysUserDTO getUserInfoByUserId(Long userId);
 
     /**
+     * 根据相应条件获取用户信息
+     *
+     * @param sysUserRequest 相应条件
+     * @return 用户信息
+     * @author majianguo
+     * @date 2021/1/9 19:00
+     */
+    SysUserDTO getUserInfoByUserRequest(SysUserRequest sysUserRequest);
+
+    /**
      * 查询全部用户ID(剔除管理员，和不允许登录)
      *
      * @param sysUserRequest 查询参数
@@ -147,5 +157,13 @@ public interface UserServiceApi {
      * @date 2021/1/4 22:55
      */
     Boolean userExist(Long userId);
+
+    /**
+     * 通过角色编码获取对应用户集合。
+     *
+     * @param roleCodes 角色编码
+     * @return 用户信息集合
+     */
+    List<Long> listUserIdsByRoleCode(String[] roleCodes);
 
 }

@@ -24,9 +24,10 @@
  */
 package cn.stylefeng.roses.kernel.system.modular.user.service;
 
-import cn.stylefeng.roses.kernel.system.modular.user.entity.SysUserRole;
+import cn.stylefeng.roses.kernel.system.api.UserRoleServiceApi;
 import cn.stylefeng.roses.kernel.system.api.pojo.user.request.SysUserRequest;
 import cn.stylefeng.roses.kernel.system.api.pojo.user.request.UserRoleRequest;
+import cn.stylefeng.roses.kernel.system.modular.user.entity.SysUserRole;
 import com.baomidou.mybatisplus.extension.service.IService;
 
 import java.util.List;
@@ -37,7 +38,7 @@ import java.util.List;
  * @author chenjinlong
  * @date 2021/2/3 15:23
  */
-public interface SysUserRoleService extends IService<SysUserRole> {
+public interface SysUserRoleService extends IService<SysUserRole>, UserRoleServiceApi {
 
 
     /**
@@ -93,26 +94,6 @@ public interface SysUserRoleService extends IService<SysUserRole> {
      * @date 2021/1/26 12:52
      */
     List<SysUserRole> findList(UserRoleRequest userRoleRequest);
-
-    /**
-     * 根据userId查询列表
-     *
-     * @param userId 用户id
-     * @return
-     * @author chenjinlong
-     * @date 2021/2/3 15:06
-     */
-    List<SysUserRole> findListByUserId(Long userId);
-
-    /**
-     * 根据userId查询角色集合
-     *
-     * @param userId 用户id
-     * @return 用户角色集合
-     * @author chenjinlong
-     * @date 2021/2/3 15:09
-     */
-    List<Long> findRoleIdsByUserId(Long userId);
 
     /**
      * 角色分配

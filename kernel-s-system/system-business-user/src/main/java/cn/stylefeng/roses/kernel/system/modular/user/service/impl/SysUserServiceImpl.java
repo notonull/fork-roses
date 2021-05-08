@@ -706,6 +706,38 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         return null;
     }
 
+    /**
+     * 根据用户手机以及用户类型获取用户信息.
+     *
+     * @param sysUserRequest 请求条件
+     * @author majianguo
+     * @date 2021/1/9 19:00
+     */
+    @Override
+    public SysUserDTO getUserInfoByUserRequest(SysUserRequest sysUserRequest) {
+        LambdaQueryWrapper<SysUser> wrapper = this.createWrapper(sysUserRequest);
+        SysUser user = this.getOne(wrapper);
+
+        SysUserDTO userDTO = new SysUserDTO();
+        BeanUtil.copyProperties(user, userDTO);
+
+        return userDTO;
+    }
+
+
+    /**
+     * 通过角色编码获取对应用户集合。
+     *
+     * @param roleCodes 角色编码
+     * @return 用户信息集合
+     */
+    @Override
+    public List<Long> listUserIdsByRoleCode(String[] roleCodes) {
+        List<SysRoleDTO> roleDTOS = roleServiceApi.getRolesByRoleCodes(roleCodes);
+
+        return sysUserRoleService.findUserIdsByRoleIds(roleDTOS.stream().map(role -> role.getRoleId()).collect(Collectors.toList()));
+    }
+
     @Override
     public List<Long> queryAllUserIdList(SysUserRequest sysUserRequest) {
 
@@ -791,6 +823,8 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         queryWrapper.eq(ObjectUtil.isNotEmpty(sysUserRequest.getUserId()), SysUser::getUserId, sysUserRequest.getUserId());
         queryWrapper.like(ObjectUtil.isNotEmpty(sysUserRequest.getAccount()), SysUser::getAccount, sysUserRequest.getAccount());
         queryWrapper.eq(ObjectUtil.isNotEmpty(sysUserRequest.getRealName()), SysUser::getRealName, sysUserRequest.getRealName());
+        queryWrapper.eq(ObjectUtil.isNotEmpty(sysUserRequest.getPhone()), SysUser::getPhone, sysUserRequest.getPhone());
+        queryWrapper.like(ObjectUtil.isNotEmpty(sysUserRequest.getUserType()), SysUser::getUserType, sysUserRequest.getUserType());
 
         return queryWrapper;
     }
