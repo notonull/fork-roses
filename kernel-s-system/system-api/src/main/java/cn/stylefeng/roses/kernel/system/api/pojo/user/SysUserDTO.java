@@ -124,6 +124,11 @@ public class SysUserDTO {
     private String positionName;
 
     /**
+     * 微信公众号openId(推送送)
+     */
+    private String mpOpenId;
+
+    /**
      * 状态
      */
     private Integer statusFlag;

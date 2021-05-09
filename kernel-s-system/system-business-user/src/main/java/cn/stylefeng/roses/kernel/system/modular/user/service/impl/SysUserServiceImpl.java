@@ -83,6 +83,7 @@ import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -715,13 +716,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
      */
     @Override
     public SysUserDTO getUserInfoByUserRequest(SysUserRequest sysUserRequest) {
-        LambdaQueryWrapper<SysUser> wrapper = this.createWrapper(sysUserRequest);
-        SysUser user = this.getOne(wrapper);
-
-        SysUserDTO userDTO = new SysUserDTO();
-        BeanUtil.copyProperties(user, userDTO);
-
-        return userDTO;
+        return this.baseMapper.getUserInfoByRequest(sysUserRequest);
     }
 
 
@@ -735,7 +730,34 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     public List<Long> listUserIdsByRoleCode(String[] roleCodes) {
         List<SysRoleDTO> roleDTOS = roleServiceApi.getRolesByRoleCodes(roleCodes);
 
-        return sysUserRoleService.findUserIdsByRoleIds(roleDTOS.stream().map(role -> role.getRoleId()).collect(Collectors.toList()));
+        return sysUserRoleService.listUserIdsByRoleIds(roleDTOS.stream().map(role -> role.getRoleId()).collect(Collectors.toList()));
+    }
+
+
+    /**
+     * 通过角色编码获取对应用户集合。
+     *
+     * @param roleCodes 角色编码
+     * @return 用户信息集合
+     */
+    @Override
+    public List<SysUserDTO> listUsersByRoleCode(String[] roleCodes) {
+        List<Long> userIds = this.listUserIdsByRoleCode(roleCodes);
+
+        return this.listUsersByIds(userIds);
+    }
+
+
+    /**
+     * 通过用户id列表批量查询用户列表
+     *
+     * @param userIds 用户id列表
+     * @author liuhanqing
+     * @date 2021/1/15 11:04
+     */
+    @Override
+    public List<SysUserDTO> listUsersByIds(@Param("userIds") List<Long> userIds) {
+        return this.baseMapper.listUsersByIds(userIds);
     }
 
     @Override

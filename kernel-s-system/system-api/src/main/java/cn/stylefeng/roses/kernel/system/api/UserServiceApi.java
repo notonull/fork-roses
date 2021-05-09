@@ -29,6 +29,7 @@ import cn.stylefeng.roses.kernel.system.api.pojo.user.SysUserDTO;
 import cn.stylefeng.roses.kernel.system.api.pojo.user.UserLoginInfoDTO;
 import cn.stylefeng.roses.kernel.system.api.pojo.user.request.OnlineUserRequest;
 import cn.stylefeng.roses.kernel.system.api.pojo.user.request.SysUserRequest;
+import org.apache.ibatis.annotations.Param;
 
 import java.util.Date;
 import java.util.List;
@@ -114,6 +115,7 @@ public interface UserServiceApi {
     /**
      * 获取在线用户列表
      *
+     * @return 在线用户
      * @author fengshuonan
      * @date 2021/1/10 9:56
      */
@@ -123,6 +125,7 @@ public interface UserServiceApi {
      * 根据用户ID获取用户信息
      *
      * @param userId 用户ID
+     * @return 用户信息
      * @author majianguo
      * @date 2021/1/9 19:00
      */
@@ -159,11 +162,29 @@ public interface UserServiceApi {
     Boolean userExist(Long userId);
 
     /**
-     * 通过角色编码获取对应用户集合。
+     * 通过角色编码获取对应用户Id集合。
      *
      * @param roleCodes 角色编码
      * @return 用户信息集合
      */
     List<Long> listUserIdsByRoleCode(String[] roleCodes);
+
+    /**
+     * 通过用户id列表批量查询用户列表
+     *
+     * @param userIds 用户id列表
+     * @author liuhanqing
+     * @date 2021/1/15 11:04
+     */
+    List<SysUserDTO> listUsersByIds(@Param("userIds") List<Long> userIds);
+
+
+    /**
+     * 通过角色编码获取对应用户集合。
+     *
+     * @param roleCodes 角色编码
+     * @return 用户信息集合
+     */
+    List<SysUserDTO> listUsersByRoleCode(String[] roleCodes);
 
 }

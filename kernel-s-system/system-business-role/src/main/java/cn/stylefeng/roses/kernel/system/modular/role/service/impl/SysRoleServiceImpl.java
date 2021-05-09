@@ -42,6 +42,7 @@ import cn.stylefeng.roses.kernel.rule.enums.YesOrNotEnum;
 import cn.stylefeng.roses.kernel.rule.exception.base.ServiceException;
 import cn.stylefeng.roses.kernel.rule.pojo.dict.SimpleDict;
 import cn.stylefeng.roses.kernel.rule.util.CopyUtil;
+import cn.stylefeng.roses.kernel.system.api.UserRoleServiceApi;
 import cn.stylefeng.roses.kernel.system.api.UserServiceApi;
 import cn.stylefeng.roses.kernel.system.api.constants.SystemConstants;
 import cn.stylefeng.roses.kernel.system.api.exception.SystemModularException;
@@ -52,6 +53,7 @@ import cn.stylefeng.roses.kernel.system.api.pojo.role.dto.SysRoleMenuDTO;
 import cn.stylefeng.roses.kernel.system.api.pojo.role.dto.SysRoleResourceDTO;
 import cn.stylefeng.roses.kernel.system.api.pojo.role.request.SysRoleMenuButtonRequest;
 import cn.stylefeng.roses.kernel.system.api.pojo.role.request.SysRoleRequest;
+import cn.stylefeng.roses.kernel.system.api.pojo.user.SysUserRoleDTO;
 import cn.stylefeng.roses.kernel.system.api.util.DataScopeUtil;
 import cn.stylefeng.roses.kernel.system.modular.role.entity.*;
 import cn.stylefeng.roses.kernel.system.modular.role.mapper.SysRoleMapper;
@@ -80,6 +82,9 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
 
     @Resource
     private UserServiceApi userServiceApi;
+
+    @Resource
+    private UserRoleServiceApi userRoleServiceApi;
 
     @Resource
     private SysRoleResourceService sysRoleResourceService;
@@ -359,6 +364,21 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
         }
 
         return sysRoleResponses;
+    }
+
+    /**
+     * 获取角色列表，通过传递角色id
+     *
+     * @param userId 用户id
+     * @return 角色信息列表
+     * @author fengshuonan
+     * @date 2020/11/21 9:17
+     */
+    @Override
+    public List<SysRoleDTO> getRolesByUserId(Long userId) {
+        List<SysUserRoleDTO> sysUserRoleDTOS = userRoleServiceApi.findListByUserId(userId);
+
+        return this.getRolesByIds(sysUserRoleDTOS.stream().map(sysUserRoleDTO -> sysUserRoleDTO.getRoleId()).collect(Collectors.toList()));
     }
 
 

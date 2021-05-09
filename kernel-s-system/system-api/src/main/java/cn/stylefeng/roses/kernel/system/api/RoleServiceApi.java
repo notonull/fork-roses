@@ -52,6 +52,16 @@ public interface RoleServiceApi {
     List<SysRoleDTO> getRolesByIds(List<Long> roleIds);
 
     /**
+     * 获取角色列表，通过传递角色id
+     *
+     * @param userId 用户id
+     * @return 角色信息列表
+     * @author fengshuonan
+     * @date 2020/11/21 9:17
+     */
+    List<SysRoleDTO> getRolesByUserId(Long userId);
+
+    /**
      * 获取角色，通过传递角色编码列表
      *
      * @param roleCodes 角色编码列表

@@ -24,9 +24,9 @@
  */
 package cn.stylefeng.roses.kernel.system.modular.user.mapper;
 
-import cn.stylefeng.roses.kernel.system.modular.user.entity.SysUser;
 import cn.stylefeng.roses.kernel.system.api.pojo.user.SysUserDTO;
 import cn.stylefeng.roses.kernel.system.api.pojo.user.request.SysUserRequest;
+import cn.stylefeng.roses.kernel.system.modular.user.entity.SysUser;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.apache.ibatis.annotations.Param;
@@ -46,6 +46,7 @@ public interface SysUserMapper extends BaseMapper<SysUser> {
      *
      * @param page           分页参数
      * @param sysUserRequest 查询条件信息
+     * @return 用户分页列表
      * @author fengshuonan
      * @date 2020/11/21 15:16
      */
@@ -55,9 +56,30 @@ public interface SysUserMapper extends BaseMapper<SysUser> {
      * 查询用户列表
      *
      * @param sysUserRequest 查询条件信息
+     * @return 用户列表
      * @author liuhanqing
      * @date 2021/1/15 11:04
      */
     List<SysUserDTO> findUserList(@Param("sysUserRequest") SysUserRequest sysUserRequest);
+
+    /**
+     * 通过用户id列表批量查询用户列表
+     *
+     * @param userIds 用户id列表
+     * @return 用户列表
+     * @author liuhanqing
+     * @date 2021/1/15 11:04
+     */
+    List<SysUserDTO> listUsersByIds(@Param("userIds") List<Long> userIds);
+
+    /**
+     * 通过用户id批量查询用户
+     *
+     * @param sysUserRequest 查询条件信息
+     * @return 用户信息
+     * @author liuhanqing
+     * @date 2021/1/15 11:04
+     */
+    SysUserDTO getUserInfoByRequest(@Param("sysUserRequest") SysUserRequest sysUserRequest);
 
 }

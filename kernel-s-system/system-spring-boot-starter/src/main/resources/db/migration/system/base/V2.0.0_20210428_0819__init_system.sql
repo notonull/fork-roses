@@ -149,7 +149,7 @@ VALUES (22, '多租户开关', 'SYS_TENANT_OPEN', 'true', 'Y', NULL, 1, 'sys_con
 INSERT INTO "sys_config"
 VALUES (23, '验证码开关', 'SYS_CAPTCHA_OPEN', 'false', 'Y', NULL, 1, 'sys_config', 'N', NULL, NULL, NULL, NULL);
 INSERT INTO "sys_config"
-VALUES (24, '系统名称', 'SYS_SYSTEM_NAME', 'Guns快速开发平台', 'Y', NULL, 1, 'sys_config', 'N', NULL, NULL, NULL, NULL);
+VALUES (24, '系统名称', 'SYS_SYSTEM_NAME', '维视腾科技', 'Y', NULL, 1, 'sys_config', 'N', NULL, NULL, NULL, NULL);
 INSERT INTO "sys_config"
 VALUES (25, 'Beetl默认边界符开始', 'DELIMITER_STATEMENT_START', '@', 'Y', NULL, 1, 'sys_config', 'N', NULL, NULL, NULL, NULL);
 INSERT INTO "sys_config"
@@ -217,6 +217,8 @@ VALUES (1367119568455196674, 'SMTP超时时长，单位毫秒', 'SYS_EMAIL_SMTP_
 INSERT INTO "sys_config"
 VALUES (1367119662306942977, 'Socket连接超时值，单位毫秒，缺省值不超时', 'SYS_EMAIL_CONNECTION_TIMEOUT', '10000', 'N', 'Socket连接超时值，单位毫秒，缺省值不超时', 1, 'java_mail_config', 'N', '2021-03-03 22:28:22', 1339550467939639299, NULL, NULL);
 
+
+
 -- ----------------------------
 -- Table structure for hr_organization
 -- ----------------------------
@@ -257,6 +259,9 @@ COMMENT ON TABLE "hr_organization" IS '组织机构信息';
 -- ----------------------------
 INSERT INTO hr_organization (org_id, org_parent_id, org_pids, org_name, org_code, org_sort, status_flag, org_remark, del_flag, create_time, create_user, update_time, update_user)
 VALUES (1339554696976781407, -1, '[-1],', '顶级组织', 'guns_level_one', 1.00, 1, NULL, 'N', NULL, NULL, NULL, NULL);
+
+INSERT INTO hr_organization (org_id, org_parent_id, org_pids, org_name, org_code, org_sort, status_flag, org_remark, del_flag, create_time, create_user, update_time, update_user)
+VALUES (1339554696976781408, 1339554696976781407, '[-1],[1339554696976781407]', '维视腾科技', 'wstkj', 1.00, 1, NULL, 'N', NULL, NULL, NULL, NULL);
 
 -- ----------------------------
 -- Table structure for hr_position
@@ -944,8 +949,14 @@ COMMENT ON TABLE "sys_role" IS '系统角色';
 -- ----------------------------
 INSERT INTO "sys_role"
 VALUES (1339550467939639303, '超级管理员', 'superAdmin', 1.00, 50, 1, '备注', 'N', '2020-12-17 20:41:25', -1, '2020-12-17 20:41:30', -1, 'Y', 'role_system');
-INSERT INTO "sys_role"
-VALUES (1339550467939639304, '系统管理员', 'normal', 2.00, 30, 1, NULL, 'N', NULL, NULL, '2021-04-25 12:10:02', 1339550467939639299, 'Y', 'role_system');
+INSERT INTO sys_role (role_id, role_name, role_code, role_sort, data_scope_type, status_flag, remark, del_flag, create_time, create_user, update_time, update_user, role_system_flag, role_type_code)
+VALUES (2, '系统管理员', 'XTGLY', 2.00, 30, 1, NULL, 'N', '2021-05-07 20:00:00.000000', NULL, NULL, NULL, 'Y', 'role_system');
+INSERT INTO sys_role (role_id, role_name, role_code, role_sort, data_scope_type, status_flag, remark, del_flag, create_time, create_user, update_time, update_user, role_system_flag, role_type_code)
+VALUES (37, '用户管理员', 'YHGLY', 3.00, 30, 1, NULL, 'N', '2021-05-07 20:00:00.000000', NULL, NULL, NULL, 'N', 'role_system');
+INSERT INTO sys_role (role_id, role_name, role_code, role_sort, data_scope_type, status_flag, remark, del_flag, create_time, create_user, update_time, update_user, role_system_flag, role_type_code)
+VALUES (35, '职务管理员', 'ZWGLY', 4.00, 30, 1, NULL, 'N', '2021-05-07 20:00:00.000000', NULL, NULL, NULL, 'N', 'role_system');
+INSERT INTO sys_role (role_id, role_name, role_code, role_sort, data_scope_type, status_flag, remark, del_flag, create_time, create_user, update_time, update_user, role_system_flag, role_type_code)
+VALUES (39, '意见反馈处理员', 'YJFKCLY', 5.00, 30, 1, NULL, 'N', '2021-05-07 20:00:00.000000', NULL, NULL, NULL, 'N', 'role_system');
 
 -- ----------------------------
 -- Table structure for sys_role_data_scope

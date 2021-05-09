@@ -21,7 +21,7 @@
         <result column="positionId" property="positionId"/>
         <result column="positionName" property="positionName"/>
         <result column="statusFlag" property="statusFlag"/>
-        <result column="grantRoleNames" property="grantRoleNames"/>
+        <result column="mpOpenId" property="mpOpenId"/>
     </resultMap>
 
     <!--获取用户分页列表-->
@@ -108,5 +108,90 @@
             order by suser.create_time desc
         </where>
 
+    </select>
+
+    <!--获取用户-->
+    <select id="getUserInfoByRequest" resultMap="sysUserResultMap">
+        select
+        suser.user_id as userId,
+        suser.account as account,
+        suser.user_type AS userType,
+        suser.nick_name as nickName,
+        suser.real_name as realName,
+        suser.avatar as avatar,
+        suser.birthday as birthday,
+        suser.sex as sex,
+        suser.email as email,
+        suser.phone as phone,
+        suser.tel as tel,
+        uir.mp_open_id as mpOpenId,
+        suser.id_number as idNumber,
+        suser.face_url as faceUrl,
+        suser.status_flag as statusFlag,
+        suorg.org_id as orgId,
+        suorg.position_id as positionId,
+        hpos.position_name as positionName
+        from sys_user suser
+        left join sys_user_org suorg on suser.user_id = suorg.user_id
+        left join hr_position hpos on suorg.position_id = hpos.position_id
+        left join union_id_relation uir on suser.user_id = uir.user_id
+        <where>
+            <if test="sysUserRequest.userId != null and sysUserRequest.userId != ''">
+                and suser.user_id = #{sysUserRequest.userId}
+            </if>
+            <if test="sysUserRequest.realName != null and sysUserRequest.realName != ''">
+                and suser.real_name like concat('%',#{sysUserRequest.realName},'%')
+            </if>
+            <if test="sysUserRequest.account != null and sysUserRequest.account != ''">
+                and suser.account like concat('%',#{sysUserRequest.account},'%')
+            </if>
+            <if test="sysUserRequest.statusFlag != null and sysUserRequest.statusFlag != ''">
+                and suser.status_flag like concat('%',#{sysUserRequest.statusFlag},'%')
+            </if>
+            <if test="sysUserRequest.orgId != null and sysUserRequest.orgId != ''">
+                and suorg.org_id in(select org_id from hr_organization where org_pids like CONCAT('%[',#{sysUserRequest.orgId},']%') or
+                org_id=#{sysUserRequest.orgId})
+            </if>
+            and suser.del_flag = 'N'
+            order by suser.create_time desc
+        </where>
+
+    </select>
+
+    <!--获取用户列表-->
+    <select id="listUsersByIds" resultMap="sysUserResultMap">
+        select
+        suser.user_id as userId,
+        suser.account as account,
+        suser.user_type AS userType,
+        suser.nick_name as nickName,
+        suser.real_name as realName,
+        suser.avatar as avatar,
+        suser.birthday as birthday,
+        suser.sex as sex,
+        suser.email as email,
+        suser.phone as phone,
+        suser.tel as tel,
+        uir.mp_open_id as mpOpenId,
+        suser.id_number as idNumber,
+        suser.face_url as faceUrl,
+        suser.status_flag as statusFlag,
+        suorg.org_id as orgId,
+        suorg.position_id as positionId,
+        hpos.position_name as positionName
+        from sys_user suser
+        left join sys_user_org suorg on suser.user_id = suorg.user_id
+        left join hr_position hpos on suorg.position_id = hpos.position_id
+        left join union_id_relation uir on suser.user_id = uir.user_id
+        <where>
+            <if test="userIds!=null and userIds.length!=0">
+                suser.user_id in
+                <foreach collection="userIds" item="userId" index="index" open="(" close=")" separator=",">
+                    #{userId}
+                </foreach>
+            </if>
+            and suser.del_flag = 'N'
+            order by suser.create_time desc
+        </where>
     </select>
 </mapper>

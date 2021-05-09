@@ -64,7 +64,7 @@ public interface UserRoleServiceApi {
      * @author chenjinlong
      * @date 2021/2/3 15:09
      */
-    List<Long> findUserIdsByRoleId(Long roleId);
+    List<Long> listUserIdsByRoleId(Long roleId);
 
     /**
      * 根据roleIds查询用户集合
@@ -74,5 +74,5 @@ public interface UserRoleServiceApi {
      * @author chenjinlong
      * @date 2021/2/3 15:09
      */
-    List<Long> findUserIdsByRoleIds(List<Long> roleIds);
+    List<Long> listUserIdsByRoleIds(List<Long> roleIds);
 }
