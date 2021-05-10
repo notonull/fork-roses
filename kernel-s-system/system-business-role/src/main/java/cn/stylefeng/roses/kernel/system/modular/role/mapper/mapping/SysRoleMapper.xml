@@ -2,4 +2,31 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="cn.stylefeng.roses.kernel.system.modular.role.mapper.SysRoleMapper">
 
+    <resultMap id="sysRoleResultMap" type="cn.stylefeng.roses.kernel.system.api.pojo.role.dto.SysRoleDTO">
+        <result column="role_id" property="roleId"/>
+        <result column="role_name" property="roleName"/>
+        <result column="role_code" property="roleCode"/>
+        <result column="role_sort" property="roleSort"/>
+        <result column="data_scope_type" property="dataScopeType"/>
+        <result column="remark" property="remark"/>
+        <result column="status_flag" property="statusFlag"/>
+        <result column="role_system_flag" property="roleSystemFlag"/>
+        <result column="role_type_code" property="roleTypeCode"/>
+    </resultMap>
+
+    <!--获取用户角色列表-->
+    <select id="listRoleByUserId" resultMap="sysRoleResultMap">
+        select sr.role_id,
+                sr.role_name,
+                sr.role_code,
+                sr.role_sort,
+                sr.data_scope_type,
+                sr.remark,
+                sr.status_flag,
+                sr.role_system_flag,
+                sr.role_type_code
+        from sys_role sr
+                 left join sys_user_role sur on sr.role_id = sur.role_id
+        where sur.user_id = #{userId}
+    </select>
 </mapper>

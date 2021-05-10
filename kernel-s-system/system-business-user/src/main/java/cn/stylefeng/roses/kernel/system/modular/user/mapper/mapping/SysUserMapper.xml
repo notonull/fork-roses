@@ -5,7 +5,8 @@
     <resultMap id="sysUserResultMap" type="cn.stylefeng.roses.kernel.system.api.pojo.user.SysUserDTO">
         <result column="userId" property="userId"/>
         <result column="account" property="account"/>
-        <result column="userType" property="userType" jdbcType="ARRAY" typeHandler="org.apache.ibatis.type.ArrayTypeHandler"/>
+        <result column="userType" property="userType" jdbcType="ARRAY"
+                typeHandler="org.apache.ibatis.type.ArrayTypeHandler"/>
         <result column="nickName" property="nickName"/>
         <result column="realName" property="realName"/>
         <result column="avatar" property="avatar"/>
@@ -18,10 +19,15 @@
         <result column="idNumber" property="idNumber"/>
         <result column="faceUrl" property="faceUrl"/>
         <result column="orgId" property="orgId"/>
+        <result column="orgName" property="orgName"/>
         <result column="positionId" property="positionId"/>
         <result column="positionName" property="positionName"/>
         <result column="statusFlag" property="statusFlag"/>
-        <result column="mpOpenId" property="mpOpenId"/>
+        <collection property="sysRoleDTOS"
+                    ofType="cn.stylefeng.roses.kernel.system.api.pojo.role.dto.SysRoleDTO"
+                    javaType="ArrayList"
+                    column="{userId=userId}"
+                    select="cn.stylefeng.roses.kernel.system.modular.role.mapper.SysRoleMapper.listRoleByUserId"/>
     </resultMap>
 
     <!--获取用户分页列表-->
@@ -42,11 +48,13 @@
         suser.face_url as faceUrl,
         suser.status_flag as statusFlag,
         suorg.org_id as orgId,
+        horg.org_name as orgName,
         suorg.position_id as positionId,
         hpos.position_name as positionName
         from sys_user suser
         left join sys_user_org suorg on suser.user_id = suorg.user_id
         left join hr_position hpos on suorg.position_id = hpos.position_id
+        left join hr_organization horg on suorg.org_id = horg.org_id
         <where>
             <if test="sysUserRequest.realName != null and sysUserRequest.realName != ''">
                 and suser.real_name like concat('%',#{sysUserRequest.realName},'%')
@@ -58,7 +66,8 @@
                 and suser.status_flag like concat('%',#{sysUserRequest.statusFlag},'%')
             </if>
             <if test="sysUserRequest.orgId != null and sysUserRequest.orgId != ''">
-                and suorg.org_id in(select org_id from hr_organization where org_pids like CONCAT('%[',#{sysUserRequest.orgId},']%') or
+                and suorg.org_id in(select org_id from hr_organization where org_pids like
+                CONCAT('%[',#{sysUserRequest.orgId},']%') or
                 org_id=#{sysUserRequest.orgId})
             </if>
             and suser.del_flag = 'N'
@@ -85,11 +94,13 @@
         suser.face_url as faceUrl,
         suser.status_flag as statusFlag,
         suorg.org_id as orgId,
+        horg.org_name as orgName,
         suorg.position_id as positionId,
         hpos.position_name as positionName
         from sys_user suser
         left join sys_user_org suorg on suser.user_id = suorg.user_id
         left join hr_position hpos on suorg.position_id = hpos.position_id
+        left join hr_organization horg on suorg.org_id = horg.org_id
         <where>
             <if test="sysUserRequest.realName != null and sysUserRequest.realName != ''">
                 and suser.real_name like concat('%',#{sysUserRequest.realName},'%')
@@ -101,7 +112,8 @@
                 and suser.status_flag like concat('%',#{sysUserRequest.statusFlag},'%')
             </if>
             <if test="sysUserRequest.orgId != null and sysUserRequest.orgId != ''">
-                and suorg.org_id in(select org_id from hr_organization where org_pids like CONCAT('%[',#{sysUserRequest.orgId},']%') or
+                and suorg.org_id in(select org_id from hr_organization where org_pids like
+                CONCAT('%[',#{sysUserRequest.orgId},']%') or
                 org_id=#{sysUserRequest.orgId})
             </if>
             and suser.del_flag = 'N'
@@ -124,17 +136,17 @@
         suser.email as email,
         suser.phone as phone,
         suser.tel as tel,
-        uir.mp_open_id as mpOpenId,
         suser.id_number as idNumber,
         suser.face_url as faceUrl,
         suser.status_flag as statusFlag,
         suorg.org_id as orgId,
+        horg.org_name as orgName,
         suorg.position_id as positionId,
         hpos.position_name as positionName
         from sys_user suser
         left join sys_user_org suorg on suser.user_id = suorg.user_id
         left join hr_position hpos on suorg.position_id = hpos.position_id
-        left join union_id_relation uir on suser.user_id = uir.user_id
+        left join hr_organization horg on suorg.org_id = horg.org_id
         <where>
             <if test="sysUserRequest.userId != null and sysUserRequest.userId != ''">
                 and suser.user_id = #{sysUserRequest.userId}
@@ -149,7 +161,8 @@
                 and suser.status_flag like concat('%',#{sysUserRequest.statusFlag},'%')
             </if>
             <if test="sysUserRequest.orgId != null and sysUserRequest.orgId != ''">
-                and suorg.org_id in(select org_id from hr_organization where org_pids like CONCAT('%[',#{sysUserRequest.orgId},']%') or
+                and suorg.org_id in(select org_id from hr_organization where org_pids like
+                CONCAT('%[',#{sysUserRequest.orgId},']%') or
                 org_id=#{sysUserRequest.orgId})
             </if>
             and suser.del_flag = 'N'
@@ -172,17 +185,17 @@
         suser.email as email,
         suser.phone as phone,
         suser.tel as tel,
-        uir.mp_open_id as mpOpenId,
         suser.id_number as idNumber,
         suser.face_url as faceUrl,
         suser.status_flag as statusFlag,
         suorg.org_id as orgId,
+        horg.org_name as orgName,
         suorg.position_id as positionId,
         hpos.position_name as positionName
         from sys_user suser
         left join sys_user_org suorg on suser.user_id = suorg.user_id
         left join hr_position hpos on suorg.position_id = hpos.position_id
-        left join union_id_relation uir on suser.user_id = uir.user_id
+        left join hr_organization horg on suorg.org_id = horg.org_id
         <where>
             <if test="userIds!=null and userIds.length!=0">
                 suser.user_id in

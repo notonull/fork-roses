@@ -24,6 +24,7 @@
  */
 package cn.stylefeng.roses.kernel.system.api.pojo.user;
 
+import cn.stylefeng.roses.kernel.system.api.pojo.role.dto.SysRoleDTO;
 import lombok.Data;
 
 import java.util.Date;
@@ -114,6 +115,11 @@ public class SysUserDTO {
     private Long orgId;
 
     /**
+     * 用户所属机构名称
+     */
+    private String orgName;
+
+    /**
      * 用户所属机构的职务
      */
     private Long positionId;
@@ -124,11 +130,6 @@ public class SysUserDTO {
     private String positionName;
 
     /**
-     * 微信公众号openId(推送送)
-     */
-    private String mpOpenId;
-
-    /**
      * 状态
      */
     private Integer statusFlag;
@@ -137,6 +138,11 @@ public class SysUserDTO {
      * 用户角色id
      */
     private List<Long> grantRoleIdList;
+
+    /**
+     * 用户包含的角色
+     */
+    private List<SysRoleDTO> sysRoleDTOS;
 
     /**
      * 是否是超级管理员，超级管理员可以拥有所有权限（Y-是，N-否）
