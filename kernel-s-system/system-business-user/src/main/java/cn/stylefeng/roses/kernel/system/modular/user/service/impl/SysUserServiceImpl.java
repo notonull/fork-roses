@@ -597,9 +597,13 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 
             // 8. 组装响应结果
             return UserLoginInfoFactory.userLoginInfoDTO(sysUser, roleResponseList, dataScopeResponse, userOrgInfo, resourceUrlsListByCodes, roleButtonCodes, grantRoleIds);
+        } catch (Exception e) {
+            log.error(e.getMessage());
         } finally {
             CurrentDataSourceContext.clearDataSourceName();
         }
+
+        return null;
     }
 
     @Transactional(rollbackFor = Exception.class)

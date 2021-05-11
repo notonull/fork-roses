@@ -43,12 +43,6 @@ import java.math.BigDecimal;
 @EqualsAndHashCode(callSuper = true)
 @Data
 public class SysMenuRequest extends BaseRequest {
-
-    /**
-     * 用户id
-     */
-    private Long userId;
-
     /**
      * 主键
      */

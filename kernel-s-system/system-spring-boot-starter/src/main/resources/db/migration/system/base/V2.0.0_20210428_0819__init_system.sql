@@ -125,7 +125,7 @@ VALUES (4, 'Linux本地文件保存路径', 'SYS_LOCAL_FILE_SAVE_PATH_LINUX', '/
 INSERT INTO "sys_config"
 VALUES (5, 'Windows本地文件保存路径', 'SYS_LOCAL_FILE_SAVE_PATH_WINDOWS', 'd:/tmp/file', 'Y', NULL, 1, 'sys_config', 'N', NULL, NULL, NULL, NULL);
 INSERT INTO "sys_config"
-VALUES (6, '不需要过滤的url', 'SYS_NONE_SECURITY_URLS', '/assets/**,/loginApi,/swagger-ui.html,/favicon.ico,/swagger-ui/**,', 'Y', NULL, 1, 'sys_config', 'N', NULL, NULL, NULL, NULL);
+VALUES (6, '不需要过滤的url', 'SYS_NONE_SECURITY_URLS', '/assets/**,/loginApi,/wx/user/**/login,/wx/user/**/validateUserStatus,/swagger-ui.html,/favicon.ico,/swagger-ui/**,', 'Y', NULL, 1, 'sys_config', 'N', NULL, NULL, NULL, NULL);
 INSERT INTO "sys_config"
 VALUES (7, '附件上传方式', 'ATTACHMENT_UPLOAD_METHOD', 'tencent_cloud_file_config', 'Y', '', 1, 'file_config', 'N', NULL, NULL, '2020-12-09 16:03:01', 2020);
 INSERT INTO "sys_config"
@@ -1021,6 +1021,84 @@ INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_u
 VALUES (1392012152629895169, 39, 1391637872319258625, '2021-05-11 15:02:14.179000', 1339550467939639299, NULL, NULL);
 INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
 VALUES (1392012152629895170, 39, 1391634554893230081, '2021-05-11 15:02:14.179000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243816022017, 2, 1339550467939639301, '2021-05-11 18:25:15.268000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243816022018, 2, 1339550467939639302, '2021-05-11 18:25:15.268000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243816022019, 2, 1339550467939639303, '2021-05-11 18:25:15.268000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243820216322, 2, 1339550467939639305, '2021-05-11 18:25:15.269000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243820216323, 2, 1339550467939639307, '2021-05-11 18:25:15.269000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243820216324, 2, 1339550467939639319, '2021-05-11 18:25:15.269000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243820216325, 2, 1339550467939639334, '2021-05-11 18:25:15.269000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243824410625, 2, 1391634554893230081, '2021-05-11 18:25:15.269000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243824410626, 2, 1391637872319258625, '2021-05-11 18:25:15.270000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243824410627, 2, 1391641869201563649, '2021-05-11 18:25:15.270000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243824410628, 2, 1391637003129446402, '2021-05-11 18:25:15.270000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243824410629, 2, 1391636112292831234, '2021-05-11 18:25:15.270000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243824410630, 2, 1391635223364624386, '2021-05-11 18:25:15.270000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243828604930, 2, 1391640287378530306, '2021-05-11 18:25:15.271000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243828604931, 2, 1392055650540335106, '2021-05-11 18:25:15.271000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243828604932, 2, 133955047939659370, '2021-05-11 18:25:15.271000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243828604933, 2, 1391633923667255297, '2021-05-11 18:25:15.271000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243828604934, 2, 133955047939659371, '2021-05-11 18:25:15.271000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243832799234, 2, 133955047939659372, '2021-05-11 18:25:15.271000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243832799235, 2, 1391642191856787458, '2021-05-11 18:25:15.272000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243832799236, 2, 1339550467939639370, '2021-05-11 18:25:15.272000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243832799237, 2, 1339550467939639371, '2021-05-11 18:25:15.272000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243832799238, 2, 1339550467939639372, '2021-05-11 18:25:15.272000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243832799239, 2, 1339550467939639373, '2021-05-11 18:25:15.272000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243832799240, 2, 133955047939649370, '2021-05-11 18:25:15.272000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243836993537, 2, 133955047939649371, '2021-05-11 18:25:15.273000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243836993538, 2, 133955047939649372, '2021-05-11 18:25:15.273000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243836993539, 2, 1391667156899454978, '2021-05-11 18:25:15.273000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243836993540, 2, 1391667879175380994, '2021-05-11 18:25:15.273000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243836993541, 2, 1391668199066558466, '2021-05-11 18:25:15.273000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243836993542, 2, 1391668611735740418, '2021-05-11 18:25:15.273000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243841187841, 2, 1391670116429717506, '2021-05-11 18:25:15.273000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243841187842, 2, 1391670602016874498, '2021-05-11 18:25:15.274000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243841187843, 2, 1339550467939639304, '2021-05-11 18:25:15.274000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392063243841187844, 2, 1339550467939639317, '2021-05-11 18:25:15.274000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392046044766285826, 37, 1339550467939639305, '2021-05-11 17:16:54.696000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392046044770480129, 37, 1339550467939639304, '2021-05-11 17:16:54.697000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392065527899762689, 35, 1339550467939639307, '2021-05-11 18:34:19.837000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392065527908151298, 35, 1339550467939639304, '2021-05-11 18:34:19.838000', 1339550467939639299, NULL, NULL);
 
 -- ----------------------------
 -- Table structure for sys_role_menu_button
@@ -1542,6 +1620,12 @@ COMMENT ON COLUMN "sys_user_grant_role"."update_time" IS '修改时间';
 COMMENT ON COLUMN "sys_user_grant_role"."update_user" IS '修改人';
 COMMENT ON TABLE "sys_user_grant_role" IS '用户可授权角色关联';
 
+INSERT INTO sys_user_grant_role (user_grant_role_id, user_id, role_id, create_time, create_user, update_time, update_user)
+VALUES (1392054965576937477, 9, 37, '2021-05-11 17:52:21.582000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_user_grant_role (user_grant_role_id, user_id, role_id, create_time, create_user, update_time, update_user)
+VALUES (1392054965576937478, 9, 35, '2021-05-11 17:52:21.582000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_user_grant_role (user_grant_role_id, user_id, role_id, create_time, create_user, update_time, update_user)
+VALUES (1392054965581131778, 9, 39, '2021-05-11 17:52:21.582000', 1339550467939639299, NULL, NULL);
 -- ----------------------------
 -- Primary Key structure for table hr_organization
 -- ----------------------------

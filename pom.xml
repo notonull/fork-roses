@@ -379,12 +379,12 @@
 
     <distributionManagement>
         <snapshotRepository>
-            <id>center</id>
-            <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+            <id>nexus3</id>
+            <url>http://192.168.0.173:8081/repository/maven-snapshots/</url>
         </snapshotRepository>
         <repository>
-            <id>center</id>
-            <url>https://oss.sonatype.org/service/local/staging/deploy/maven2</url>
+            <id>nexus3</id>
+            <url>http://192.168.0.173:8081/repository/maven-releases/</url>
         </repository>
     </distributionManagement>
 
