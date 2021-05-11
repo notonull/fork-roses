@@ -25,6 +25,7 @@
 package cn.stylefeng.roses.kernel.system.api.pojo.user;
 
 import cn.stylefeng.roses.kernel.system.api.pojo.role.dto.SysRoleDTO;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Data;
 
 import java.util.Date;
@@ -37,6 +38,7 @@ import java.util.List;
  * @date 2020/4/2 9:19
  */
 @Data
+@JsonIgnoreProperties(value = {"handler"})
 public class SysUserDTO {
 
     /**
