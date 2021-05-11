@@ -78,7 +78,7 @@ public class LoginController {
      * @author fengshuonan
      * @date 2021/3/17 17:23
      */
-    @PostResource(name = "登陆（分离版）", path = "/loginApi", requiredLogin = false, requiredPermission = false)
+    @PostResource(name = "登陆（分离版）", path = "/loginApi", requiredPermission = false)
     public ResponseData loginApi(@RequestBody @Validated LoginRequest loginRequest) {
         loginRequest.setCreateCookie(false);
         LoginResponse loginResponse = authServiceApi.login(loginRequest);
