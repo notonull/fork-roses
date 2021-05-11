@@ -31,9 +31,6 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import org.apache.ibatis.annotations.Insert;
-
-import java.math.BigDecimal;
 
 /**
  * 系统组织机构表
@@ -80,7 +77,7 @@ public class HrOrganization extends BaseEntity {
      * 排序
      */
     @TableField("org_sort")
-    private BigDecimal orgSort;
+    private String orgSort;
 
     /**
      * 状态：1-启用，2-禁用

@@ -45,6 +45,11 @@ import java.math.BigDecimal;
 public class SysMenuRequest extends BaseRequest {
 
     /**
+     * 用户id
+     */
+    private Long userId;
+
+    /**
      * 主键
      */
     @NotNull(message = "menuId不能为空", groups = {edit.class, delete.class, detail.class})

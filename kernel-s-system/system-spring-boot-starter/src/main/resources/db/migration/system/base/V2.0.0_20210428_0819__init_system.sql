@@ -229,7 +229,7 @@ CREATE TABLE IF NOT EXISTS "hr_organization"
     "org_pids"      varchar(500) COLLATE "pg_catalog"."default" NOT NULL,
     "org_name"      varchar(100) COLLATE "pg_catalog"."default" NOT NULL,
     "org_code"      varchar(50) COLLATE "pg_catalog"."default"  NOT NULL,
-    "org_sort"      numeric(10, 2)                              NOT NULL,
+    "org_sort"      varchar(100)                                NOT NULL,
     "status_flag"   int2                                        NOT NULL,
     "org_remark"    varchar(255) COLLATE "pg_catalog"."default",
     "del_flag"      char(1) COLLATE "pg_catalog"."default"      NOT NULL,
@@ -258,10 +258,10 @@ COMMENT ON TABLE "hr_organization" IS '组织机构信息';
 -- Records of hr_organization
 -- ----------------------------
 INSERT INTO hr_organization (org_id, org_parent_id, org_pids, org_name, org_code, org_sort, status_flag, org_remark, del_flag, create_time, create_user, update_time, update_user)
-VALUES (1339554696976781407, -1, '[-1],', '顶级组织', 'guns_level_one', 1.00, 1, NULL, 'N', NULL, NULL, NULL, NULL);
+VALUES (1339554696976781407, -1, '[-1],', '顶级组织', 'guns_level_one', '1', 1, NULL, 'N', NULL, NULL, NULL, NULL);
 
 INSERT INTO hr_organization (org_id, org_parent_id, org_pids, org_name, org_code, org_sort, status_flag, org_remark, del_flag, create_time, create_user, update_time, update_user)
-VALUES (1339554696976781408, 1339554696976781407, '[-1],[1339554696976781407]', '维视腾科技', 'wstkj', 1.00, 1, NULL, 'N', NULL, NULL, NULL, NULL);
+VALUES (1339554696976781408, 1339554696976781407, '[-1],[1339554696976781407]', '维视腾科技', 'wstkj', '1.1', 1, NULL, 'N', NULL, NULL, NULL, NULL);
 
 -- ----------------------------
 -- Table structure for hr_position
@@ -725,6 +725,8 @@ INSERT INTO "sys_menu"
 VALUES (1339550467939639362, 1339550467939639360, '[-1],[1339550467939639360],', '服务器信息', 'monitor_server', 'system', 'Y', 70.50, 1, NULL, '/view/monitor/systemInfo', NULL, '/monitor/server', 'DesktopOutlined', '/monitor/server', NULL, NULL, NULL, 'N', '2020-12-29 19:51:14', NULL, NULL, NULL);
 INSERT INTO "sys_menu"
 VALUES (1339550467939639390, -1, '[-1],', '个人信息', 'personal_info', 'system', 'N', 80.00, 1, NULL, '', NULL, '/personal/info', '', '/personal/info', NULL, NULL, NULL, 'N', '2020-12-29 19:51:14', NULL, NULL, NULL);
+INSERT INTO sys_menu (menu_id, menu_parent_id, menu_pids, menu_name, menu_code, app_code, visible, menu_sort, status_flag, remark, layui_path, layui_icon, antdv_router, antdv_icon, antdv_component, antdv_link_open_type, antdv_link_url, antdv_uid_url, del_flag, create_time, create_user, update_time, update_user)
+VALUES (1391637872319258625, 1391634554893230081, '[-1],[1391634554893230081],', '意见反馈', 'wechat_feedback', 'wechat', 'Y', 102.40, 1, NULL, NULL, NULL, '/pages/mine/feedback/feedback', 'https://www.wisdomsh.com.cn/static/www/images/feedBack.png', NULL, 0, NULL, NULL, 'N', '2021-05-10 14:14:58.800000', 1339550467939639299, '2021-05-10 15:51:35.449000', 1339550467939639299);
 
 -- ----------------------------
 -- Table structure for sys_menu_button
@@ -1009,6 +1011,11 @@ COMMENT ON COLUMN "sys_role_menu"."create_user" IS '创建人';
 COMMENT ON COLUMN "sys_role_menu"."update_time" IS '修改时间';
 COMMENT ON COLUMN "sys_role_menu"."update_user" IS '修改人';
 COMMENT ON TABLE "sys_role_menu" IS '角色菜单关联';
+
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392012152629895169, 39, 1391637872319258625, '2021-05-11 15:02:14.179000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_role_menu (role_menu_id, role_id, menu_id, create_time, create_user, update_time, update_user)
+VALUES (1392012152629895170, 39, 1391634554893230081, '2021-05-11 15:02:14.179000', 1339550467939639299, NULL, NULL);
 
 -- ----------------------------
 -- Table structure for sys_role_menu_button
