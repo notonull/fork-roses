@@ -727,6 +727,11 @@ INSERT INTO "sys_menu"
 VALUES (1339550467939639390, -1, '[-1],', '个人信息', 'personal_info', 'system', 'N', 80.00, 1, NULL, '', NULL, '/personal/info', '', '/personal/info', NULL, NULL, NULL, 'N', '2020-12-29 19:51:14', NULL, NULL, NULL);
 INSERT INTO sys_menu (menu_id, menu_parent_id, menu_pids, menu_name, menu_code, app_code, visible, menu_sort, status_flag, remark, layui_path, layui_icon, antdv_router, antdv_icon, antdv_component, antdv_link_open_type, antdv_link_url, antdv_uid_url, del_flag, create_time, create_user, update_time, update_user)
 VALUES (1391637872319258625, 1391634554893230081, '[-1],[1391634554893230081],', '意见反馈', 'wechat_feedback', 'wechat', 'Y', 102.40, 1, NULL, NULL, NULL, '/pages/mine/feedback/feedback', 'https://www.wisdomsh.com.cn/static/www/images/feedBack.png', NULL, 0, NULL, NULL, 'N', '2021-05-10 14:14:58.800000', 1339550467939639299, '2021-05-10 15:51:35.449000', 1339550467939639299);
+INSERT INTO sys_menu (menu_id, menu_parent_id, menu_pids, menu_name, menu_code, app_code, visible, menu_sort, status_flag, remark, layui_path, layui_icon, antdv_router, antdv_icon, antdv_component, antdv_link_open_type, antdv_link_url, antdv_uid_url, del_flag, create_time, create_user, update_time, update_user)
+VALUES (1391634554893230081, -1, '[-1],', '管理类', 'wechat_manage', 'wechat', 'Y', 102.00, 1, NULL, NULL, NULL, '/pages', NULL, NULL, 0, NULL, NULL, 'N', '2021-05-10 14:01:47.864000', 1339550467939639299, NULL, NULL);
+INSERT INTO sys_menu (menu_id, menu_parent_id, menu_pids, menu_name, menu_code, app_code, visible, menu_sort, status_flag, remark, layui_path, layui_icon, antdv_router, antdv_icon, antdv_component, antdv_link_open_type, antdv_link_url, antdv_uid_url, del_flag, create_time, create_user, update_time, update_user)
+VALUES (133955047939659370, -1, '[-1],', '报表类', 'wechat_report', 'wechat', 'Y', 101.00, 1, NULL, '', '', '', NULL, NULL, NULL, NULL, NULL, 'N', '2020-12-29 19:51:14.000000', NULL, '2021-01-08 16:48:52.000000', 1339550467939639299);
+
 
 -- ----------------------------
 -- Table structure for sys_menu_button
