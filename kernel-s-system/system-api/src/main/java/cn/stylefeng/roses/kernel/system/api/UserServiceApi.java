@@ -142,6 +142,16 @@ public interface UserServiceApi {
     SysUserDTO getUserInfoByUserRequest(SysUserRequest sysUserRequest);
 
     /**
+     * 根据相应条件获取用户信息列表
+     *
+     * @param sysUserRequest 相应条件
+     * @return 用户信息列表
+     * @author majianguo
+     * @date 2021/1/9 19:00
+     */
+    List<SysUserDTO> listUserInfoByUserRequest(SysUserRequest sysUserRequest);
+
+    /**
      * 查询全部用户ID(剔除管理员，和不允许登录)
      *
      * @param sysUserRequest 查询参数

@@ -599,11 +599,10 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
             return UserLoginInfoFactory.userLoginInfoDTO(sysUser, roleResponseList, dataScopeResponse, userOrgInfo, resourceUrlsListByCodes, roleButtonCodes, grantRoleIds);
         } catch (Exception e) {
             log.error(e.getMessage());
+            throw new SystemModularException(SysUserExceptionEnum.USER_NOT_EXIST, account);
         } finally {
             CurrentDataSourceContext.clearDataSourceName();
         }
-
-        return null;
     }
 
     @Transactional(rollbackFor = Exception.class)
@@ -721,6 +720,20 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     @Override
     public SysUserDTO getUserInfoByUserRequest(SysUserRequest sysUserRequest) {
         return this.baseMapper.getUserInfoByRequest(sysUserRequest);
+    }
+
+
+    /**
+     * 根据相应条件获取用户信息列表
+     *
+     * @param sysUserRequest 相应条件
+     * @return 用户信息列表
+     * @author majianguo
+     * @date 2021/1/9 19:00
+     */
+    @Override
+    public List<SysUserDTO> listUserInfoByUserRequest(SysUserRequest sysUserRequest) {
+        return this.baseMapper.findUserList(sysUserRequest);
     }
 
 

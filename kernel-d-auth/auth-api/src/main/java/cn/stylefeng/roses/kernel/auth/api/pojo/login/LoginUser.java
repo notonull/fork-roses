@@ -83,9 +83,19 @@ public class LoginUser implements Serializable {
     private Long organizationId;
 
     /**
+     * 组织名称
+     */
+    private String organizationName;
+
+    /**
      * 职务信息
      */
     private Long positionId;
+
+    /**
+     * 职务名称
+     */
+    private String positionName;
 
     /**
      * 用户数据范围信息
