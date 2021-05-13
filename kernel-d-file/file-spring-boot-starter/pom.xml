@@ -27,10 +27,9 @@
         <!--文件sdk的实现，默认用本地存文件-->
         <dependency>
             <groupId>cn.stylefeng.roses</groupId>
-            <artifactId>file-sdk-local</artifactId>
+            <artifactId>file-sdk-minio</artifactId>
             <version>7.0.3</version>
         </dependency>
-
     </dependencies>
 
 </project>

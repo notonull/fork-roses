@@ -26,8 +26,8 @@ package cn.stylefeng.roses.kernel.file.starter;
 
 import cn.stylefeng.roses.kernel.file.api.FileOperatorApi;
 import cn.stylefeng.roses.kernel.file.api.expander.FileConfigExpander;
-import cn.stylefeng.roses.kernel.file.api.pojo.props.LocalFileProperties;
-import cn.stylefeng.roses.kernel.file.local.LocalFileOperator;
+import cn.stylefeng.roses.kernel.file.api.pojo.props.MinIoProperties;
+import cn.stylefeng.roses.kernel.file.minio.MinIoFileOperator;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -51,13 +51,14 @@ public class GunsFileAutoConfiguration {
     @ConditionalOnMissingBean(FileOperatorApi.class)
     public FileOperatorApi fileOperatorApi() {
 
-        LocalFileProperties localFileProperties = new LocalFileProperties();
+        MinIoProperties minIoProperties = new MinIoProperties();
 
         // 从系统配置表中读取配置
-        localFileProperties.setLocalFileSavePathLinux(FileConfigExpander.getLocalFileSavePathLinux());
-        localFileProperties.setLocalFileSavePathWin(FileConfigExpander.getLocalFileSavePathWindows());
+        minIoProperties.setEndpoint(FileConfigExpander.getMinIoEndpoint());
+        minIoProperties.setAccessKey(FileConfigExpander.getMinIoAccessKey());
+        minIoProperties.setSecretKey(FileConfigExpander.getMinIoSecretKey());
 
-        return new LocalFileOperator(localFileProperties);
+        return new MinIoFileOperator(minIoProperties);
     }
 
 }

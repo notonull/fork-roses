@@ -702,13 +702,7 @@ VALUES (1339550467939639318, 1339550467939639317, '[-1],[1339550467939639317],',
 INSERT INTO "sys_menu"
 VALUES (1339550467939639319, 1339550467939639317, '[-1],[1339550467939639317],', '操作日志', 'operate_log', 'system', 'Y', 50.20, 1, NULL, '/view/log', NULL, '/operation/operatelog', 'HistoryOutlined', '/operation/operatelog/operatelog', NULL, NULL, NULL, 'N', '2020-12-29 19:51:14', NULL, NULL, NULL);
 INSERT INTO "sys_menu"
-VALUES (1339550467939639320, 1339550467939639317, '[-1],[1339550467939639317],', '在线用户', 'sys_online', 'system', 'Y', 50.30, 1, NULL, '/view/onlineUser', NULL, '/operation/online', 'SolutionOutlined', '/operation/online/online', NULL, NULL, NULL, 'N', '2020-12-29 19:51:14', NULL, NULL, NULL);
-INSERT INTO "sys_menu"
-VALUES (1339550467939639321, 1339550467939639317, '[-1],[1339550467939639317],', '定时任务', 'sys_timer', 'system', 'Y', 50.40, 1, NULL, '/view/sysTimers', NULL, '/operation/timer', 'CalculatorOutlined', '/operation/timer/timer', NULL, NULL, NULL, 'N', '2020-12-29 19:51:14', NULL, NULL, NULL);
-INSERT INTO "sys_menu"
 VALUES (1339550467939639334, 1339550467939639317, '[-1],[1339550467939639317],', '登录日志', 'login_log', 'system', 'Y', 50.50, 1, NULL, '/view/loginLog', NULL, '/system/loginlog', 'UserSwitchOutlined', '/operation/loginlog/loginlog', NULL, NULL, NULL, 'N', '2020-12-29 19:51:14', NULL, NULL, NULL);
-INSERT INTO "sys_menu"
-VALUES (1339550467939639335, 1339550467939639317, '[-1],[1339550467939639317],', '多数据源', 'datasources', 'system', 'Y', 50.60, 1, NULL, '/view/datasource', 'layui-icon-star-fill', '/operation/datasource', 'ContainerOutlined', '/operation/datasource/datasource', 0, NULL, NULL, 'N', '2021-01-23 21:08:22', 1339550467939639299, NULL, NULL);
 INSERT INTO "sys_menu"
 VALUES (1339550467939639336, 1339550467939639317, '[-1],[1339550467939639317],', '多语言配置', 'languages', 'system', 'Y', 50.70, 1, NULL, '/view/i18n', 'layui-icon-star-fill', '/operation/language', 'FileWordOutlined', '/operation/language/language', 0, NULL, NULL, 'N', '2021-01-23 21:17:23', 1339550467939639299, '2021-01-25 21:59:08', 1339550467939639299);
 INSERT INTO "sys_menu"

@@ -28,6 +28,7 @@ import cn.hutool.core.util.RandomUtil;
 import cn.stylefeng.roses.kernel.config.api.context.ConfigContext;
 import cn.stylefeng.roses.kernel.file.api.constants.FileConstants;
 import cn.stylefeng.roses.kernel.file.api.pojo.props.LocalFileProperties;
+import cn.stylefeng.roses.kernel.file.api.pojo.props.MinIoProperties;
 
 /**
  * 文件相关的配置获取
@@ -94,6 +95,36 @@ public class FileConfigExpander {
      */
     public static String getLocalFileSavePathWindows() {
         return ConfigContext.me().getSysConfigValueWithDefault("SYS_LOCAL_FILE_SAVE_PATH_WINDOWS", String.class, new LocalFileProperties().getLocalFileSavePathWin());
+    }
+
+    /**
+     * Minio访问路径
+     *
+     * @author fengshuonan
+     * @date 2020/12/1 14:44
+     */
+    public static String getMinIoEndpoint() {
+        return ConfigContext.me().getSysConfigValueWithDefault("SYS_MINIO_ENDPOINT", String.class, new MinIoProperties().getEndpoint());
+    }
+
+    /**
+     * Minio访问Key
+     *
+     * @author fengshuonan
+     * @date 2020/12/1 14:44
+     */
+    public static String getMinIoAccessKey() {
+        return ConfigContext.me().getSysConfigValueWithDefault("SYS_MINIO_ACCESS_KEY", String.class, new MinIoProperties().getAccessKey());
+    }
+
+    /**
+     * Minio密钥Key
+     *
+     * @author fengshuonan
+     * @date 2020/12/1 14:44
+     */
+    public static String getMinIoSecretKey() {
+        return ConfigContext.me().getSysConfigValueWithDefault("SYS_MINIO_SECRET_KEY", String.class, new MinIoProperties().getSecretKey());
     }
 
     /**
