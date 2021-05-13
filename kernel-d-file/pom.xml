@@ -23,6 +23,7 @@
         <module>file-sdk-local</module>
         <module>file-sdk-minio</module>
         <module>file-spring-boot-starter</module>
+        <module>minio-spring-boot-starter</module>
     </modules>
 
     <dependencies>

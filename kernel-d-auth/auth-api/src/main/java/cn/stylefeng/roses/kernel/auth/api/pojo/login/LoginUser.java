@@ -31,6 +31,7 @@ import cn.stylefeng.roses.kernel.auth.api.pojo.login.basic.SimpleRoleInfo;
 import cn.stylefeng.roses.kernel.auth.api.pojo.login.basic.SimpleUserInfo;
 import cn.stylefeng.roses.kernel.rule.constants.RuleConstants;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
 import java.util.*;
@@ -43,6 +44,7 @@ import java.util.concurrent.atomic.AtomicReference;
  * @date 2020/10/17 9:58
  */
 @Data
+@NoArgsConstructor
 public class LoginUser implements Serializable {
 
     private static final long serialVersionUID = 1L;

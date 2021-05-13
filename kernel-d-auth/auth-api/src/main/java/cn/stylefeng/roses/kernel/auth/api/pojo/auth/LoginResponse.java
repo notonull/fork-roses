@@ -26,6 +26,7 @@ package cn.stylefeng.roses.kernel.auth.api.pojo.auth;
 
 import cn.stylefeng.roses.kernel.auth.api.pojo.login.LoginUser;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
 
@@ -36,6 +37,7 @@ import java.io.Serializable;
  * @date 2020/10/19 14:17
  */
 @Data
+@NoArgsConstructor
 public class LoginResponse implements Serializable {
 
     /**

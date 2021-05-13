@@ -25,6 +25,7 @@
 package cn.stylefeng.roses.kernel.auth.api.pojo.login.basic;
 
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * 用户基本信息
@@ -33,6 +34,7 @@ import lombok.Data;
  * @date 2020/12/26 18:14
  */
 @Data
+@NoArgsConstructor
 public class SimpleRoleInfo {
 
     /**
