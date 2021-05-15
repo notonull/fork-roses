@@ -5,8 +5,9 @@
     <resultMap id="sysUserResultMap" type="cn.stylefeng.roses.kernel.system.api.pojo.user.SysUserDTO">
         <result column="userId" property="userId"/>
         <result column="account" property="account"/>
-        <result column="userType" property="userType" jdbcType="ARRAY"
+        <result column="accountType" property="accountType" jdbcType="ARRAY"
                 typeHandler="org.apache.ibatis.type.ArrayTypeHandler"/>
+        <result column="userType" property="userType"/>
         <result column="nickName" property="nickName"/>
         <result column="realName" property="realName"/>
         <result column="avatar" property="avatar"/>
@@ -18,6 +19,7 @@
         <result column="tel" property="tel"/>
         <result column="idNumber" property="idNumber"/>
         <result column="faceUrl" property="faceUrl"/>
+        <result column="faceFeatures" property="faceFeatures"/>
         <result column="orgId" property="orgId"/>
         <result column="orgName" property="orgName"/>
         <result column="positionId" property="positionId"/>
@@ -35,6 +37,7 @@
         select
         suser.user_id as userId,
         suser.account as account,
+        suser.account_type as accountType,
         suser.user_type as userType,
         suser.nick_name as nickName,
         suser.real_name as realName,
@@ -46,6 +49,7 @@
         suser.tel as tel,
         suser.id_number as idNumber,
         suser.face_url as faceUrl,
+        suser.face_features as faceFeatures,
         suser.status_flag as statusFlag,
         suorg.org_id as orgId,
         horg.org_name as orgName,
@@ -71,7 +75,14 @@
                 org_id=#{sysUserRequest.orgId})
             </if>
             and suser.del_flag = 'N'
-            order by suser.create_time desc
+            <!--<choose>
+                <when test="sysUserRequest.orderBy != null and sysUserRequest.orderBy != '' and sysUserRequest.sortBy != null and sysUserRequest.sortBy != ''">
+                    order by #{sysUserRequest.orderBy} #{sysUserRequest.sortBy}
+                </when>
+                <otherwise>
+                    order by suser.create_time desc
+                </otherwise>
+            </choose>-->
         </where>
 
     </select>
@@ -81,6 +92,7 @@
         select
         suser.user_id as userId,
         suser.account as account,
+        suser.account_type AS accountType,
         suser.user_type AS userType,
         suser.nick_name as nickName,
         suser.real_name as realName,
@@ -92,6 +104,7 @@
         suser.tel as tel,
         suser.id_number as idNumber,
         suser.face_url as faceUrl,
+        suser.face_features as faceFeatures,
         suser.status_flag as statusFlag,
         suorg.org_id as orgId,
         horg.org_name as orgName,
@@ -116,11 +129,18 @@
                 CONCAT('%[',#{sysUserRequest.orgId},']%') or
                 org_id=#{sysUserRequest.orgId})
             </if>
-            <if test="sysUserRequest.userType != null and sysUserRequest.userType.length != 0">
-                and suser.user_type <![CDATA[ && ]]> array[#{sysUserRequest.userType,jdbcType=ARRAY,typeHandler=org.apache.ibatis.type.ArrayTypeHandler}]::varchar[]
+            <if test="sysUserRequest.accountType != null and sysUserRequest.accountType.length != 0">
+                and suser.account_type <![CDATA[ && ]]> array[#{sysUserRequest.accountType,jdbcType=ARRAY,typeHandler=org.apache.ibatis.type.ArrayTypeHandler}]::varchar[]
             </if>
             and suser.del_flag = 'N'
-            order by suser.create_time desc
+            <!--<choose>
+                <when test="sysUserRequest.orderBy != null and sysUserRequest.orderBy != '' and sysUserRequest.sortBy != null and sysUserRequest.sortBy != ''">
+                    order by #{sysUserRequest.orderBy} #{sysUserRequest.sortBy}
+                </when>
+                <otherwise>
+                    order by suser.create_time desc
+                </otherwise>
+            </choose>-->
         </where>
 
     </select>
@@ -130,6 +150,7 @@
         select
         suser.user_id as userId,
         suser.account as account,
+        suser.account_type AS accountType,
         suser.user_type AS userType,
         suser.nick_name as nickName,
         suser.real_name as realName,
@@ -141,6 +162,7 @@
         suser.tel as tel,
         suser.id_number as idNumber,
         suser.face_url as faceUrl,
+        suser.face_features as faceFeatures,
         suser.status_flag as statusFlag,
         suorg.org_id as orgId,
         horg.org_name as orgName,
@@ -179,6 +201,7 @@
         select
         suser.user_id as userId,
         suser.account as account,
+        suser.account_type AS accountType,
         suser.user_type AS userType,
         suser.nick_name as nickName,
         suser.real_name as realName,
@@ -190,6 +213,7 @@
         suser.tel as tel,
         suser.id_number as idNumber,
         suser.face_url as faceUrl,
+        suser.face_features as faceFeatures,
         suser.status_flag as statusFlag,
         suorg.org_id as orgId,
         horg.org_name as orgName,

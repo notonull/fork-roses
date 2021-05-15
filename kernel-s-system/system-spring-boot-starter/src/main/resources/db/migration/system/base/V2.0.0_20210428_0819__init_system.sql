@@ -415,11 +415,11 @@ VALUES (1365251827812577282, 'N', '否', 'f', NULL, 'yn', NULL, NULL, -1, 1, 2.0
 INSERT INTO "sys_dict"
 VALUES (1365252384094728193, 'com.mysql.cj.jdbc.Driver', 'MySQL连接驱动', 'mysqlljqd', NULL, 'jdbc_type', NULL, NULL, -1, 1, 1.00, '[-1],', 'N', '2021-02-26 18:48:28', 1339550467939639299, '2021-02-26 18:53:48', 1339550467939639299);
 INSERT INTO "sys_dict"
-VALUES (1365252384094728194, 'admin_user', '管理端用户', 'gldyh', NULL, 'user_type', NULL, NULL, -1, 1, 1.00, '[-1],', 'N', '2021-02-26 18:48:28', 1339550467939639299, '2021-02-26 18:53:48', 1339550467939639299);
+VALUES (1365252384094728194, 'admin_user', '管理端用户', 'gldyh', NULL, 'account_type', NULL, NULL, -1, 1, 1.00, '[-1],', 'N', '2021-02-26 18:48:28', 1339550467939639299, '2021-02-26 18:53:48', 1339550467939639299);
 INSERT INTO "sys_dict"
-VALUES (1365252384094728195, 'wechat_user', '微信用户', 'wxyh', NULL, 'user_type', NULL, NULL, -1, 1, 2.00, '[-1],', 'N', '2021-02-26 18:48:28', 1339550467939639299, '2021-02-26 18:53:48', 1339550467939639299);
+VALUES (1365252384094728195, 'wechat_user', '微信用户', 'wxyh', NULL, 'account_type', NULL, NULL, -1, 1, 2.00, '[-1],', 'N', '2021-02-26 18:48:28', 1339550467939639299, '2021-02-26 18:53:48', 1339550467939639299);
 INSERT INTO "sys_dict"
-VALUES (1365252384094728196, 'acs_user', '考勤机用户', 'kqjyh', NULL, 'user_type', NULL, NULL, -1, 1, 3.00, '[-1],', 'N', '2021-02-26 18:48:28', 1339550467939639299, '2021-02-26 18:53:48', 1339550467939639299);
+VALUES (1365252384094728196, 'acs_user', '考勤机用户', 'kqjyh', NULL, 'account_type', NULL, NULL, -1, 1, 3.00, '[-1],', 'N', '2021-02-26 18:48:28', 1339550467939639299, '2021-02-26 18:53:48', 1339550467939639299);
 INSERT INTO "sys_dict"
 VALUES (1365252384094728197, '10', '仅本人数据', 'jbrsj', NULL, 'data_scope_type', NULL, NULL, -1, 1, 3.00, '[-1],', 'N', '2021-02-26 18:48:28', 1339550467939639299, '2021-02-26 18:53:48', 1339550467939639299);
 INSERT INTO "sys_dict"
@@ -430,6 +430,14 @@ INSERT INTO "sys_dict"
 VALUES (1365252384094728200, '40', '指定部门数据', 'zdbmsj', NULL, 'data_scope_type', NULL, NULL, -1, 1, 3.00, '[-1],', 'N', '2021-02-26 18:48:28', 1339550467939639299, '2021-02-26 18:53:48', 1339550467939639299);
 INSERT INTO "sys_dict"
 VALUES (1365252384094728201, '50', '全部数据', 'qbsj', NULL, 'data_scope_type', NULL, NULL, -1, 1, 3.00, '[-1],', 'N', '2021-02-26 18:48:28', 1339550467939639299, '2021-02-26 18:53:48', 1339550467939639299);
+INSERT INTO "sys_dict"
+VALUES (1365252384094728202, 'zzyg', '在职员工', 'zzyg', NULL, 'user_type', NULL, NULL, -1, 1, 1.00, '[-1],', 'N', '2021-02-26 18:48:28', 1339550467939639299, '2021-02-26 18:53:48', 1339550467939639299);
+INSERT INTO "sys_dict"
+VALUES (1365252384094728203, 'xxpxry', '学习培训人员', 'xxpxry', NULL, 'user_type', NULL, NULL, -1, 1, 1.00, '[-1],', 'N', '2021-02-26 18:48:28', 1339550467939639299, '2021-02-26 18:53:48', 1339550467939639299);
+INSERT INTO "sys_dict"
+VALUES (1365252384094728204, 'wbfwyr', '外包服务人员', 'wbfwyr', NULL, 'user_type', NULL, NULL, -1, 1, 2.00, '[-1],', 'N', '2021-02-26 18:48:28', 1339550467939639299, '2021-02-26 18:53:48', 1339550467939639299);
+INSERT INTO "sys_dict"
+VALUES (1365252384094728205, 'qtlyry', '其他来院人员', 'qtlyry', NULL, 'user_type', NULL, NULL, -1, 1, 3.00, '[-1],', 'N', '2021-02-26 18:48:28', 1339550467939639299, '2021-02-26 18:53:48', 1339550467939639299);
 
 -- ----------------------------
 -- Table structure for sys_dict_type
@@ -488,9 +496,11 @@ VALUES (1365252142779641858, 1, NULL, 'jdbc_type', '数据库连接类型', 'sjk
 INSERT INTO "sys_dict_type"
 VALUES (1354040335406587906, 2, '', 'role_type', '角色类型', 'jslx', '', 1, 8.00, 'N', '2021-01-26 20:15:47', 1339550467939639299, NULL, NULL);
 INSERT INTO "sys_dict_type"
-VALUES (1365252142779641859, 2, NULL, 'user_type', '用户类型', 'yhlx', NULL, 1, 9.00, 'N', '2021-02-26 18:47:31', 1339550467939639299, NULL, NULL);
+VALUES (1365252142779641859, 2, NULL, 'account_type', '账户类型', 'zhlx', NULL, 1, 9.00, 'N', '2021-02-26 18:47:31', 1339550467939639299, NULL, NULL);
 INSERT INTO "sys_dict_type"
 VALUES (1365252142779641860, 2, NULL, 'data_scope_type', '数据范围类型', 'sjfwlx', NULL, 1, 10.00, 'N', '2021-02-26 18:47:31', 1339550467939639299, NULL, NULL);
+INSERT INTO "sys_dict_type"
+VALUES (1365252142779641861, 2, NULL, 'user_type', '人员分类', 'ryfl', NULL, 1, 9.00, 'N', '2021-02-26 18:47:31', 1339550467939639299, NULL, NULL);
 
 -- ----------------------------
 -- Table structure for sys_file_info
@@ -1469,9 +1479,10 @@ CREATE TABLE IF NOT EXISTS "sys_user"
     "create_user"      int8,
     "update_time"      timestamp(6),
     "update_user"      int8,
-    "user_type"        varchar(50)[] COLLATE "pg_catalog"."default" NOT NULL DEFAULT '{admin_user}'
-)
-;
+    "account_type"     varchar(50)[] COLLATE "pg_catalog"."default" NOT NULL DEFAULT '{admin_user}',
+    "user_type"        varchar(32) COLLATE "pg_catalog"."default",
+    "face_features"    bytea                                        NULL
+);
 COMMENT ON COLUMN "sys_user"."user_id" IS '主键';
 COMMENT ON COLUMN "sys_user"."real_name" IS '姓名';
 COMMENT ON COLUMN "sys_user"."nick_name" IS '昵称';
@@ -1494,7 +1505,9 @@ COMMENT ON COLUMN "sys_user"."create_time" IS '创建时间';
 COMMENT ON COLUMN "sys_user"."create_user" IS '创建人';
 COMMENT ON COLUMN "sys_user"."update_time" IS '更新时间';
 COMMENT ON COLUMN "sys_user"."update_user" IS '更新人';
-COMMENT ON COLUMN "sys_user"."user_type" IS '用户类型(可多选：admin_user-管理端用户,wechat_user-微信用户,acs_user-考勤机用户)';
+COMMENT ON COLUMN "sys_user"."account_type" IS '账户类型(可多选：admin_user-管理端用户,wechat_user-微信用户,acs_user-考勤机用户)';
+COMMENT ON COLUMN "sys_user"."user_type" IS '人员分类(单选)';
+COMMENT ON COLUMN "sys_user"."face_features" IS '人脸特征';
 COMMENT ON TABLE "sys_user" IS '系统用户';
 
 

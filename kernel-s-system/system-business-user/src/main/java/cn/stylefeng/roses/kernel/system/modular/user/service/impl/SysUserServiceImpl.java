@@ -863,6 +863,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         queryWrapper.like(ObjectUtil.isNotEmpty(sysUserRequest.getAccount()), SysUser::getAccount, sysUserRequest.getAccount());
         queryWrapper.eq(ObjectUtil.isNotEmpty(sysUserRequest.getRealName()), SysUser::getRealName, sysUserRequest.getRealName());
         queryWrapper.eq(ObjectUtil.isNotEmpty(sysUserRequest.getPhone()), SysUser::getPhone, sysUserRequest.getPhone());
+        queryWrapper.like(ObjectUtil.isNotEmpty(sysUserRequest.getAccountType()), SysUser::getAccountType, sysUserRequest.getAccountType());
         queryWrapper.like(ObjectUtil.isNotEmpty(sysUserRequest.getUserType()), SysUser::getUserType, sysUserRequest.getUserType());
 
         return queryWrapper;

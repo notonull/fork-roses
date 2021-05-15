@@ -54,7 +54,12 @@ public class SysUserDTO {
     /**
      * 用户类型
      */
-    private String[] userType;
+    private String[] accountType;
+
+    /**
+     * 人员分类
+     */
+    private String userType;
 
     /**
      * 昵称
@@ -110,6 +115,11 @@ public class SysUserDTO {
      * 人脸图片URL
      */
     private String faceUrl;
+
+    /**
+     * 人脸特征.
+     */
+    private String faceFeatures;
 
     /**
      * 用户所属机构

@@ -68,10 +68,15 @@ public class SysUserRequest extends BaseRequest {
     private String account;
 
     /**
-     * 用户类型
+     * 账户类型
      */
-    @NotNull(message = "用户类型不能为空", groups = {add.class, edit.class, reg.class})
-    private String[] userType;
+    @NotNull(message = "账户类型不能为空", groups = {add.class, edit.class, reg.class})
+    private String[] accountType;
+
+    /**
+     * 人员分类
+     */
+    private String userType;
 
     /**
      * 原密码
@@ -129,6 +134,11 @@ public class SysUserRequest extends BaseRequest {
      * 电话
      */
     private String tel;
+
+    /**
+     * 身份证号
+     */
+    private String idNumber;
 
     /**
      * 授权角色，角色id集合

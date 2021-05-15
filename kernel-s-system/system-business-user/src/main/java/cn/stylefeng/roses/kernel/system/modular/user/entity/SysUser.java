@@ -24,7 +24,6 @@
  */
 package cn.stylefeng.roses.kernel.system.modular.user.entity;
 
-import cn.hutool.core.util.StrUtil;
 import cn.stylefeng.roses.kernel.db.api.pojo.entity.BaseEntity;
 import com.alibaba.excel.annotation.ExcelProperty;
 import com.baomidou.mybatisplus.annotation.*;
@@ -123,47 +122,62 @@ public class SysUser extends BaseEntity {
     private String tel;
 
     /**
+     * 身份证号
+     */
+    @ExcelProperty(value = {"身份证号"}, index = 10)
+    @TableField("id_number")
+    private String idNumber;
+
+    /**
      * 是否是超级管理员，超级管理员可以拥有所有权限（Y-是，N-否）
      */
-    @ExcelProperty(value = {"是否是超级管理员"}, index = 10)
+    @ExcelProperty(value = {"是否是超级管理员"}, index = 11)
     @TableField("super_admin_flag")
     private String superAdminFlag;
 
     /**
      * 状态（字典 1正常 2禁用 3冻结）
      */
-    @ExcelProperty(value = {"状态"}, index = 11)
+    @ExcelProperty(value = {"状态"}, index = 12)
     @TableField("status_flag")
     private Integer statusFlag;
 
     /**
      * 最后登陆IP
      */
-    @ExcelProperty(value = {"最后登陆IP"}, index = 12)
+    @ExcelProperty(value = {"最后登陆IP"}, index = 13)
     @TableField("last_login_ip")
     private String lastLoginIp;
 
     /**
      * 最后登陆时间
      */
-    @ExcelProperty(value = {"最后登陆时间"}, index = 13)
+    @ExcelProperty(value = {"最后登陆时间"}, index = 14)
     @TableField("last_login_time")
     private Date lastLoginTime;
 
     /**
      * 删除标记（Y-已删除，N-未删除）
      */
-    @ExcelProperty(value = {"删除标记"}, index = 14)
+    @ExcelProperty(value = {"删除标记"}, index = 15)
     @TableField(value = "del_flag", fill = FieldFill.INSERT)
     private String delFlag;
 
 
     /**
-     * 用户类型(可多选：admin_user-管理端用户,wechat_user-微信用户,acs_user-考勤机用户)
+     * 账户类型(可多选：admin_user-管理端用户,wechat_user-微信用户,acs_user-考勤机用户)
      */
-    @ExcelProperty(value = {"用户类型"}, index = 15)
-    @TableField(value = "user_type", typeHandler = ArrayTypeHandler.class, jdbcType = JdbcType.ARRAY)
-    private String[] userType;
+    @ExcelProperty(value = {"账户类型"}, index = 16)
+    @TableField(value = "account_type", typeHandler = ArrayTypeHandler.class, jdbcType = JdbcType.ARRAY)
+    private String[] accountType;
+
+
+    /**
+     * 人员分类(单选非必填)
+     */
+    @ExcelProperty(value = {"人员分类"}, index = 17)
+    @TableField(value = "user_type")
+    private String userType;
 
     /**
      * 用户所属租户.
