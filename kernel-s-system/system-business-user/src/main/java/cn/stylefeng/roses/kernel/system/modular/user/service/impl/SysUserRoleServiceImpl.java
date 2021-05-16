@@ -136,7 +136,7 @@ public class SysUserRoleServiceImpl extends ServiceImpl<SysUserRoleMapper, SysUs
     @Override
     public List<Long> listUserIdsByRoleIds(List<Long> roleIds) {
         LambdaQueryWrapper<SysUserRole> wrapper = new LambdaQueryWrapper<>();
-        wrapper.in(ObjectUtil.isNotNull(roleIds), SysUserRole::getRoleId, roleIds);
+        wrapper.in(ObjectUtil.isNotNull(roleIds) && ObjectUtil.isNotEmpty(roleIds), SysUserRole::getRoleId, roleIds);
         List<SysUserRole> userRoles = this.list(wrapper);
 
         return userRoles.stream().map(userRole -> userRole.getUserId()).collect(Collectors.toList());

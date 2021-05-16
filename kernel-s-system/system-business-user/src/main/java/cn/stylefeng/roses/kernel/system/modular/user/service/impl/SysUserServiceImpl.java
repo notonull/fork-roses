@@ -574,7 +574,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 
             // 2. 获取用户角色信息
             List<Long> roleIds = sysUserRoleService.findRoleIdsByUserId(userId);
-            if (ObjectUtil.isEmpty(roleIds)) {
+            if (CollUtil.isEmpty(roleIds)) {
                 throw new SystemModularException(AuthExceptionEnum.ROLE_IS_EMPTY);
             }
             List<SysRoleDTO> roleResponseList = roleServiceApi.getRolesByIds(roleIds);

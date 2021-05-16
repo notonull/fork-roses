@@ -224,7 +224,7 @@
         left join hr_position hpos on suorg.position_id = hpos.position_id
         left join hr_organization horg on suorg.org_id = horg.org_id
         <where>
-            <if test="userIds!=null and userIds.length!=0">
+            <if test="userIds!=null and userIds.size!=0">
                 suser.user_id in
                 <foreach collection="userIds" item="userId" index="index" open="(" close=")" separator=",">
                     #{userId}
