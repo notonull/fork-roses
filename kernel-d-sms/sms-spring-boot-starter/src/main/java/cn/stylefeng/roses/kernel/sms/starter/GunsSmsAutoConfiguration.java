@@ -24,11 +24,11 @@
  */
 package cn.stylefeng.roses.kernel.sms.starter;
 
-import cn.stylefeng.roses.kernel.sms.aliyun.AliyunSmsSender;
-import cn.stylefeng.roses.kernel.sms.aliyun.msign.impl.MapBasedMultiSignManager;
 import cn.stylefeng.roses.kernel.sms.api.SmsSenderApi;
-import cn.stylefeng.roses.kernel.sms.api.expander.SmsConfigExpander;
-import cn.stylefeng.roses.kernel.sms.api.pojo.AliyunSmsProperties;
+import cn.stylefeng.roses.kernel.sms.api.expander.AliyunSmsConfigExpander;
+import cn.stylefeng.roses.kernel.sms.api.expander.TencentSmsConfigExpander;
+import cn.stylefeng.roses.kernel.sms.api.pojo.TencentSmsProperties;
+import cn.stylefeng.roses.kernel.sms.tencent.TencentSmsSender;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -52,14 +52,24 @@ public class GunsSmsAutoConfiguration {
     @ConditionalOnMissingBean(SmsSenderApi.class)
     public SmsSenderApi smsSenderApi() {
 
-        AliyunSmsProperties aliyunSmsProperties = new AliyunSmsProperties();
+        TencentSmsProperties properties = new TencentSmsProperties();
+        properties.setSecretId(TencentSmsConfigExpander.getSecretId());
+        properties.setSecretKey(TencentSmsConfigExpander.getSecretKey());
+        properties.setSdkAppId(TencentSmsConfigExpander.getSdkAppId());
+        properties.setSign(TencentSmsConfigExpander.getSign());
 
-        // 配置默认从系统配置表读取
-        aliyunSmsProperties.setAccessKeyId(SmsConfigExpander.getAliyunSmsAccessKeyId());
-        aliyunSmsProperties.setAccessKeySecret(SmsConfigExpander.getAliyunSmsAccessKeySecret());
-        aliyunSmsProperties.setSignName(SmsConfigExpander.getAliyunSmsSignName());
+        return new TencentSmsSender(properties);
 
-        return new AliyunSmsSender(new MapBasedMultiSignManager(), aliyunSmsProperties);
+//        AliyunSmsProperties aliyunSmsProperties = new AliyunSmsProperties();
+//
+//        // 配置默认从系统配置表读取
+//        aliyunSmsProperties.setAccessKeyId(SmsConfigExpander.getAliyunSmsAccessKeyId());
+//        aliyunSmsProperties.setAccessKeySecret(SmsConfigExpander.getAliyunSmsAccessKeySecret());
+//        aliyunSmsProperties.setSignName(SmsConfigExpander.getAliyunSmsSignName());
+//
+//        return new AliyunSmsSender(new MapBasedMultiSignManager(), aliyunSmsProperties);
+
+
     }
 
 }

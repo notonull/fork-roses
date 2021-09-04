@@ -34,7 +34,7 @@ import cn.stylefeng.roses.kernel.db.api.pojo.page.PageResult;
 import cn.stylefeng.roses.kernel.security.api.CaptchaApi;
 import cn.stylefeng.roses.kernel.sms.api.SmsSenderApi;
 import cn.stylefeng.roses.kernel.sms.api.exception.SmsException;
-import cn.stylefeng.roses.kernel.sms.api.expander.SmsConfigExpander;
+import cn.stylefeng.roses.kernel.sms.api.expander.AliyunSmsConfigExpander;
 import cn.stylefeng.roses.kernel.sms.modular.entity.SysSms;
 import cn.stylefeng.roses.kernel.sms.modular.enums.SmsSendStatusEnum;
 import cn.stylefeng.roses.kernel.sms.modular.enums.SmsTypeEnum;
@@ -132,7 +132,7 @@ public class SysSmsInfoServiceImpl extends ServiceImpl<SysSmsMapper, SysSms> imp
         Date nowDate = new Date();
 
         // 计算短信失效时间
-        Integer invalidedSeconds = SmsConfigExpander.getSmsValidateExpiredSeconds();
+        Integer invalidedSeconds = AliyunSmsConfigExpander.getSmsValidateExpiredSeconds();
         long invalidateTime = nowDate.getTime() + invalidedSeconds * 1000;
         Date invalidate = new Date(invalidateTime);
 

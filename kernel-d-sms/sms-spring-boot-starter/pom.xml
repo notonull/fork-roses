@@ -20,7 +20,7 @@
         <!--阿里云短信-->
         <dependency>
             <groupId>cn.stylefeng.roses</groupId>
-            <artifactId>sms-sdk-aliyun</artifactId>
+            <artifactId>sms-sdk-tencent</artifactId>
             <version>7.0.2-hzy</version>
         </dependency>
 

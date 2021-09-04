@@ -34,7 +34,7 @@ import cn.stylefeng.roses.kernel.sms.api.constants.SmsConstants;
  * @author fengshuonan
  * @date 2020/10/26 22:09
  */
-public class SmsConfigExpander {
+public class TencentSmsConfigExpander {
 
     /**
      * 获取短信验证码失效时间（单位：秒）
@@ -44,8 +44,8 @@ public class SmsConfigExpander {
      * @author fengshuonan
      * @date 2020/10/26 22:09
      */
-    public static Integer getSmsValidateExpiredSeconds() {
-        return ConfigContext.me().getSysConfigValueWithDefault("SYS_SMS_VALIDATE_EXPIRED_SECONDS", Integer.class, SmsConstants.DEFAULT_SMS_INVALID_SECONDS);
+    public static String getSecretId() {
+        return ConfigContext.me().getConfigValueNullable("SYS_TENCENT_SMS_SECRET_ID", String.class);
     }
 
     /**
@@ -54,8 +54,8 @@ public class SmsConfigExpander {
      * @author fengshuonan
      * @date 2020/12/1 21:20
      */
-    public static String getAliyunSmsAccessKeyId() {
-        return ConfigContext.me().getSysConfigValueWithDefault("SYS_ALIYUN_SMS_ACCESS_KEY_ID", String.class, StrUtil.EMPTY);
+    public static String getSecretKey() {
+        return ConfigContext.me().getConfigValueNullable("SYS_TENCENT_SMS_SECRET_KEY", String.class);
     }
 
     /**
@@ -64,8 +64,8 @@ public class SmsConfigExpander {
      * @author fengshuonan
      * @date 2020/12/1 21:20
      */
-    public static String getAliyunSmsAccessKeySecret() {
-        return ConfigContext.me().getSysConfigValueWithDefault("SYS_ALIYUN_SMS_ACCESS_KEY_SECRET", String.class, StrUtil.EMPTY);
+    public static String getSdkAppId() {
+        return ConfigContext.me().getConfigValueNullable("SYS_TENCENT_SMS_APP_ID", String.class);
     }
 
     /**
@@ -74,8 +74,8 @@ public class SmsConfigExpander {
      * @author fengshuonan
      * @date 2020/12/1 21:20
      */
-    public static String getAliyunSmsSignName() {
-        return ConfigContext.me().getSysConfigValueWithDefault("SYS_ALIYUN_SMS_SIGN_NAME", String.class, StrUtil.EMPTY);
+    public static String getSign() {
+        return ConfigContext.me().getConfigValueNullable("SYS_TENCENT_SMS_SIGN", String.class);
     }
 
 }
