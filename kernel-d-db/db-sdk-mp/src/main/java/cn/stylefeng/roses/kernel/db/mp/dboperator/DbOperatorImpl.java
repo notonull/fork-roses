@@ -51,7 +51,7 @@ public class DbOperatorImpl implements DbOperatorApi {
     public Set<Long> findSubListByParentId(String tableName, String parentIdsFieldName, String keyFieldName, Long keyFieldValue) {
 
         // 组装sql
-        String sqlTemplate = "select {} from {} where {} like '%[{}]%'";
+        String sqlTemplate = "select {} from {} where {} like '%/[{}/]%' ESCAPE '/' ";
         String sql = StrUtil.format(sqlTemplate, keyFieldName, tableName, parentIdsFieldName, keyFieldValue.toString());
 
         // 查询所有子级的id集合，结果不包含被查询的keyFieldValue
