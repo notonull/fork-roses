@@ -51,7 +51,12 @@ public enum TimerExceptionEnum implements AbstractExceptionEnum {
     /**
      * 获取不到定时任务详情
      */
-    JOB_DETAIL_NOT_FOUND(RuleConstants.USER_OPERATION_ERROR_TYPE_CODE + TimerConstants.TIMER_EXCEPTION_STEP_CODE + "03", "定时任务详情获取不到，定时任务id为：{}");
+    JOB_DETAIL_NOT_FOUND(RuleConstants.USER_OPERATION_ERROR_TYPE_CODE + TimerConstants.TIMER_EXCEPTION_STEP_CODE + "03", "定时任务详情获取不到，定时任务id为：{}"),
+
+    /**
+     * 定时表达式错误
+     */
+    CRON_ERROR(RuleConstants.USER_OPERATION_ERROR_TYPE_CODE + TimerConstants.TIMER_EXCEPTION_STEP_CODE + "04", "cron表达式错误：{}");
 
 
     /**

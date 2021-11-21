@@ -27,7 +27,9 @@ package cn.stylefeng.roses.kernel.timer.modular.service.impl;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.util.ObjectUtil;
+import cn.hutool.cron.CronException;
 import cn.hutool.cron.CronUtil;
+import cn.hutool.cron.pattern.CronPattern;
 import cn.hutool.extra.spring.SpringUtil;
 import cn.hutool.http.HtmlUtil;
 import cn.stylefeng.roses.kernel.db.api.factory.PageFactory;
@@ -78,6 +80,13 @@ public class SysTimersServiceImpl extends ServiceImpl<SysTimersMapper, SysTimers
         SysTimers sysTimers = new SysTimers();
         BeanUtil.copyProperties(sysTimersParam, sysTimers);
 
+        // 校验表达式格式
+        try {
+            new CronPattern(sysTimers.getCron());
+        }catch (CronException e){
+            throw new TimerException(TimerExceptionEnum.CRON_ERROR,e.getMessage());
+        }
+
         // 设置为停止状态，点击启动时启动任务
         sysTimers.setJobStatus(TimerJobStatusEnum.STOP.getCode());
 
@@ -102,6 +111,13 @@ public class SysTimersServiceImpl extends ServiceImpl<SysTimersMapper, SysTimers
     public void edit(SysTimersParam sysTimersParam) {
         // 还原被转义的HTML特殊字符
         unescapeHtml(sysTimersParam);
+
+        // 校验表达式格式
+        try {
+            new CronPattern(sysTimersParam.getCron());
+        }catch (CronException e){
+            throw new TimerException(TimerExceptionEnum.CRON_ERROR,e.getMessage());
+        }
 
         // 更新库中记录
         SysTimers oldTimer = this.querySysTimers(sysTimersParam);
