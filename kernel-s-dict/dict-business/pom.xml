@@ -60,7 +60,7 @@
         <!--用户名称的首字母转换等-->
         <dependency>
             <groupId>cn.stylefeng.roses</groupId>
-            <artifactId>pinyin-spring-boot-starter</artifactId>
+            <artifactId>pinyin-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
 

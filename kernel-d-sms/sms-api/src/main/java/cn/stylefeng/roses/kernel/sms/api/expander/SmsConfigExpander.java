@@ -78,4 +78,44 @@ public class SmsConfigExpander {
         return ConfigContext.me().getSysConfigValueWithDefault("SYS_ALIYUN_SMS_SIGN_NAME", String.class, StrUtil.EMPTY);
     }
 
+    /**
+     * 腾讯云短信的 secretId
+     *
+     * @author junnan2014
+     * @date 2022/02/06 21:20
+     */
+    public static String getTencentSmsSecretId() {
+        return ConfigContext.me().getSysConfigValueWithDefault("SYS_TENCENT_SMS_SECRET_ID", String.class, StrUtil.EMPTY);
+    }
+
+    /**
+     * 腾讯云短信的 secretKey
+     *
+     * @author junnan2014
+     * @date 2022/02/06 21:20
+     */
+    public static String getTencentSmsSecretKey() {
+        return ConfigContext.me().getSysConfigValueWithDefault("SYS_TENCENT_SMS_SECRET_KEY", String.class, StrUtil.EMPTY);
+    }
+
+    /**
+     * 腾讯云短信的 sdkAppId
+     *
+     * @author junnan2014
+     * @date 2022/02/06 21:20
+     */
+    public static String getTencentSmsSdkAppId() {
+        return ConfigContext.me().getSysConfigValueWithDefault("SYS_TENCENT_SMS_SDK_APP_ID", String.class, StrUtil.EMPTY);
+    }
+
+    /**
+     * 腾讯云短信的 sign
+     *
+     * @author junnan2014
+     * @date 2022/02/06 21:20
+     */
+    public static String getTencentSmsSign() {
+        return ConfigContext.me().getSysConfigValueWithDefault("SYS_TENCENT_SMS_SIGN", String.class, StrUtil.EMPTY);
+    }
+
 }
