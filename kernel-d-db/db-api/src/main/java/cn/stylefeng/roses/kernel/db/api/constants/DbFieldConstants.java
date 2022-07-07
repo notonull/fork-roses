@@ -71,5 +71,5 @@ public interface DbFieldConstants {
     /**
      * 组织id
      */
-    String ORG_ID = "org_id";
+    String ORG_ID = "orgId";
 }
