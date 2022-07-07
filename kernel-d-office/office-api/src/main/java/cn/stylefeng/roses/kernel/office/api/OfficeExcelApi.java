@@ -67,4 +67,16 @@ public interface OfficeExcelApi {
      */
     <T> List<T> easyReadToList(InputStream inputStream, Class<T> clazz);
 
+    /**
+     * 简单的读取Excel文件并返回实体类List集合
+     *
+     * @param inputStream 流输入Excel文件的流对象
+     * @param clazz       每行数据转换成的对象类
+     * @param rowNum       指定开始开始读取行
+     * @return 对象类List集合
+     *
+     * @author yxx
+     * @date 2022/07/07 11:35
+     */
+    <T> List<T> easyReadToList(InputStream inputStream, Class<T> clazz,Integer rowNum);
 }
