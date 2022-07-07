@@ -61,6 +61,9 @@ public class CustomMetaObjectHandler implements MetaObjectHandler {
 
             // 设置状态字段 默认1-启用
             setValue(metaObject, STATUS_FLAG, StatusEnum.ENABLE.getCode());
+
+            // 设置组织id
+            setValue(metaObject, ORG_ID, this.getUserOrgId());
         } catch (ReflectionException e) {
             log.warn("CustomMetaObjectHandler处理过程中无相关字段，不做处理");
         }
@@ -112,4 +115,18 @@ public class CustomMetaObjectHandler implements MetaObjectHandler {
         }
     }
 
+    /**
+     * 获取用户所属组织id
+     *
+     * @author yxx
+     * @date 2022/07/07 14:19
+     */
+    private Long getUserOrgId() {
+        try {
+            return LoginContext.me().getLoginUser().getOrganizationId();
+        } catch (Exception e) {
+            //如果获取不到就返回-1
+            return -1L;
+        }
+    }
 }
