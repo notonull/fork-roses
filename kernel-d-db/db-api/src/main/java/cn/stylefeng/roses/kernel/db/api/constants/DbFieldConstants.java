@@ -68,4 +68,9 @@ public interface DbFieldConstants {
      */
     String STATUS_FLAG = "statusFlag";
 
+    /**
+     * 组织id
+     */
+    String ORG_ID = "orgId";
+
 }
