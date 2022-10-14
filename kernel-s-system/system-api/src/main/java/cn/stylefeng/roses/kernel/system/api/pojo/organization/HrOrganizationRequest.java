@@ -29,12 +29,14 @@ import cn.stylefeng.roses.kernel.rule.annotation.ChineseDescription;
 import cn.stylefeng.roses.kernel.rule.pojo.request.BaseRequest;
 import cn.stylefeng.roses.kernel.validator.api.validators.status.StatusValue;
 import cn.stylefeng.roses.kernel.validator.api.validators.unique.TableUniqueValue;
+import com.baomidou.mybatisplus.annotation.TableField;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import java.math.BigDecimal;
+import java.util.List;
 
 /**
  * 系统组织机构表
@@ -109,6 +111,12 @@ public class HrOrganizationRequest extends BaseRequest {
     private Integer orgType;
 
     /**
+     * 税号
+     */
+    @ChineseDescription("税号")
+    private String taxNo;
+
+    /**
      * 描述
      */
     @ChineseDescription("描述")
@@ -133,6 +141,12 @@ public class HrOrganizationRequest extends BaseRequest {
      */
     @ChineseDescription("动态表单数据")
     private ExpandDataInfo expandDataInfo;
+
+    /**
+     * 限制从哪些组织机构中查询，传组织机构id集合
+     */
+    @ChineseDescription("限制从哪些组织机构中查询")
+    private List<Long> orgIdLimit;
 
     /**
      * 组织机构树zTree形式
