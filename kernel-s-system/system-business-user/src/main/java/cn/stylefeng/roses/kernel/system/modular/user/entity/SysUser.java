@@ -25,6 +25,7 @@
 package cn.stylefeng.roses.kernel.system.modular.user.entity;
 
 import cn.stylefeng.roses.kernel.db.api.pojo.entity.BaseEntity;
+import cn.stylefeng.roses.kernel.rule.annotation.ChineseDescription;
 import com.alibaba.excel.annotation.ExcelProperty;
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
@@ -159,4 +160,157 @@ public class SysUser extends BaseEntity {
      */
     @TableField("login_count")
     private Integer loginCount;
+
+    /**
+     * md5密码盐
+     */
+    @TableField("salt")
+    @ChineseDescription("md5密码盐")
+    private String salt;
+    
+
+    /**
+     * 角色id(多个逗号隔开)
+     */
+    @TableField("role_id")
+    @ChineseDescription("角色id(多个逗号隔开)")
+    private String roleId;
+
+    /**
+     * 部门id(多个逗号隔开)
+     */
+    @TableField("dept_id")
+    @ChineseDescription("部门id(多个逗号隔开)")
+    private Long deptId;
+    
+
+    /**
+     * 乐观锁
+     */
+    @TableField("version")
+    @ChineseDescription("乐观锁")
+    private Integer version;
+
+    /**
+     * 入学时间
+     */
+    @TableField("entrance_date")
+    @ChineseDescription("入学时间")
+    private Date entranceDate;
+
+    /**
+     * 所属班级
+     */
+    @TableField("class_id")
+    @ChineseDescription("所属班级")
+    private Long classId;
+
+    /**
+     * 民族
+     */
+    @TableField("nation")
+    @ChineseDescription("民族")
+    private String nation;
+
+    /**
+     * 籍贯
+     */
+    @TableField("native_place")
+    @ChineseDescription("籍贯")
+    private String nativePlace;
+
+    /**
+     * 就读方式
+     */
+    @TableField("boarding")
+    @ChineseDescription("就读方式")
+    private String boarding;
+
+    /**
+     * 家庭地址
+     */
+    @TableField("adress")
+    @ChineseDescription("家庭地址")
+    private String adress;
+
+    /**
+     * 家庭联系电话
+     */
+    @TableField("parent_phone")
+    @ChineseDescription("家庭联系电话")
+    private String parentPhone;
+
+    /**
+     * 家长姓名
+     */
+    @TableField("parent_name")
+    @ChineseDescription("家长姓名")
+    private String parentName;
+
+    /**
+     * 用户类别 1是学生 
+     */
+    @TableField("user_type")
+    @ChineseDescription("用户类别 1是学生 ")
+    private String userType;
+
+    /**
+     * 年龄
+     */
+    @TableField("age")
+    @ChineseDescription("年龄")
+    private Integer age;
+
+    /**
+     * 人脸token
+     */
+    @TableField("face_token")
+    @ChineseDescription("人脸token")
+    private String faceToken;
+
+    /**
+     * 头像地址
+     */
+    @TableField("url")
+    @ChineseDescription("头像地址")
+    private String url;
+
+    /**
+     * 压缩后的头像
+     */
+    @TableField("show_url")
+    @ChineseDescription("压缩后的头像")
+    private String showUrl;
+
+    /**
+     * 管理班级
+     */
+    @TableField("manage_class")
+    @ChineseDescription("管理班级")
+    private String manageClass;
+
+    /**
+     * 开放平台ID
+     */
+    @TableField("uid")
+    @ChineseDescription("开放平台ID")
+    private String uid;
+
+    /**
+     * 学籍号/职工号
+     */
+    @TableField("identifier")
+    @ChineseDescription("学籍号/职工号")
+    private String identifier;
+
+    /**
+     * 开放平台openId
+     */
+    @TableField("openid")
+    @ChineseDescription("开放平台openId")
+    private String openid;
+
+    @TableField("status")
+    @ChineseDescription("状态")
+    private String status;
 }
