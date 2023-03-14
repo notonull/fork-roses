@@ -64,13 +64,6 @@ public class SysMenuRequest extends BaseRequest {
      */
     @NotBlank(message = "菜单名称不能为空", groups = {add.class, edit.class})
     @ChineseDescription("菜单名称")
-    @TableUniqueValue(
-            message = "菜单名称存在重复",
-            groups = {add.class, edit.class},
-            tableName = "sys_menu",
-            columnName = "menu_name",
-            idFieldName = "menu_id",
-            excludeLogicDeleteItems = true)
     private String menuName;
 
     /**
