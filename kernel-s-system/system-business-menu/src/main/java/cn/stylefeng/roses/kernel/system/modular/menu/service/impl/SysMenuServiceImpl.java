@@ -108,7 +108,6 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
     @Override
     public void add(SysMenuRequest sysMenuRequest) {
 
-        validateMenu(sysMenuRequest);
 
         // 如果父节点为空，则填充为默认的父节点id
         if (sysMenuRequest.getMenuParentId() == null) {
@@ -147,26 +146,7 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
     }
 
 
-    private void validateMenu(SysMenuRequest request){
 
-        SysMenuRequest param = new SysMenuRequest();
-        param.setMenuName(request.getMenuName());
-        param.setAppCode(request.getAppCode());
-        List<SysMenu> list = findList(param);
-        if(ObjectUtil.isNotEmpty(list)){
-            boolean flag = true;
-            for (SysMenu sysMenu : list) {
-                if(sysMenu.getMenuId().equals(request.getMenuId())){
-                    flag = false;
-                }
-            }
-            if(flag){
-                throw new ParamValidateException(ValidatorExceptionEnum.TABLE_UNIQUE_VALIDATE_ERROR, request.getMenuName());
-            }
-        }
-
-
-    }
 
     @Transactional(rollbackFor = Exception.class)
     @Override
@@ -191,7 +171,6 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
     @Transactional(rollbackFor = Exception.class)
     public void edit(SysMenuRequest sysMenuRequest) {
 
-        validateMenu(sysMenuRequest);
 
         // 获取库中的菜单信息
         SysMenu oldMenu = this.querySysMenu(sysMenuRequest);
