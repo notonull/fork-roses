@@ -68,6 +68,8 @@ import cn.stylefeng.roses.kernel.system.modular.menu.mapper.SysMenuMapper;
 import cn.stylefeng.roses.kernel.system.modular.menu.service.SysMenuButtonService;
 import cn.stylefeng.roses.kernel.system.modular.menu.service.SysMenuResourceService;
 import cn.stylefeng.roses.kernel.system.modular.menu.service.SysMenuService;
+import cn.stylefeng.roses.kernel.validator.api.exception.ParamValidateException;
+import cn.stylefeng.roses.kernel.validator.api.exception.enums.ValidatorExceptionEnum;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -106,6 +108,8 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
     @Override
     public void add(SysMenuRequest sysMenuRequest) {
 
+        validateMenu(sysMenuRequest);
+
         // 如果父节点为空，则填充为默认的父节点id
         if (sysMenuRequest.getMenuParentId() == null) {
             sysMenuRequest.setMenuParentId(TreeConstants.DEFAULT_PARENT_ID);
@@ -142,6 +146,28 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
         this.save(sysMenu);
     }
 
+
+    private void validateMenu(SysMenuRequest request){
+
+        SysMenuRequest param = new SysMenuRequest();
+        param.setMenuName(request.getMenuName());
+        param.setAppCode(request.getAppCode());
+        List<SysMenu> list = findList(param);
+        if(ObjectUtil.isNotEmpty(list)){
+            boolean flag = true;
+            for (SysMenu sysMenu : list) {
+                if(sysMenu.getMenuId().equals(request.getMenuId())){
+                    flag = false;
+                }
+            }
+            if(flag){
+                throw new ParamValidateException(ValidatorExceptionEnum.TABLE_UNIQUE_VALIDATE_ERROR, request.getMenuName());
+            }
+        }
+
+
+    }
+
     @Transactional(rollbackFor = Exception.class)
     @Override
     public void del(SysMenuRequest sysMenuRequest) {
@@ -164,6 +190,8 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void edit(SysMenuRequest sysMenuRequest) {
+
+        validateMenu(sysMenuRequest);
 
         // 获取库中的菜单信息
         SysMenu oldMenu = this.querySysMenu(sysMenuRequest);
