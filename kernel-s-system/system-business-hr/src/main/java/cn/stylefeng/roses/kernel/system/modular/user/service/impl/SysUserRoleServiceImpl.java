@@ -103,12 +103,12 @@ public class SysUserRoleServiceImpl extends ServiceImpl<SysUserRoleMapper, SysUs
     @Override
     public List<Long> findRoleIdsByUserId(Long userId) {
 
-        // 先从缓存获取用户绑定的角色
+        // 不从缓存获取用户绑定的角色，因为会导致数据范围无法及时更新
         String key = String.valueOf(userId);
-        List<Long> userRolesCache = userRoleCacheApi.get(key);
+        /*List<Long> userRolesCache = userRoleCacheApi.get(key);
         if (userRolesCache != null) {
             return userRolesCache;
-        }
+        }*/
 
         // 从数据库查询角色
         UserRoleRequest userRoleRequest = new UserRoleRequest();
