@@ -342,8 +342,8 @@ public class AuthServiceImpl implements AuthServiceApi {
         // 1.3 暂存多租户编码（v7.3.2增加，方便缓存调用过程中获取多租户的前缀）
         RequestTenantCodeHolder.setTenantCode(loginRequest.getTenantCode());
 
-        // 2. 如果开启了验证码校验，则验证当前请求的验证码是否正确
-        if (SecurityConfigExpander.getCaptchaOpen()) {
+        // 2. 如果开启了验证码校验，则验证当前请求的验证码是否正确, 无需验证密码的情况下同时应忽略验证码
+        if (SecurityConfigExpander.getCaptchaOpen() && !validatePassword) {
             String verKey = loginRequest.getVerKey();
             String verCode = loginRequest.getVerCode();
 
@@ -355,8 +355,8 @@ public class AuthServiceImpl implements AuthServiceApi {
             }
         }
 
-        // 2.1 验证拖拽验证码
-        if (SecurityConfigExpander.getDragCaptchaOpen()) {
+        // 2.1 验证拖拽验证码, 无需验证密码的情况下同时应忽略验证码
+        if (SecurityConfigExpander.getDragCaptchaOpen() && !validatePassword) {
             String verKey = loginRequest.getVerKey();
             String verXLocationValue = loginRequest.getVerCode();
 
