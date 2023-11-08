@@ -15,6 +15,7 @@ public class LoginUserRemoveThreadLocalHolder implements RemoveThreadLocalApi {
     @Override
     public void removeThreadLocalAction() {
         LoginUserHolder.remove();
+        ProvisionalUserHolder.remove();
     }
 
 }

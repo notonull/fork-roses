@@ -27,6 +27,9 @@ package cn.stylefeng.roses.kernel.auth.api;
 import cn.stylefeng.roses.kernel.auth.api.exception.AuthException;
 import cn.stylefeng.roses.kernel.auth.api.pojo.login.LoginUser;
 
+import java.util.function.Consumer;
+import java.util.function.Function;
+
 /**
  * 当前登陆用户相关的一系列方法
  *
@@ -95,4 +98,40 @@ public interface LoginUserApi {
      */
     Long getCurrentUserCompanyId();
 
+
+    // ------------------- 身份切换 -------------------
+
+    /**
+     * 临时切换身份为指定账号id
+     *
+     * @param userId 指定userId
+     */
+    public void switchTo(Long userId);
+
+    /**
+     * 结束临时切换身份
+     */
+    public void endSwitch();
+
+    /**
+     * 当前是否正处于[身份临时切换]中
+     *
+     * @return 是否正处于[身份临时切换]中
+     */
+    public boolean isSwitch();
+
+    /**
+     * 返回[身份临时切换]的loginUser
+     *
+     * @return 返回[身份临时切换]的loginUser
+     */
+    public LoginUser getSwitchLoginUser();
+
+    /**
+     * 在一个代码段里方法内，临时切换身份为指定账号id
+     *
+     * @param userId   指定账号id
+     * @param consumer 要执行的方法
+     */
+    public void switchTo(Long userId, Consumer<Long> consumer);
 }

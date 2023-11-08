@@ -24,20 +24,27 @@
  */
 package cn.stylefeng.roses.kernel.auth.auth;
 
+import cn.hutool.core.util.ObjectUtil;
 import cn.stylefeng.roses.kernel.auth.api.LoginUserApi;
 import cn.stylefeng.roses.kernel.auth.api.SessionManagerApi;
+import cn.stylefeng.roses.kernel.auth.api.context.AuthJwtContext;
 import cn.stylefeng.roses.kernel.auth.api.context.LoginContext;
 import cn.stylefeng.roses.kernel.auth.api.context.LoginUserHolder;
+import cn.stylefeng.roses.kernel.auth.api.context.ProvisionalUserHolder;
 import cn.stylefeng.roses.kernel.auth.api.exception.AuthException;
 import cn.stylefeng.roses.kernel.auth.api.exception.enums.AuthExceptionEnum;
 import cn.stylefeng.roses.kernel.auth.api.loginuser.CommonLoginUserUtil;
 import cn.stylefeng.roses.kernel.auth.api.pojo.login.LoginUser;
+import cn.stylefeng.roses.kernel.auth.api.pojo.payload.DefaultJwtPayload;
 import cn.stylefeng.roses.kernel.sys.api.OrganizationServiceApi;
 import cn.stylefeng.roses.kernel.sys.api.SysUserServiceApi;
 import cn.stylefeng.roses.kernel.sys.api.pojo.org.CompanyDeptDTO;
+import cn.stylefeng.roses.kernel.sys.api.pojo.user.UserValidateDTO;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.util.function.Consumer;
+import java.util.function.Function;
 
 /**
  * 当前登陆用户的接口实现
@@ -64,6 +71,10 @@ public class LoginUserImpl implements LoginUserApi {
 
     @Override
     public LoginUser getLoginUser() throws AuthException {
+        // 如果正在[临时身份切换]，则返回临时身份
+        if(isSwitch()) {
+            return getSwitchLoginUser();
+        }
 
         // 先从ThreadLocal中获取
         LoginUser currentUser = LoginUserHolder.get();
@@ -142,6 +153,59 @@ public class LoginUserImpl implements LoginUserApi {
         }
 
         return orgCompanyInfo.getCompanyId();
+    }
+
+    /**
+     * 临时切换身份为指定账号id
+     *
+     * @param userId 指定userId
+     */
+    @Override
+    public void switchTo(Long userId) {
+        // 1. 获取用户密码的加密值和用户的状态
+        UserValidateDTO userValidateInfo = sysUserServiceApi.getUserLoginValidateDTO(userId);
+        // 2. 创建loginUser对象
+        LoginUser loginUser = new LoginUser(userValidateInfo.getUserId(), userValidateInfo.getAccount(), "", userValidateInfo.getTenantId());
+        ProvisionalUserHolder.set(loginUser);
+    }
+    /**
+     * 结束临时切换身份
+     */
+    @Override
+    public void endSwitch() {
+        ProvisionalUserHolder.remove();
+    }
+    /**
+     * 当前是否正处于[身份临时切换]中
+     *
+     * @return 是否正处于[身份临时切换]中
+     */
+    @Override
+    public boolean isSwitch() {
+        return ObjectUtil.isNotEmpty(ProvisionalUserHolder.get());
+    }
+
+    /**
+     * 返回[身份临时切换]的loginUser
+     *
+     * @return 返回[身份临时切换]的loginUser
+     */
+    @Override
+    public LoginUser getSwitchLoginUser() {
+        return ProvisionalUserHolder.get();
+    }
+
+    /**
+     * 在一个代码段里方法内，临时切换身份为指定账号id
+     *
+     * @param userId   指定账号id
+     * @param consumer 要执行的方法
+     */
+    @Override
+    public void switchTo(Long userId, Consumer<Long> consumer) {
+        switchTo(userId);
+        consumer.accept(userId);
+        endSwitch();
     }
 
 }
