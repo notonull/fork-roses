@@ -31,7 +31,6 @@ import cn.stylefeng.roses.kernel.security.xss.prop.XssProperties;
 import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 
 import static org.springframework.core.Ordered.HIGHEST_PRECEDENCE;
 
@@ -41,7 +40,6 @@ import static org.springframework.core.Ordered.HIGHEST_PRECEDENCE;
  * @author fengshuonan
  * @since 2021/1/13 23:05
  */
-@Configuration
 public class ProjectXssAutoConfiguration {
 
     /**
