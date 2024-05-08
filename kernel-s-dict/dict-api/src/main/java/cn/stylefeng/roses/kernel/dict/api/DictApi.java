@@ -42,6 +42,17 @@ public interface DictApi {
     /**
      * 通过字典类型编码和字典编码获取名称
      *
+     * @param dictTypeId 字典类型id
+     * @param dictCode   字典编码
+     * @return 字典名称
+     * @author fengshuonan
+     * @since 2024/5/9 0:12
+     */
+    String getDictName(Long dictTypeId, String dictCode);
+
+    /**
+     * 通过字典类型编码和字典编码获取名称
+     *
      * @param dictTypeCode 字典类型编码
      * @param dictCode     字典编码
      * @return 字典名称

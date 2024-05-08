@@ -201,6 +201,20 @@ public class DictServiceImpl extends ServiceImpl<DictMapper, SysDict> implements
     }
 
     @Override
+    public String getDictName(Long dictTypeId, String dictCode) {
+        LambdaQueryWrapper<SysDict> sysDictLambdaQueryWrapper = new LambdaQueryWrapper<>();
+        sysDictLambdaQueryWrapper.eq(SysDict::getDictTypeId, dictTypeId);
+        sysDictLambdaQueryWrapper.eq(SysDict::getDictCode, dictCode);
+        sysDictLambdaQueryWrapper.select(SysDict::getDictName);
+        SysDict sysDict = this.getOne(sysDictLambdaQueryWrapper, false);
+        if (ObjectUtil.isEmpty(sysDict)) {
+            return "";
+        }
+
+        return sysDict.getDictName();
+    }
+
+    @Override
     public String getDictName(String dictTypeCode, String dictCode) {
 
         // 获取字典类型编码对应的字典类型id
