@@ -145,6 +145,13 @@ public class SysMenu extends BaseExpandFieldEntity implements BasePidBuildModel 
     private Long appDesignBusinessId;
 
     /**
+     * 应用设计的视图id
+     */
+    @TableField("app_design_view_id")
+    @ChineseDescription("应用设计的视图id")
+    private Long appDesignViewId;
+
+    /**
      * 当前菜单的子菜单
      * <p>
      * 这个参数一般用在更新菜单树的顺序和上下级结构中
