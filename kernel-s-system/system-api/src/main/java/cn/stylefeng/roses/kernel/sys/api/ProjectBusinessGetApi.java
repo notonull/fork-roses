@@ -24,6 +24,7 @@
  */
 package cn.stylefeng.roses.kernel.sys.api;
 
+import cn.stylefeng.roses.kernel.sys.api.pojo.menu.BusinessViewDTO;
 import cn.stylefeng.roses.kernel.sys.api.pojo.menu.ProjectBusinessDTO;
 
 import java.util.List;
@@ -43,5 +44,13 @@ public interface ProjectBusinessGetApi {
      * @since 2024-01-10 17:19
      */
     List<ProjectBusinessDTO> getProjectBusinessList();
+
+    /**
+     * 获取业务下的所有视图列表
+     *
+     * @author fengshuonan
+     * @since 2024/5/13 16:52
+     */
+    List<BusinessViewDTO> getBusinessViewList(Long businessId);
 
 }
