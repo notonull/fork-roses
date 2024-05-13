@@ -132,6 +132,12 @@ public class SysMenuRequest extends BaseRequest {
     private Long appDesignBusinessId;
 
     /**
+     * 应用设计的视图id
+     */
+    @ChineseDescription("应用设计的视图id")
+    private Long appDesignViewId;
+
+    /**
      * 指定应用的所有菜单集合（树结构）
      */
     @ChineseDescription("指定应用的所有菜单集合（树结构）")
