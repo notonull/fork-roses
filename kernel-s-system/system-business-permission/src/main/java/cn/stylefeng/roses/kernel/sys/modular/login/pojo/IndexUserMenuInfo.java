@@ -90,6 +90,12 @@ public class IndexUserMenuInfo implements AbstractTreeNode<IndexUserMenuInfo> {
     private Long appDesignBusinessId;
 
     /**
+     * 应用设计的视图id
+     */
+    @ChineseDescription("应用设计的视图id")
+    private Long appDesignViewId;
+
+    /**
      * 子级菜单
      */
     @ChineseDescription("子级菜单")

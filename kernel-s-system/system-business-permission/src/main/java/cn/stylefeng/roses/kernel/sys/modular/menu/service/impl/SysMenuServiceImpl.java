@@ -124,7 +124,7 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
         sysMenuLambdaQueryWrapper.select(SysMenu::getAppId, SysMenu::getMenuName, SysMenu::getMenuCode, SysMenu::getMenuSort,
                 SysMenu::getMenuType, SysMenu::getAntdvComponent, SysMenu::getAntdvRouter, SysMenu::getAntdvVisible,
                 SysMenu::getAntdvActiveUrl, SysMenu::getAntdvLinkUrl, SysMenu::getAntdvIcon, SysMenu::getMenuParentId,
-                SysMenu::getAppDesignBusinessId);
+                SysMenu::getAppDesignBusinessId, SysMenu::getAppDesignViewId);
 
         SysMenu sysMenu = this.getOne(sysMenuLambdaQueryWrapper, false);
 
@@ -222,7 +222,7 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
         sysMenuLambdaQueryWrapper.select(SysMenu::getMenuId, SysMenu::getMenuParentId, SysMenu::getMenuPids, SysMenu::getAppId,
                 SysMenu::getMenuCode, SysMenu::getMenuName, SysMenu::getMenuType, SysMenu::getAntdvIcon, SysMenu::getAntdvVisible,
                 SysMenu::getAntdvActiveUrl, SysMenu::getAntdvRouter, SysMenu::getAntdvComponent, SysMenu::getMenuSort,
-                SysMenu::getAppDesignBusinessId);
+                SysMenu::getAppDesignBusinessId, SysMenu::getAppDesignViewId);
 
         sysMenuLambdaQueryWrapper.orderByAsc(SysMenu::getMenuSort);
 

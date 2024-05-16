@@ -370,6 +370,7 @@ public class UserIndexInfoService {
                     indexUserMenuInfo.setComponent(userMenuItem.getAntdvComponent());
                     indexUserMenuInfo.setSortNumber(userMenuItem.getMenuSort());
                     indexUserMenuInfo.setAppDesignBusinessId(userMenuItem.getAppDesignBusinessId());
+                    indexUserMenuInfo.setAppDesignViewId(userMenuItem.getAppDesignViewId());
                     appMenuList.add(indexUserMenuInfo);
                 }
             }
