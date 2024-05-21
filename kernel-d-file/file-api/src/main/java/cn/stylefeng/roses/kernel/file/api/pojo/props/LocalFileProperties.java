@@ -38,7 +38,7 @@ public class LocalFileProperties {
     /**
      * 本地文件存储位置（linux）
      */
-    private String localFileSavePathLinux = "/tmp/tempFilePath";
+    private String localFileSavePathLinux = "/opt/gunsFilePath";
 
     /**
      * 本地文件存储位置（windows）
