@@ -115,7 +115,7 @@
         <roses.version>8.1.7</roses.version>
         <hutool.version>5.8.16</hutool.version>
         <fastjson.version>1.2.83</fastjson.version>
-        <lombok.versin>1.18.26</lombok.versin>
+        <lombok.versin>1.18.32</lombok.versin>
         <mp.version>3.5.3.1</mp.version>
         <mysql-connector-java.version>8.0.33</mysql-connector-java.version>
         <druid.version>1.2.22</druid.version>
