@@ -179,4 +179,15 @@ public interface SysUserServiceApi {
      */
     List<SimpleUserDTO> batchGetUserSimpleInfoList(Set<Long> userIdList);
 
+    /**
+     * 简单添加用户，基于一些基本信息，直接添加用户，简化版添加用户
+     *
+     * @param addUserDTO 添加用户的请求
+     * @param orgId      用户所属的组织机构id
+     * @param positionId 用户职位id
+     * @author fengshuonan
+     * @since 2024/5/23 23:48
+     */
+    void simpleAddUser(AddUserDTO addUserDTO, Long orgId, Long positionId);
+
 }

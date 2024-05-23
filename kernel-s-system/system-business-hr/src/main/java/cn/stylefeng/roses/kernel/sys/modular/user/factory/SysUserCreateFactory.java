@@ -2,8 +2,13 @@ package cn.stylefeng.roses.kernel.sys.modular.user.factory;
 
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ObjectUtil;
+import cn.stylefeng.roses.kernel.rule.enums.StatusEnum;
+import cn.stylefeng.roses.kernel.rule.enums.YesOrNotEnum;
+import cn.stylefeng.roses.kernel.sys.api.pojo.user.AddUserDTO;
 import cn.stylefeng.roses.kernel.sys.modular.user.entity.SysUser;
+import cn.stylefeng.roses.kernel.sys.modular.user.entity.SysUserOrg;
 import cn.stylefeng.roses.kernel.sys.modular.user.pojo.request.SysUserRequest;
+import com.baomidou.mybatisplus.core.toolkit.IdWorker;
 
 /**
  * 用户信息填充，用于创建和修改用户时，添加一些基础信息
@@ -44,6 +49,52 @@ public class SysUserCreateFactory {
         if (ObjectUtil.isNotEmpty(sysUserRequest.getAvatar())) {
             sysUser.setAvatar(sysUserRequest.getAvatar());
         }
+    }
+
+    /**
+     * 通过添加用户的dto创建用户
+     *
+     * @author fengshuonan
+     * @since 2024/5/23 23:51
+     */
+    public static SysUser createSimpleAddUser(AddUserDTO addUserDTO) {
+        SysUser sysUser = new SysUser();
+
+        // 设置主键
+        sysUser.setUserId(IdWorker.getId());
+
+        // 设置账号
+        sysUser.setAccount(addUserDTO.getAccount());
+
+        // 设置昵称
+        sysUser.setNickName(addUserDTO.getNickName());
+
+        // 设置邮箱
+        sysUser.setEmail(addUserDTO.getEmail());
+
+        // 设置密码
+        sysUser.setPassword(addUserDTO.getPassword());
+
+        // 设置密码盐
+        sysUser.setPasswordSalt(addUserDTO.getPasswordSalt());
+
+        return sysUser;
+    }
+
+    /**
+     * 创建一个用户的所属机构，假设用户只有一个机构信息
+     *
+     * @author fengshuonan
+     * @since 2024/5/24 0:02
+     */
+    public static SysUserOrg createOneUserOrg(Long userId, Long orgId, Long positionId) {
+        SysUserOrg sysUserOrg = new SysUserOrg();
+        sysUserOrg.setUserId(userId);
+        sysUserOrg.setOrgId(orgId);
+        sysUserOrg.setPositionId(positionId);
+        sysUserOrg.setMainFlag(YesOrNotEnum.Y.getCode());
+        sysUserOrg.setStatusFlag(StatusEnum.ENABLE.getCode());
+        return sysUserOrg;
     }
 
 }

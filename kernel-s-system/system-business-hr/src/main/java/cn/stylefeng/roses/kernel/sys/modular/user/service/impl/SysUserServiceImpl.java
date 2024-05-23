@@ -2,6 +2,7 @@ package cn.stylefeng.roses.kernel.sys.modular.user.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollectionUtil;
+import cn.hutool.core.collection.ListUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.extra.spring.SpringUtil;
 import cn.stylefeng.roses.kernel.auth.api.TenantCodeGetApi;
@@ -792,6 +793,33 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         }
 
         return simpleUserDTOS;
+    }
+
+    @Override
+    public void simpleAddUser(AddUserDTO addUserDTO, Long orgId, Long positionId) {
+
+        SysUser simpleUser = SysUserCreateFactory.createSimpleAddUser(addUserDTO);
+
+        // 设置用户默认头像
+        simpleUser.setAvatar(FileConstants.DEFAULT_AVATAR_FILE_ID);
+
+        this.save(simpleUser);
+
+        // 记录一个密码修改记录
+        securityConfigService.recordPasswordEditLog(simpleUser.getUserId(), simpleUser.getPassword(), simpleUser.getPasswordSalt());
+
+        // 更新用户的任职信息，用户有且只有一个所属机构
+        sysUserOrgService.updateUserOrg(simpleUser.getUserId(),
+                ListUtil.of(
+                        SysUserCreateFactory.createOneUserOrg(simpleUser.getUserId(), orgId, positionId)));
+
+        // 添加用户一个默认角色
+        sysUserRoleService.bindUserDefaultRole(simpleUser.getUserId());
+
+        // 记录日志
+        BusinessLogUtil.setLogTitle("新增用户，用户账号：" + simpleUser.getAccount());
+        BusinessLogUtil.addContent("新增用户账号信息：", simpleUser.getAccount());
+        BusinessLogUtil.addContent("用户详细信息如下：\n", simpleUser);
     }
 
     /**
