@@ -9,6 +9,7 @@ import cn.stylefeng.roses.kernel.scanner.api.annotation.ApiResource;
 import cn.stylefeng.roses.kernel.scanner.api.annotation.GetResource;
 import cn.stylefeng.roses.kernel.scanner.api.annotation.PostResource;
 import cn.stylefeng.roses.kernel.sys.api.constants.PermissionCodeConstants;
+import cn.stylefeng.roses.kernel.sys.api.expander.SysConfigExpander;
 import cn.stylefeng.roses.kernel.sys.modular.user.entity.SysUser;
 import cn.stylefeng.roses.kernel.sys.modular.user.pojo.request.SysUserRequest;
 import cn.stylefeng.roses.kernel.sys.modular.user.pojo.request.SysUserRoleRequest;
@@ -152,7 +153,11 @@ public class SysUserController {
             requirePermissionCode = PermissionCodeConstants.RESET_PASSWORD)
     @BizLog(logTypeCode = PermissionCodeConstants.RESET_PASSWORD)
     public ResponseData<?> resetPassword(@RequestBody @Validated(SysUserRequest.resetPassword.class) SysUserRequest sysUserRequest) {
-        sysUserService.resetPassword(sysUserRequest);
+
+        // 获取系统配置的默认密码
+        String password = SysConfigExpander.getDefaultPassWord();
+
+        sysUserService.resetPassword(sysUserRequest.getUserId(), password);
         return new SuccessResponseData<>();
     }
 

@@ -30,7 +30,6 @@ import cn.stylefeng.roses.kernel.sys.api.SecurityConfigService;
 import cn.stylefeng.roses.kernel.sys.api.callback.RemoveUserCallbackApi;
 import cn.stylefeng.roses.kernel.sys.api.constants.SysConstants;
 import cn.stylefeng.roses.kernel.sys.api.enums.user.UserStatusEnum;
-import cn.stylefeng.roses.kernel.sys.api.expander.SysConfigExpander;
 import cn.stylefeng.roses.kernel.sys.api.pojo.user.*;
 import cn.stylefeng.roses.kernel.sys.modular.user.entity.SysUser;
 import cn.stylefeng.roses.kernel.sys.modular.user.enums.SysUserExceptionEnum;
@@ -293,15 +292,12 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     }
 
     @Override
-    public void resetPassword(SysUserRequest sysUserRequest) {
+    public void resetPassword(Long userId, String newPassword) {
 
-        SysUser sysUser = this.querySysUser(sysUserRequest);
-
-        // 获取系统配置的默认密码
-        String password = SysConfigExpander.getDefaultPassWord();
+        SysUser sysUser = this.getById(userId);
 
         // 密码加密后，存储到数据库中
-        SaltedEncryptResult saltedEncryptResult = passwordStoredEncryptApi.encryptWithSalt(password);
+        SaltedEncryptResult saltedEncryptResult = passwordStoredEncryptApi.encryptWithSalt(newPassword);
         sysUser.setPassword(saltedEncryptResult.getEncryptPassword());
         sysUser.setPasswordSalt(saltedEncryptResult.getPasswordSalt());
 

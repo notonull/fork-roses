@@ -198,4 +198,12 @@ public interface SysUserServiceApi {
      */
     UserInfoDetailDTO getUserDetailByEmail(String email);
 
+    /**
+     * 重置用户密码
+     *
+     * @author fengshuonan
+     * @since 2023/6/12 14:55
+     */
+    void resetPassword(Long userId, String newPassword);
+
 }

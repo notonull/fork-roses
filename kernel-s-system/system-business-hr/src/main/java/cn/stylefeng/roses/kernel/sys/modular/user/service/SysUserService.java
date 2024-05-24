@@ -1,7 +1,6 @@
 package cn.stylefeng.roses.kernel.sys.modular.user.service;
 
 import cn.stylefeng.roses.kernel.db.api.pojo.page.PageResult;
-import cn.stylefeng.roses.kernel.log.api.pojo.entity.SysLogBusinessContent;
 import cn.stylefeng.roses.kernel.rule.pojo.dict.SimpleDict;
 import cn.stylefeng.roses.kernel.sys.api.SysUserServiceApi;
 import cn.stylefeng.roses.kernel.sys.modular.user.entity.SysUser;
@@ -90,14 +89,6 @@ public interface SysUserService extends IService<SysUser>, SysUserServiceApi {
      * @since 2023/6/12 10:59
      */
     void updateStatus(SysUserRequest sysUserRequest);
-
-    /**
-     * 重置用户密码
-     *
-     * @author fengshuonan
-     * @since 2023/6/12 14:55
-     */
-    void resetPassword(SysUserRequest sysUserRequest);
 
     /**
      * 获取当前用户的个人信息详情
