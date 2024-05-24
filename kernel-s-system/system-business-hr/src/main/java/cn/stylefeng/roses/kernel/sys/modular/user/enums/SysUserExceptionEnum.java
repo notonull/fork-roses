@@ -73,7 +73,12 @@ public enum SysUserExceptionEnum implements AbstractExceptionEnum {
     /**
      * 组织机构id为空，请检查参数
      */
-    ORG_ID_EMPTY_ERROR(RuleConstants.USER_OPERATION_ERROR_TYPE_CODE + "10012", "组织机构id为空，请检查参数");
+    ORG_ID_EMPTY_ERROR(RuleConstants.USER_OPERATION_ERROR_TYPE_CODE + "10012", "组织机构id为空，请检查参数"),
+
+    /**
+     * 用户邮箱存在重复
+     */
+    EMAIL_REPEAT(RuleConstants.USER_OPERATION_ERROR_TYPE_CODE + "10013", "用户邮箱存在重复");
 
     /**
      * 错误编码

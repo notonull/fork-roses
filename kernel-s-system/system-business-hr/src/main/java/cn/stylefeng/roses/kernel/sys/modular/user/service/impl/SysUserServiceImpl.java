@@ -822,6 +822,29 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         BusinessLogUtil.addContent("用户详细信息如下：\n", simpleUser);
     }
 
+    @Override
+    public UserInfoDetailDTO getUserDetailByEmail(String email) {
+
+        LambdaQueryWrapper<SysUser> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+        lambdaQueryWrapper.eq(SysUser::getEmail, email);
+        lambdaQueryWrapper.select(SysUser::getUserId, SysUser::getRealName, SysUser::getNickName, SysUser::getAccount, SysUser::getBirthday, SysUser::getSex, SysUser::getEmail, SysUser::getPhone,
+                SysUser::getTel, SysUser::getSuperAdminFlag, SysUser::getStatusFlag, SysUser::getUserSort, SysUser::getMasterUserId);
+        List<SysUser> list = this.list(lambdaQueryWrapper);
+        if (ObjectUtil.isEmpty(list)) {
+            return null;
+        }
+
+        if (list.size() > 1) {
+            throw new ServiceException(SysUserExceptionEnum.EMAIL_REPEAT);
+        }
+
+        SysUser sysUser = list.get(0);
+
+        UserInfoDetailDTO userInfoDetailDTO = new UserInfoDetailDTO();
+        BeanUtil.copyProperties(sysUser, userInfoDetailDTO);
+        return userInfoDetailDTO;
+    }
+
     /**
      * 获取信息
      *

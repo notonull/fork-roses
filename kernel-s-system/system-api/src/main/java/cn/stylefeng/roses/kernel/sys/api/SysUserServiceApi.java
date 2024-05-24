@@ -190,4 +190,12 @@ public interface SysUserServiceApi {
      */
     void simpleAddUser(AddUserDTO addUserDTO, Long orgId, Long positionId);
 
+    /**
+     * 通过用户的邮箱获取用户的详细信息
+     *
+     * @author fengshuonan
+     * @since 2024/5/24 9:30
+     */
+    UserInfoDetailDTO getUserDetailByEmail(String email);
+
 }
