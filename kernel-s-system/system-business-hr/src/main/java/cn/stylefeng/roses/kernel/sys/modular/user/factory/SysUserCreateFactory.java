@@ -2,6 +2,8 @@ package cn.stylefeng.roses.kernel.sys.modular.user.factory;
 
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ObjectUtil;
+import cn.stylefeng.roses.kernel.file.api.constants.FileConstants;
+import cn.stylefeng.roses.kernel.rule.enums.SexEnum;
 import cn.stylefeng.roses.kernel.rule.enums.StatusEnum;
 import cn.stylefeng.roses.kernel.rule.enums.YesOrNotEnum;
 import cn.stylefeng.roses.kernel.sys.api.pojo.user.AddUserDTO;
@@ -77,6 +79,18 @@ public class SysUserCreateFactory {
 
         // 设置密码盐
         sysUser.setPasswordSalt(addUserDTO.getPasswordSalt());
+
+        // 设置性别
+        sysUser.setSex(SexEnum.M.getCode());
+
+        // 设置默认非管理员
+        sysUser.setSuperAdminFlag(YesOrNotEnum.N.getCode());
+
+        // 设置状态开启
+        sysUser.setStatusFlag(StatusEnum.ENABLE.getCode());
+
+        // 设置用户默认头像
+        sysUser.setAvatar(FileConstants.DEFAULT_AVATAR_FILE_ID);
 
         return sysUser;
     }

@@ -796,9 +796,6 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 
         SysUser simpleUser = SysUserCreateFactory.createSimpleAddUser(addUserDTO);
 
-        // 设置用户默认头像
-        simpleUser.setAvatar(FileConstants.DEFAULT_AVATAR_FILE_ID);
-
         this.save(simpleUser);
 
         // 记录一个密码修改记录
