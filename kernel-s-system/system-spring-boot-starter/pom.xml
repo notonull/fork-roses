@@ -103,13 +103,6 @@
             <version>${roses.version}</version>
         </dependency>
 
-        <!--c端用户-->
-        <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
-            <artifactId>customer-spring-boot-starter</artifactId>
-            <version>${roses.version}</version>
-        </dependency>
-
         <!--日志模块-->
         <dependency>
             <groupId>cn.stylefeng.roses</groupId>
