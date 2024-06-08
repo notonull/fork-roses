@@ -92,6 +92,9 @@ public class SysUserCreateFactory {
         // 设置用户默认头像
         sysUser.setAvatar(FileConstants.DEFAULT_AVATAR_FILE_ID);
 
+        // 设置真是姓名为昵称一样
+        sysUser.setRealName(addUserDTO.getNickName());
+
         return sysUser;
     }
 
