@@ -34,6 +34,7 @@ public class CaptchaController {
     @GetResource(name = "获取拖拽验证码的图片", path = "/getDragCaptcha", requiredLogin = false)
     public ResponseData<DragCaptchaImageDTO> getDragCaptcha() {
         DragCaptchaImageDTO captcha = dragCaptchaApi.createCaptcha();
+        log.info("拖拽验证码的图片信息：key={}，x={}，Y={}", captcha.getKey(), captcha.getLocationX(), captcha.getLocationY());
         captcha.setLocationX(null);
         return new SuccessResponseData<>(captcha);
     }
