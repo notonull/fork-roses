@@ -26,11 +26,11 @@ package cn.stylefeng.roses.kernel.db.mp.datascope.aop;
 
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.extra.spring.SpringUtil;
-import cn.stylefeng.roses.kernel.db.api.constants.DbConstants;
 import cn.stylefeng.roses.kernel.db.mp.datascope.UserRoleDataScopeApi;
 import cn.stylefeng.roses.kernel.db.mp.datascope.annotations.DataScope;
 import cn.stylefeng.roses.kernel.db.mp.datascope.config.DataScopeConfig;
 import cn.stylefeng.roses.kernel.db.mp.datascope.holder.DataScopeHolder;
+import cn.stylefeng.roses.kernel.rule.constants.ProjectAopSortConstants;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.Signature;
@@ -120,7 +120,7 @@ public class DataScopeAop implements Ordered {
      */
     @Override
     public int getOrder() {
-        return DbConstants.DATA_SCOPE_AOP_ORDER;
+        return ProjectAopSortConstants.DATA_SCOPE_AOP_ORDER;
     }
 
 }

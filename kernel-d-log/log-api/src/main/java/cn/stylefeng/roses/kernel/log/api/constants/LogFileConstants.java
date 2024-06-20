@@ -33,16 +33,6 @@ package cn.stylefeng.roses.kernel.log.api.constants;
 public interface LogFileConstants {
 
     /**
-     * 默认api日志记录的aop的顺序
-     */
-    Integer DEFAULT_API_LOG_AOP_SORT = 500;
-
-    /**
-     * 默认业务日志记录的aop的顺序
-     */
-    Integer DEFAULT_BUSINESS_LOG_AOP_SORT = 400;
-
-    /**
      * 默认全局记录日志的开关
      */
     Boolean DEFAULT_GLOBAL_LOG_FLAG = false;

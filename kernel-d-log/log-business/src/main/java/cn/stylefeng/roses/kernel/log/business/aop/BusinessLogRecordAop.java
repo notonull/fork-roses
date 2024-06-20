@@ -27,11 +27,11 @@ package cn.stylefeng.roses.kernel.log.business.aop;
 import cn.hutool.core.util.ObjectUtil;
 import cn.stylefeng.roses.kernel.auth.api.context.LoginContext;
 import cn.stylefeng.roses.kernel.auth.api.pojo.login.LoginUser;
-import cn.stylefeng.roses.kernel.log.api.constants.LogFileConstants;
 import cn.stylefeng.roses.kernel.log.api.context.BusinessLogHolder;
 import cn.stylefeng.roses.kernel.log.api.pojo.entity.SysLogBusiness;
 import cn.stylefeng.roses.kernel.log.business.service.SysLogBusinessService;
 import cn.stylefeng.roses.kernel.rule.annotation.BizLog;
+import cn.stylefeng.roses.kernel.rule.constants.ProjectAopSortConstants;
 import cn.stylefeng.roses.kernel.rule.util.HttpServletUtil;
 import com.baomidou.mybatisplus.core.toolkit.IdWorker;
 import lombok.extern.slf4j.Slf4j;
@@ -149,7 +149,7 @@ public class BusinessLogRecordAop implements Ordered {
 
     @Override
     public int getOrder() {
-        return LogFileConstants.DEFAULT_BUSINESS_LOG_AOP_SORT;
+        return ProjectAopSortConstants.DEFAULT_BUSINESS_LOG_AOP_SORT;
     }
 
 }

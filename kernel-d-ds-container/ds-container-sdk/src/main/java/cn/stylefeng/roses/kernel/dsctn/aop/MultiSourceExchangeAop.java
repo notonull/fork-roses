@@ -26,6 +26,7 @@ package cn.stylefeng.roses.kernel.dsctn.aop;
 
 import cn.stylefeng.roses.kernel.dsctn.api.annotation.DataSource;
 import cn.stylefeng.roses.kernel.dsctn.api.context.CurrentDataSourceContext;
+import cn.stylefeng.roses.kernel.rule.constants.ProjectAopSortConstants;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.Signature;
@@ -38,7 +39,6 @@ import org.springframework.core.Ordered;
 import java.lang.reflect.Method;
 
 import static cn.stylefeng.roses.kernel.dsctn.api.constants.DatasourceContainerConstants.MASTER_DATASOURCE_NAME;
-import static cn.stylefeng.roses.kernel.dsctn.api.constants.DatasourceContainerConstants.MULTI_DATA_SOURCE_EXCHANGE_AOP;
 
 
 /**
@@ -97,7 +97,7 @@ public class MultiSourceExchangeAop implements Ordered {
      */
     @Override
     public int getOrder() {
-        return MULTI_DATA_SOURCE_EXCHANGE_AOP;
+        return ProjectAopSortConstants.MULTI_DATA_SOURCE_EXCHANGE_AOP;
     }
 
 }

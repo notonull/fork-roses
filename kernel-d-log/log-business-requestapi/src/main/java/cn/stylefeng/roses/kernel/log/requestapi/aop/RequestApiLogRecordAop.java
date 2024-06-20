@@ -27,7 +27,6 @@ package cn.stylefeng.roses.kernel.log.requestapi.aop;
 import cn.hutool.core.util.ObjectUtil;
 import cn.stylefeng.roses.kernel.auth.api.context.LoginContext;
 import cn.stylefeng.roses.kernel.auth.api.pojo.login.LoginUser;
-import cn.stylefeng.roses.kernel.log.api.constants.LogFileConstants;
 import cn.stylefeng.roses.kernel.log.api.expander.LogConfigExpander;
 import cn.stylefeng.roses.kernel.log.api.factory.LogRecordFactory;
 import cn.stylefeng.roses.kernel.log.api.factory.appender.AuthedLogAppender;
@@ -36,6 +35,7 @@ import cn.stylefeng.roses.kernel.log.api.factory.appender.ParamsLogAppender;
 import cn.stylefeng.roses.kernel.log.api.pojo.record.LogRecordDTO;
 import cn.stylefeng.roses.kernel.log.requestapi.LogRecordApi;
 import cn.stylefeng.roses.kernel.rule.annotation.ApiLog;
+import cn.stylefeng.roses.kernel.rule.constants.ProjectAopSortConstants;
 import cn.stylefeng.roses.kernel.scanner.api.annotation.ApiResource;
 import cn.stylefeng.roses.kernel.scanner.api.annotation.GetResource;
 import cn.stylefeng.roses.kernel.scanner.api.annotation.PostResource;
@@ -190,7 +190,7 @@ public class RequestApiLogRecordAop implements Ordered {
 
     @Override
     public int getOrder() {
-        return LogFileConstants.DEFAULT_API_LOG_AOP_SORT;
+        return ProjectAopSortConstants.DEFAULT_API_LOG_AOP_SORT;
     }
 
     /**
