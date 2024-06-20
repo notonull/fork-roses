@@ -792,7 +792,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     }
 
     @Override
-    public void simpleAddUser(AddUserDTO addUserDTO, Long orgId, Long positionId) {
+    public Long simpleAddUser(AddUserDTO addUserDTO, Long orgId, Long positionId) {
 
         SysUser simpleUser = SysUserCreateFactory.createSimpleAddUser(addUserDTO);
 
@@ -813,6 +813,8 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         BusinessLogUtil.setLogTitle("新增用户，用户账号：" + simpleUser.getAccount());
         BusinessLogUtil.addContent("新增用户账号信息：", simpleUser.getAccount());
         BusinessLogUtil.addContent("用户详细信息如下：\n", simpleUser);
+
+        return simpleUser.getUserId();
     }
 
     @Override

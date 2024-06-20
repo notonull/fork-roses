@@ -188,7 +188,7 @@ public interface SysUserServiceApi {
      * @author fengshuonan
      * @since 2024/5/23 23:48
      */
-    void simpleAddUser(AddUserDTO addUserDTO, Long orgId, Long positionId);
+    Long simpleAddUser(AddUserDTO addUserDTO, Long orgId, Long positionId);
 
     /**
      * 通过用户的邮箱获取用户的详细信息
