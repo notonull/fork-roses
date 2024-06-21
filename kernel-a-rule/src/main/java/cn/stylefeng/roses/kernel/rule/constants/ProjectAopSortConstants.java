@@ -21,6 +21,11 @@ public interface ProjectAopSortConstants {
     int DATA_SCOPE_AOP_ORDER = 100;
 
     /**
+     * 事务的AOP顺序
+     */
+    int TRANSACTION_AOP_ORDER = 200;
+
+    /**
      * 默认业务日志记录的aop的顺序
      */
     Integer DEFAULT_BUSINESS_LOG_AOP_SORT = 400;
