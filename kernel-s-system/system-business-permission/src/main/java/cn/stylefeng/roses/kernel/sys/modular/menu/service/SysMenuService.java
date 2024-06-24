@@ -7,6 +7,7 @@ import cn.stylefeng.roses.kernel.sys.modular.menu.pojo.response.AppGroupDetail;
 import com.baomidou.mybatisplus.extension.service.IService;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -123,5 +124,14 @@ public interface SysMenuService extends IService<SysMenu>, SysMenuServiceApi {
      * @since 2023/6/21 0:44
      */
     List<String> getMenuCodeList(List<Long> menuIdList);
+
+    /**
+     * 获取所有菜单的id和父级id的映射关系
+     *
+     * @return 菜单id和父级id的映射关系
+     * @author fengshuonan
+     * @since 2024/6/24 12:38
+     */
+    Map<Long, Long> getMenuIdParentIdMap();
 
 }

@@ -3,6 +3,7 @@ package cn.stylefeng.roses.kernel.sys.modular.role.service.impl;
 import cn.hutool.core.collection.ListUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.stylefeng.roses.kernel.sys.modular.menu.entity.SysMenuOptions;
+import cn.stylefeng.roses.kernel.sys.modular.menu.factory.MenuPathCalcFactory;
 import cn.stylefeng.roses.kernel.sys.modular.menu.service.SysMenuOptionsService;
 import cn.stylefeng.roses.kernel.sys.modular.menu.service.SysMenuService;
 import cn.stylefeng.roses.kernel.sys.modular.role.action.RoleAssignOperateAction;
@@ -67,9 +68,13 @@ public class RoleBindMenuImpl implements RoleAssignOperateAction, RoleBindLimitA
             return;
         }
 
+        // 【2024年6月24日】获取菜单的所有id和parentId，后续判断删除的节点的父级没有其他自己节点时候使用
+        Map<Long, Long> menuIdParentIdMap = sysMenuService.getMenuIdParentIdMap();
+        Set<Long> needToDelete = MenuPathCalcFactory.getMenuParentIds(menuId, menuIdParentIdMap);
+
         // 1. 先取消绑定角色和菜单
         LambdaQueryWrapper<SysRoleMenu> sysRoleMenuLambdaQueryWrapper = new LambdaQueryWrapper<>();
-        sysRoleMenuLambdaQueryWrapper.eq(SysRoleMenu::getMenuId, menuId);
+        sysRoleMenuLambdaQueryWrapper.in(SysRoleMenu::getMenuId, needToDelete);
         sysRoleMenuLambdaQueryWrapper.eq(SysRoleMenu::getRoleId, roleId);
         this.sysRoleMenuService.remove(sysRoleMenuLambdaQueryWrapper);
 

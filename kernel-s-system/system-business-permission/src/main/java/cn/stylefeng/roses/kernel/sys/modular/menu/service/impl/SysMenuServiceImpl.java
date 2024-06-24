@@ -272,6 +272,19 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
     }
 
     @Override
+    public Map<Long, Long> getMenuIdParentIdMap() {
+        LambdaQueryWrapper<SysMenu> sysMenuLambdaQueryWrapper = new LambdaQueryWrapper<>();
+        sysMenuLambdaQueryWrapper.select(SysMenu::getMenuId, SysMenu::getMenuParentId);
+        List<SysMenu> sysMenuList = this.list(sysMenuLambdaQueryWrapper);
+
+        if (ObjectUtil.isEmpty(sysMenuList)) {
+            return new HashMap<>();
+        }
+
+        return sysMenuList.stream().collect(Collectors.toMap(SysMenu::getMenuId, SysMenu::getMenuParentId));
+    }
+
+    @Override
     public List<AppGroupDetail> getAppMenuGroupDetail(SysMenuRequest sysMenuRequest) {
 
         // 1. 获取所有应用列表
