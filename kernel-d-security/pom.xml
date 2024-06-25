@@ -24,6 +24,7 @@
         <module>security-sdk-xss</module>
         <module>security-sdk-request-encrypt-and-decode</module>
         <module>security-sdk-database-field</module>
+        <module>security-sdk-guomi</module>
         <module>security-spring-boot-starter</module>
     </modules>
 
