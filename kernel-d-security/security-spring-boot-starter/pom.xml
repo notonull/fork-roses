@@ -52,6 +52,13 @@
             <version>${roses.version}</version>
         </dependency>
 
+        <!--国密加解密支持以及请求加密解密-->
+        <dependency>
+            <groupId>cn.stylefeng.roses</groupId>
+            <artifactId>security-sdk-request-encrypt-and-decode</artifactId>
+            <version>${roses.version}</version>
+        </dependency>
+
         <!--缓存，可选依赖-->
         <dependency>
             <groupId>cn.stylefeng.roses</groupId>
