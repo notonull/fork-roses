@@ -3,6 +3,7 @@ package cn.stylefeng.roses.kernel.security.guomi;
 import cn.hutool.crypto.SmUtil;
 import cn.hutool.crypto.asymmetric.KeyType;
 import cn.hutool.crypto.asymmetric.SM2;
+import cn.hutool.crypto.symmetric.SM4;
 import cn.stylefeng.roses.kernel.security.guomi.expander.GuomiConfigExpander;
 
 import java.nio.charset.StandardCharsets;
@@ -54,5 +55,31 @@ public class GuomiUtil {
     public static String sm3(String text) {
         return SmUtil.sm3(text);
     }
+
+    /**
+     * 国密SM4加密，对称加密
+     *
+     * @author fengshuonan
+     * @since 2024/6/26 10:16
+     */
+    public static String sm4Encrypt(String text) {
+        String sm4Key = GuomiConfigExpander.getSM4Key();
+        SM4 sm4 = SmUtil.sm4(sm4Key.getBytes());
+        return sm4.encryptBase64(text, StandardCharsets.UTF_8);
+    }
+
+    /**
+     * 国密SM4解密，对称加密
+     *
+     * @author fengshuonan
+     * @since 2024/6/26 10:16
+     */
+    public static String sm4Decrypt(String encryptedStr) {
+        String sm4Key = GuomiConfigExpander.getSM4Key();
+        SM4 sm4 = SmUtil.sm4(sm4Key.getBytes());
+        return sm4.decryptStr(encryptedStr, StandardCharsets.UTF_8);
+    }
+
+
 
 }

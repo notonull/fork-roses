@@ -55,4 +55,14 @@ public class GuomiConfigExpander {
         return ConfigContext.me().getConfigValue(GuomiConstants.GUOMI_SM2_PUBLIC_KEY, String.class);
     }
 
+    /**
+     * SM4 对称加密的秘钥
+     *
+     * @author fengshuonan
+     * @since 2024/6/26 10:15
+     */
+    public static String getSM4Key() {
+        return ConfigContext.me().getConfigValue(GuomiConstants.GUOMI_SM4_KEY, String.class);
+    }
+
 }

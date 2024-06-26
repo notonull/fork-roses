@@ -1,7 +1,9 @@
 package cn.stylefeng.roses.kernel.security.guomi.config;
 
 import cn.hutool.core.codec.Base64;
+import cn.hutool.crypto.KeyUtil;
 import cn.hutool.crypto.SecureUtil;
+import cn.hutool.crypto.symmetric.SM4;
 import cn.stylefeng.roses.kernel.config.api.ConfigInitStrategyApi;
 import cn.stylefeng.roses.kernel.config.api.pojo.ConfigInitItem;
 import cn.stylefeng.roses.kernel.security.guomi.constants.GuomiConstants;
@@ -42,6 +44,10 @@ public class GuomiConfigStrategyImpl implements ConfigInitStrategyApi {
 
         byte[] privateKey = pair.getPrivate().getEncoded();
         configInitItems.add(new ConfigInitItem("国密算法SM2-私钥", GuomiConstants.GUOMI_SM2_PRIVATE_KEY, Base64.encode(privateKey), "国密SM2非对称加密，私钥生成"));
+
+        // 生成SM4的对称加密的秘钥
+        byte[] sm4Key = KeyUtil.generateKey(SM4.ALGORITHM_NAME, 128).getEncoded();
+        configInitItems.add(new ConfigInitItem("国密算法SM4-对称秘钥", GuomiConstants.GUOMI_SM4_KEY, Base64.encode(sm4Key), "国密SM4对称加密，秘钥生成"));
 
         return configInitItems;
     }

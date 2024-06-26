@@ -18,4 +18,9 @@ public interface GuomiConstants {
      */
     String GUOMI_SM2_PUBLIC_KEY = "GUOMI_SM2_PUBLIC_KEY";
 
+    /**
+     * 国密，SM4对称加密需要的秘钥
+     */
+    String GUOMI_SM4_KEY = "GUOMI_SM4_KEY";
+
 }
