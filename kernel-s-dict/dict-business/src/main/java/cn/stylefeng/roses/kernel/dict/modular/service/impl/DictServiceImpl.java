@@ -347,7 +347,7 @@ public class DictServiceImpl extends ServiceImpl<DictMapper, SysDict> implements
 
         // 获取所有字典类型
         LambdaQueryWrapper<SysDictType> dictTypeLambdaQueryWrapper = new LambdaQueryWrapper<>();
-        dictTypeLambdaQueryWrapper.select(SysDictType::getDictTypeCode, SysDictType::getDictTypeName);
+        dictTypeLambdaQueryWrapper.select(SysDictType::getDictTypeId, SysDictType::getDictTypeCode, SysDictType::getDictTypeName);
         dictTypeLambdaQueryWrapper.orderByAsc(SysDictType::getDictTypeSort);
         List<SysDictType> dictTypeList = this.dictTypeService.list(dictTypeLambdaQueryWrapper);
 
