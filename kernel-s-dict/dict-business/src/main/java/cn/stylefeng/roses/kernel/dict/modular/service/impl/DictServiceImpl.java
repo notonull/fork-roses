@@ -369,7 +369,7 @@ public class DictServiceImpl extends ServiceImpl<DictMapper, SysDict> implements
         // 遍历所有字典，把字典信息装配到字典类型信息里
         for (SysDict sysDict : dictList) {
             Long dictTypeId = sysDict.getDictTypeId();
-            if (ObjectUtil.isNotEmpty(dictTypeId)) {
+            if (ObjectUtil.isEmpty(dictTypeId)) {
                 continue;
             }
             DictTreeDto dictTreeDto = dictTypeMap.get(dictTypeId);
