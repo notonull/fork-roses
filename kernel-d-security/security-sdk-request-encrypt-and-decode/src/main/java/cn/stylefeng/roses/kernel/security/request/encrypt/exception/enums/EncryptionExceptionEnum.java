@@ -15,19 +15,14 @@ import lombok.Getter;
 public enum EncryptionExceptionEnum implements AbstractExceptionEnum {
 
     /**
-     * 请求的json解析异常
-     */
-    REQUEST_JSON_PARSE_ERROR(RuleConstants.BUSINESS_ERROR_TYPE_CODE + EncryptionConstants.ENCRYPTION_EXCEPTION_STEP_CODE + "01", "请求的json解析异常"),
-
-    /**
-     * 请求的json格式错误，未包含加密的data字段数据以及加密的key字段
-     */
-    REQUEST_JSON_ERROR(RuleConstants.BUSINESS_ERROR_TYPE_CODE + EncryptionConstants.ENCRYPTION_EXCEPTION_STEP_CODE + "02", "请求的json格式错误，未包含加密的data字段数据以及加密的key字段"),
-
-    /**
      * 请求解密失败，原始数据格式错误，原始数据要符合EncryptionDTO类的规范
      */
-    RSA_DECRYPT_ERROR(RuleConstants.BUSINESS_ERROR_TYPE_CODE + EncryptionConstants.ENCRYPTION_EXCEPTION_STEP_CODE + "03", "请求解密失败，原始数据格式错误");
+    RSA_DECRYPT_ERROR(RuleConstants.BUSINESS_ERROR_TYPE_CODE + EncryptionConstants.ENCRYPTION_EXCEPTION_STEP_CODE + "01", "请求解密失败，原始数据格式错误"),
+
+    /**
+     * 响应数据时获取秘钥失败，无法加密
+     */
+    GET_SM4_KEY_ERROR(RuleConstants.BUSINESS_ERROR_TYPE_CODE + EncryptionConstants.ENCRYPTION_EXCEPTION_STEP_CODE + "02", "响应数据时获取秘钥失败，无法加密");
 
     /**
      * 错误编码

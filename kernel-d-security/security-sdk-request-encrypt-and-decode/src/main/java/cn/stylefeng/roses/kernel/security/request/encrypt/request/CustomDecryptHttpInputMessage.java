@@ -8,6 +8,7 @@ import cn.hutool.crypto.symmetric.SM4;
 import cn.stylefeng.roses.kernel.rule.exception.base.ServiceException;
 import cn.stylefeng.roses.kernel.security.guomi.GuomiUtil;
 import cn.stylefeng.roses.kernel.security.request.encrypt.exception.enums.EncryptionExceptionEnum;
+import cn.stylefeng.roses.kernel.security.request.encrypt.holder.TempSm4KeyHolder;
 import cn.stylefeng.roses.kernel.security.request.encrypt.pojo.EncryptionDTO;
 import com.alibaba.fastjson.JSON;
 import org.springframework.http.HttpHeaders;
@@ -65,6 +66,9 @@ public class CustomDecryptHttpInputMessage implements HttpInputMessage {
         // 2. 获取到passedKey的字符串，先进行SM2非对称解密，解密后的key是用来解密passedData的
         String passedKey = encryptionDTO.getPassedKey();
         String sm4Key = GuomiUtil.sm2DecryptWithPrivate(passedKey);
+
+        // 临时缓存Sm4Key，响应时候还需要加密
+        TempSm4KeyHolder.setSm4Key(sm4Key);
 
         // 3. 解密passedData
         String passedData = encryptionDTO.getPassedData();

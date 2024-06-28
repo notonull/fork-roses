@@ -14,7 +14,7 @@ public class EncryptRemoveThreadLocalHolder implements RemoveThreadLocalApi {
 
     @Override
     public void removeThreadLocalAction() {
-        EncryptionHolder.clearAesKey();
+        TempSm4KeyHolder.clearSm4Key();
     }
 
 }
