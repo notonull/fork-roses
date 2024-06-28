@@ -25,11 +25,9 @@ public enum EncryptionExceptionEnum implements AbstractExceptionEnum {
     REQUEST_JSON_ERROR(RuleConstants.BUSINESS_ERROR_TYPE_CODE + EncryptionConstants.ENCRYPTION_EXCEPTION_STEP_CODE + "02", "请求的json格式错误，未包含加密的data字段数据以及加密的key字段"),
 
     /**
-     * 解密失败
+     * 请求解密失败，原始数据格式错误，原始数据要符合EncryptionDTO类的规范
      */
-    RSA_DECRYPT_ERROR(RuleConstants.BUSINESS_ERROR_TYPE_CODE + EncryptionConstants.ENCRYPTION_EXCEPTION_STEP_CODE + "03", "解密失败"),
-
-    ;
+    RSA_DECRYPT_ERROR(RuleConstants.BUSINESS_ERROR_TYPE_CODE + EncryptionConstants.ENCRYPTION_EXCEPTION_STEP_CODE + "03", "请求解密失败，原始数据格式错误");
 
     /**
      * 错误编码

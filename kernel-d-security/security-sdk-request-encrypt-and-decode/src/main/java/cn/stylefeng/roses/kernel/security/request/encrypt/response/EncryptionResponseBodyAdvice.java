@@ -1,4 +1,4 @@
-package cn.stylefeng.roses.kernel.security.request.encrypt.advice;
+package cn.stylefeng.roses.kernel.security.request.encrypt.response;
 
 import cn.hutool.core.codec.Base64;
 import cn.hutool.core.date.DateUtil;
@@ -12,7 +12,6 @@ import cn.stylefeng.roses.kernel.scanner.api.annotation.PostResource;
 import cn.stylefeng.roses.kernel.security.request.encrypt.holder.EncryptionHolder;
 import com.alibaba.fastjson.JSON;
 import lombok.extern.slf4j.Slf4j;
-import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.springframework.core.MethodParameter;
 import org.springframework.http.MediaType;
 import org.springframework.http.server.ServerHttpRequest;
@@ -20,7 +19,6 @@ import org.springframework.http.server.ServerHttpResponse;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyAdvice;
 
-import java.security.Security;
 import java.util.Date;
 
 /**
@@ -33,14 +31,6 @@ import java.util.Date;
 @ControllerAdvice
 @SuppressWarnings("all")
 public class EncryptionResponseBodyAdvice implements ResponseBodyAdvice {
-
-    static {
-        if (Security.getProvider(BouncyCastleProvider.PROVIDER_NAME) == null) {
-            // 添加PKCS7Padding支持
-            Security.addProvider(new com.sun.crypto.provider.SunJCE());
-            Security.addProvider(new BouncyCastleProvider());
-        }
-    }
 
     @Override
     public boolean supports(MethodParameter returnType, Class converterType) {
