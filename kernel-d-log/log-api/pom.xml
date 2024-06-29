@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>cn.stylefeng.roses</groupId>
+        <groupId>com.javaguns.roses</groupId>
         <artifactId>kernel-d-log</artifactId>
         <version>8.1.8</version>
         <relativePath>../pom.xml</relativePath>
@@ -20,7 +20,7 @@
         <!--sys系统模块-->
         <!--用来获取userId的包装转化-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>system-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -28,7 +28,7 @@
         <!--参数校验模块-->
         <!--包含带参数校验注解的类-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>validator-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -36,7 +36,7 @@
         <!--数据库模块 api-->
         <!--分页查询需要用到PageResult相关类-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>db-api</artifactId>
             <version>${roses.version}</version>
         </dependency>

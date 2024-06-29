@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>cn.stylefeng.roses</groupId>
+        <groupId>com.javaguns.roses</groupId>
         <artifactId>kernel-d-event</artifactId>
         <version>8.1.8</version>
         <relativePath>../pom.xml</relativePath>
@@ -19,7 +19,7 @@
 
         <!--业务事件业务模块-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>event-sdk</artifactId>
             <version>${roses.version}</version>
         </dependency>   

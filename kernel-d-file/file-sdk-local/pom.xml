@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>cn.stylefeng.roses</groupId>
+        <groupId>com.javaguns.roses</groupId>
         <artifactId>kernel-d-file</artifactId>
         <version>8.1.8</version>
         <relativePath>../pom.xml</relativePath>
@@ -19,7 +19,7 @@
 
         <!--file模块的api-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>file-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -27,7 +27,7 @@
         <!--auth模块的api-->
         <!--用来获取当前登录用户的token，生成file的url-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>auth-api</artifactId>
             <version>${roses.version}</version>
         </dependency>

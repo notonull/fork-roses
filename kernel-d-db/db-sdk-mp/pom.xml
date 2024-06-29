@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>cn.stylefeng.roses</groupId>
+        <groupId>com.javaguns.roses</groupId>
         <artifactId>kernel-d-db</artifactId>
         <version>8.1.8</version>
         <relativePath>../pom.xml</relativePath>
@@ -19,7 +19,7 @@
 
         <!--db操作的api-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>db-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -27,7 +27,7 @@
         <!--auth鉴权模块的api-->
         <!--需要用auth模块的LoginContext获取当前登录用户，然后填充到create_user这类字段里-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>auth-api</artifactId>
             <version>${roses.version}</version>
         </dependency>

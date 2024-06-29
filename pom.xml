@@ -3,7 +3,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>cn.stylefeng.roses</groupId>
+    <groupId>com.javaguns.roses</groupId>
     <artifactId>roses-kernel</artifactId>
     <version>8.1.8</version>
 
@@ -347,6 +347,7 @@
                     <additionalparam>-Xdoclint:none</additionalparam>
                 </configuration>
             </plugin>
+
             <!--推送到中央仓库用-->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -360,6 +361,17 @@
                         </goals>
                     </execution>
                 </executions>
+            </plugin>
+
+            <!--推送到中央仓库用-->
+            <plugin>
+                <groupId>org.sonatype.central</groupId>
+                <artifactId>central-publishing-maven-plugin</artifactId>
+                <version>0.5.0</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <publishingServerId>central</publishingServerId>
+                </configuration>
             </plugin>
 
         </plugins>

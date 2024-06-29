@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>cn.stylefeng.roses</groupId>
+        <groupId>com.javaguns.roses</groupId>
         <artifactId>kernel-d-validator</artifactId>
         <version>8.1.8</version>
         <relativePath>../pom.xml</relativePath>
@@ -20,7 +20,7 @@
         <!-- 数据库操作的api -->
         <!-- 如果用TableUniqueValueValidator会去查库，校验字段是否已经存在该值 -->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>db-api</artifactId>
             <version>${roses.version}</version>
         </dependency>

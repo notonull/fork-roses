@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>cn.stylefeng.roses</groupId>
+        <groupId>com.javaguns.roses</groupId>
         <artifactId>kernel-d-ds-container</artifactId>
         <version>8.1.8</version>
         <relativePath>../pom.xml</relativePath>
@@ -19,7 +19,7 @@
 
         <!--数据源容器sdk-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>ds-container-sdk</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -27,7 +27,7 @@
         <!--资源api模块-->
         <!--用在资源控制器，资源扫描上-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>scanner-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -35,7 +35,7 @@
         <!--定时任务的api-->
         <!--定时轮询数据源的状态，更新到库中-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>timer-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -43,7 +43,7 @@
         <!--数据库sdk-->
         <!--数据库dao框架-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>db-sdk-mp</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -56,7 +56,7 @@
 
         <!--分组相关业务-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>group-spring-boot-starter</artifactId>
             <version>${roses.version}</version>
         </dependency>
