@@ -25,7 +25,6 @@
 package cn.stylefeng.roses.kernel.log.loginlog.controller;
 
 import cn.stylefeng.roses.kernel.db.api.pojo.page.PageResult;
-import cn.stylefeng.roses.kernel.log.api.pojo.loginlog.SysLoginLogDto;
 import cn.stylefeng.roses.kernel.log.api.pojo.loginlog.SysLoginLogRequest;
 import cn.stylefeng.roses.kernel.log.loginlog.entity.SysLoginLog;
 import cn.stylefeng.roses.kernel.log.loginlog.service.SysLoginLogService;
@@ -88,7 +87,7 @@ public class SysLoginLogController {
      * @since 2021/1/13 17:51
      */
     @GetResource(name = "分页查询登录日志", path = "/loginLog/page")
-    public ResponseData<PageResult<SysLoginLogDto>> page(SysLoginLogRequest sysLoginLogRequest) {
+    public ResponseData<PageResult<SysLoginLog>> page(SysLoginLogRequest sysLoginLogRequest) {
         return new SuccessResponseData<>(sysLoginLogService.findPage(sysLoginLogRequest));
     }
 

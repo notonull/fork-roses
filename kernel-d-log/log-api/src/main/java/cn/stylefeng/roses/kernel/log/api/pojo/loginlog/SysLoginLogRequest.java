@@ -89,12 +89,12 @@ public class SysLoginLogRequest extends BaseRequest {
      * 开始时间
      */
     @ChineseDescription("开始时间")
-    private String beginTime;
+    private Date beginTime;
 
     /**
      * 结束时间
      */
     @ChineseDescription("结束时间")
-    private String endTime;
+    private Date endTime;
 
 }

@@ -25,6 +25,8 @@
 package cn.stylefeng.roses.kernel.log.loginlog.entity;
 
 import cn.stylefeng.roses.kernel.rule.annotation.ChineseDescription;
+import cn.stylefeng.roses.kernel.rule.annotation.SimpleFieldFormat;
+import cn.stylefeng.roses.kernel.sys.api.format.UserNameFormatProcess;
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -83,6 +85,7 @@ public class SysLoginLog {
      */
     @TableField(value = "user_id")
     @ChineseDescription("用户id")
+    @SimpleFieldFormat(processClass = UserNameFormatProcess.class)
     private Long userId;
 
     /**
