@@ -375,6 +375,10 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 
         // 记录一个密码修改记录
         securityConfigService.recordPasswordEditLog(sysUser.getUserId(), saltedEncryptResult.getEncryptPassword(), saltedEncryptResult.getPasswordSalt());
+
+        // 记录业务日志
+        BusinessLogUtil.setLogTitle("修改密码，账号：" + loginUser.getAccount());
+        BusinessLogUtil.addContent("用户账号：" + loginUser.getAccount() + "修改了密码");
     }
 
     @Override

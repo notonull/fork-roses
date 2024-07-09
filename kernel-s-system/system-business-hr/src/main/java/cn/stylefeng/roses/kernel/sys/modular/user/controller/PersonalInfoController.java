@@ -1,12 +1,14 @@
 package cn.stylefeng.roses.kernel.sys.modular.user.controller;
 
 import cn.stylefeng.roses.kernel.rule.annotation.ApiLog;
+import cn.stylefeng.roses.kernel.rule.annotation.BizLog;
 import cn.stylefeng.roses.kernel.rule.enums.ResBizTypeEnum;
 import cn.stylefeng.roses.kernel.rule.pojo.response.ResponseData;
 import cn.stylefeng.roses.kernel.rule.pojo.response.SuccessResponseData;
 import cn.stylefeng.roses.kernel.scanner.api.annotation.ApiResource;
 import cn.stylefeng.roses.kernel.scanner.api.annotation.GetResource;
 import cn.stylefeng.roses.kernel.scanner.api.annotation.PostResource;
+import cn.stylefeng.roses.kernel.sys.api.constants.SysBizLogConstants;
 import cn.stylefeng.roses.kernel.sys.modular.user.pojo.request.SysUserRequest;
 import cn.stylefeng.roses.kernel.sys.modular.user.pojo.response.PersonalInfo;
 import cn.stylefeng.roses.kernel.sys.modular.user.service.SysUserService;
@@ -74,7 +76,7 @@ public class PersonalInfoController {
      * @since 2023/6/26 22:24
      */
     @PostResource(name = "修改个人密码", path = "/personalInfo/updatePassword")
-    @ApiLog
+    @BizLog(logTypeCode = SysBizLogConstants.LOG_UPDATE_USER_PASSWORD)
     public ResponseData<?> updatePwd(@RequestBody @Validated(SysUserRequest.updatePwd.class) SysUserRequest sysUserRequest) {
         sysUserService.editPassword(sysUserRequest);
         return new SuccessResponseData<>();
