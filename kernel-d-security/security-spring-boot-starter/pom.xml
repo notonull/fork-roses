@@ -59,6 +59,13 @@
             <version>${roses.version}</version>
         </dependency>
 
+        <!--黑白名单的sdk-->
+        <dependency>
+            <groupId>com.javaguns.roses</groupId>
+            <artifactId>security-sdk-black-white</artifactId>
+            <version>${roses.version}</version>
+        </dependency>
+
         <!--缓存，可选依赖-->
         <dependency>
             <groupId>com.javaguns.roses</groupId>

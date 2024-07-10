@@ -6,6 +6,8 @@ import cn.hutool.cache.impl.TimedCache;
 import cn.stylefeng.roses.kernel.cache.api.CacheOperatorApi;
 import cn.stylefeng.roses.kernel.cache.api.constants.CacheConstants;
 import cn.stylefeng.roses.kernel.security.api.constants.CaptchaConstants;
+import cn.stylefeng.roses.kernel.security.blackwhite.cache.BlackListMemoryCache;
+import cn.stylefeng.roses.kernel.security.blackwhite.cache.WhiteListMemoryCache;
 import cn.stylefeng.roses.kernel.security.captcha.cache.CaptchaMemoryCache;
 import cn.stylefeng.roses.kernel.security.count.cache.CountValidateMemoryCache;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingClass;
@@ -45,6 +47,30 @@ public class SecurityMemoryCacheAutoConfiguration {
     public CacheOperatorApi<Long> countValidateMemoryCache() {
         TimedCache<String, Long> timedCache = CacheUtil.newTimedCache(CacheConstants.NONE_EXPIRED_TIME);
         return new CountValidateMemoryCache(timedCache);
+    }
+
+    /**
+     * 黑名单的缓存
+     *
+     * @author fengshuonan
+     * @since 2024/7/10 18:20
+     */
+    @Bean("blackListCache")
+    public CacheOperatorApi<String> blackListMemoryCache() {
+        TimedCache<String, String> timedCache = CacheUtil.newTimedCache(CacheConstants.NONE_EXPIRED_TIME);
+        return new BlackListMemoryCache(timedCache);
+    }
+
+    /**
+     * 白名单的缓存
+     *
+     * @author fengshuonan
+     * @since 2024/7/10 18:20
+     */
+    @Bean("whiteListCache")
+    public CacheOperatorApi<String> whiteListMemoryCache() {
+        TimedCache<String, String> timedCache = CacheUtil.newTimedCache(CacheConstants.NONE_EXPIRED_TIME);
+        return new WhiteListMemoryCache(timedCache);
     }
 
 }
