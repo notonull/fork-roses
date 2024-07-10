@@ -140,7 +140,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 
         // 记录日志
         BusinessLogUtil.setLogTitle("删除用户，用户账号：" + sysUser.getAccount());
-        BusinessLogUtil.addContent("新增用户账号信息：", sysUser.getAccount());
+        BusinessLogUtil.addContent("用户账号：", sysUser.getAccount());
         BusinessLogUtil.addContent("用户详细信息：\n", sysUser);
     }
 
