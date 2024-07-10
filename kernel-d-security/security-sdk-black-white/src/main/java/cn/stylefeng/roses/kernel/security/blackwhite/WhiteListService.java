@@ -43,8 +43,8 @@ public class WhiteListService implements WhiteListApi {
 
     private final CacheOperatorApi<String> cacheOperatorApi;
 
-    public WhiteListService(CacheOperatorApi<String> cacheOperatorApi) {
-        this.cacheOperatorApi = cacheOperatorApi;
+    public WhiteListService(CacheOperatorApi<String> whiteListCache) {
+        this.cacheOperatorApi = whiteListCache;
     }
 
     @Override

@@ -43,8 +43,8 @@ public class BlackListService implements BlackListApi {
 
     private final CacheOperatorApi<String> cacheOperatorApi;
 
-    public BlackListService(CacheOperatorApi<String> cacheOperatorApi) {
-        this.cacheOperatorApi = cacheOperatorApi;
+    public BlackListService(CacheOperatorApi<String> blackListCache) {
+        this.cacheOperatorApi = blackListCache;
     }
 
     @Override
