@@ -2,6 +2,7 @@ package cn.stylefeng.roses.kernel.sys.modular.user.service.impl;
 
 import cn.hutool.core.util.ObjectUtil;
 import cn.stylefeng.roses.kernel.cache.api.CacheOperatorApi;
+import cn.stylefeng.roses.kernel.log.api.util.BusinessLogUtil;
 import cn.stylefeng.roses.kernel.rule.enums.StatusEnum;
 import cn.stylefeng.roses.kernel.rule.exception.base.ServiceException;
 import cn.stylefeng.roses.kernel.sys.api.SysRoleServiceApi;
@@ -126,6 +127,14 @@ public class SysRoleAssignServiceImpl implements SysRoleAssignService {
 
         // 清空用户绑定的缓存
         userRoleCache.remove(String.valueOf(roleControlRequest.getUserId()));
+
+        // 记录业务日志
+        BusinessLogUtil.setLogTitle("绑定公司或业务角色");
+        BusinessLogUtil.addContent("用户id：", roleControlRequest.getUserId(),
+                "，角色id：", roleControlRequest.getRoleId(),
+                "，角色类型：", roleControlRequest.getRoleType(),
+                "，机构id：", roleControlRequest.getOrgId(),
+                "，绑定状态：", roleControlRequest.getCheckedFlag());
     }
 
     @Override

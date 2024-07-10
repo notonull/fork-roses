@@ -13,4 +13,9 @@ public interface SysBizLogConstants {
      */
     String LOG_UPDATE_USER_PASSWORD = "UPDATE_USER_PASSWORD";
 
+    /**
+     * 绑定公司角色和业务角色
+     */
+    String BIND_COMPANY_ROLE_BIZ_ROLE = "BIND_COMPANY_ROLE_BIZ_ROLE";
+
 }
