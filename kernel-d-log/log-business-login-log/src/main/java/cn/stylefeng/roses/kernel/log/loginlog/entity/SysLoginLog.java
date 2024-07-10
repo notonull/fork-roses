@@ -89,6 +89,13 @@ public class SysLoginLog {
     private Long userId;
 
     /**
+     * 账号，登录失败异常记录账号
+     */
+    @TableField(value = "account")
+    @ChineseDescription("账号")
+    private String account;
+
+    /**
      * 创建时间
      */
     @TableField(value = "create_time", fill = FieldFill.INSERT)

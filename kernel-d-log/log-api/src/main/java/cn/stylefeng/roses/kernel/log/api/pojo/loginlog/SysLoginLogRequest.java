@@ -80,6 +80,12 @@ public class SysLoginLogRequest extends BaseRequest {
     private Long userId;
 
     /**
+     * 用户账号
+     */
+    @ChineseDescription("用户账号")
+    private String account;
+
+    /**
      * 创建时间
      */
     @ChineseDescription("创建时间")
