@@ -51,17 +51,15 @@ public interface LoginLogServiceApi {
      * @author chenjinlong
      * @since 2021/1/13 11:36
      */
-    void loginSuccess(Long userId);
+    void loginSuccess(Long userId, String account);
 
     /**
-     * 增加登录失败日志
+     * 记录登录失败的日志
      *
-     * @param userId     用户id
-     * @param llgMessage 错误信息
-     * @author chenjinlong
-     * @since 2021/1/13 11:36
+     * @author fengshuonan
+     * @since 2024/7/10 17:30
      */
-    void loginFail(Long userId, String llgMessage);
+    void loginFail(String account);
 
     /**
      * 增加退出成功日志

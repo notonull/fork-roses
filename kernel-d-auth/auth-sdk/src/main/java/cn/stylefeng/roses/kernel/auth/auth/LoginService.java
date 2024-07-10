@@ -23,6 +23,7 @@ import cn.stylefeng.roses.kernel.auth.api.pojo.payload.DefaultJwtPayload;
 import cn.stylefeng.roses.kernel.cache.api.CacheOperatorApi;
 import cn.stylefeng.roses.kernel.demo.expander.DemoConfigExpander;
 import cn.stylefeng.roses.kernel.log.api.LoginLogServiceApi;
+import cn.stylefeng.roses.kernel.log.api.schedule.AsyncLogManager;
 import cn.stylefeng.roses.kernel.rule.util.HttpServletUtil;
 import cn.stylefeng.roses.kernel.scanner.api.exception.ScannerException;
 import cn.stylefeng.roses.kernel.scanner.api.exception.enums.ScannerExceptionEnum;
@@ -152,7 +153,7 @@ public class LoginService {
             sysUserServiceApi.updateUserLoginInfo(loginUser.getUserId(), ip);
 
             // 13.登录成功日志
-            loginLogServiceApi.loginSuccess(loginUser.getUserId());
+            loginLogServiceApi.loginSuccess(loginUser.getUserId(), loginUser.getAccount());
         }
 
         // 13.1 登录成功，清空用户的错误登录次数
@@ -327,6 +328,9 @@ public class LoginService {
         // 演示环境，不记录error次数
         if (!DemoConfigExpander.getDemoEnvFlag()) {
             loginErrorCountCacheApi.put(loginRequest.getAccount(), loginErrorCount + 1);
+
+            // 记录登录失败日志
+            AsyncLogManager.getInstance().recordLoginLogFail(loginRequest.getAccount());
         }
 
         throw new AuthException(AuthExceptionEnum.USERNAME_PASSWORD_ERROR);

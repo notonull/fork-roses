@@ -1,0 +1,53 @@
+package cn.stylefeng.roses.kernel.log.api.schedule;
+
+import cn.hutool.extra.spring.SpringUtil;
+import cn.stylefeng.roses.kernel.log.api.LoginLogServiceApi;
+
+import java.util.TimerTask;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+
+/**
+ * 日志执行器，为了解决日志记录的异步问题
+ *
+ * @author fengshuonan
+ * @since 2024/7/10 17:25
+ */
+public class AsyncLogManager {
+
+    // 异步操作记录日志的线程池
+    private final ScheduledThreadPoolExecutor executor = new ScheduledThreadPoolExecutor(10);
+
+    private AsyncLogManager() {
+    }
+
+    public static AsyncLogManager logManager = new AsyncLogManager();
+
+    public static AsyncLogManager getInstance() {
+        return logManager;
+    }
+
+    /**
+     * 执行日志记录任务
+     *
+     * @author fengshuonan
+     * @since 2024/7/10 17:27
+     */
+    public void executeLog(TimerTask task) {
+        // 日志记录操作延时
+        int delayTime = 10;
+        executor.schedule(task, delayTime, TimeUnit.MILLISECONDS);
+    }
+
+    /**
+     * 异步记录登录失败的日志
+     *
+     * @author fengshuonan
+     * @since 2024/7/10 17:29
+     */
+    public void recordLoginLogFail(String account) {
+        LoginLogServiceApi loginLogServiceApi = SpringUtil.getBean(LoginLogServiceApi.class);
+        loginLogServiceApi.loginFail(account);
+    }
+
+}

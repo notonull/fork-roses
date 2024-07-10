@@ -89,10 +89,11 @@ public class SysLoginLogServiceImpl extends ServiceImpl<SysLoginLogMapper, SysLo
     }
 
     @Override
-    public void loginSuccess(Long userId) {
+    public void loginSuccess(Long userId, String account) {
         SysLoginLog sysLoginLog = new SysLoginLog();
         sysLoginLog.setLlgName(LoginLogConstant.LOGIN_IN_LOGINNAME);
         sysLoginLog.setUserId(userId);
+        sysLoginLog.setAccount(account);
         sysLoginLog.setLlgIpAddress(HttpServletUtil.getRequestClientIp(HttpServletUtil.getRequest()));
         sysLoginLog.setLlgSucceed(LoginLogConstant.OPERATION_SUCCESS);
         sysLoginLog.setLlgMessage(LoginLogConstant.LOGIN_IN_SUCCESS_MESSAGE);
@@ -100,13 +101,13 @@ public class SysLoginLogServiceImpl extends ServiceImpl<SysLoginLogMapper, SysLo
     }
 
     @Override
-    public void loginFail(Long userId, String llgMessage) {
+    public void loginFail(String account) {
         SysLoginLog sysLoginLog = new SysLoginLog();
         sysLoginLog.setLlgName(LoginLogConstant.LOGIN_IN_LOGINNAME);
-        sysLoginLog.setUserId(userId);
-        sysLoginLog.setLlgIpAddress(HttpServletUtil.getRequestClientIp(HttpServletUtil.getRequest()));
         sysLoginLog.setLlgSucceed(LoginLogConstant.OPERATION_FAIL);
-        sysLoginLog.setLlgMessage(llgMessage);
+        sysLoginLog.setLlgMessage(LoginLogConstant.LOGIN_IN_SUCCESS_FAIL);
+        sysLoginLog.setLlgIpAddress(HttpServletUtil.getRequestClientIp(HttpServletUtil.getRequest()));
+        sysLoginLog.setAccount(account);
         this.save(sysLoginLog);
     }
 
