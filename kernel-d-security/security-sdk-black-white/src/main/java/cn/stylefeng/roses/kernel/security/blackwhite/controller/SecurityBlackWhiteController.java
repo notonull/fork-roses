@@ -1,0 +1,56 @@
+package cn.stylefeng.roses.kernel.security.blackwhite.controller;
+
+import cn.stylefeng.roses.kernel.rule.pojo.response.ResponseData;
+import cn.stylefeng.roses.kernel.rule.pojo.response.SuccessResponseData;
+import cn.stylefeng.roses.kernel.scanner.api.annotation.ApiResource;
+import cn.stylefeng.roses.kernel.scanner.api.annotation.GetResource;
+import cn.stylefeng.roses.kernel.security.api.constants.SecurityPermissionConstants;
+import cn.stylefeng.roses.kernel.security.blackwhite.BlackListService;
+import cn.stylefeng.roses.kernel.security.blackwhite.WhiteListService;
+import cn.stylefeng.roses.kernel.security.blackwhite.pojo.BlackWhiteList;
+import org.springframework.web.bind.annotation.RestController;
+
+import javax.annotation.Resource;
+import java.util.ArrayList;
+import java.util.Collection;
+
+/**
+ * 黑白名单接口
+ *
+ * @author fengshuonan
+ * @since 2024/7/10 18:52
+ */
+@RestController
+@ApiResource(name = "黑白名单接口", requiredPermission = true, requirePermissionCode = SecurityPermissionConstants.BLACK_WHITE_LIST_UPDATE)
+public class SecurityBlackWhiteController {
+
+    @Resource
+    private BlackListService blackListService;
+
+    @Resource
+    private WhiteListService whiteListService;
+
+    /**
+     * 获取所有的黑白名单列表
+     *
+     * @author fengshuonan
+     * @since 2024/7/10 21:29
+     */
+    @GetResource(name = "获取黑白名单列表", path = "/blackWhite/list")
+    public ResponseData<BlackWhiteList> blackWhiteList() {
+
+        BlackWhiteList blackWhiteList = new BlackWhiteList();
+
+        // 获取白名单
+        Collection<String> blackList = blackListService.getBlackList();
+        blackWhiteList.setBlackList(new ArrayList<>(blackList));
+
+        // 获取黑名单
+        Collection<String> whiteList = whiteListService.getWhiteList();
+        blackWhiteList.setWhiteList(new ArrayList<>(whiteList));
+
+        return new SuccessResponseData<>(blackWhiteList);
+    }
+
+
+}
