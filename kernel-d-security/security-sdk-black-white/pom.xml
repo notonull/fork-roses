@@ -15,6 +15,14 @@
 
     <dependencies>
 
+        <!--参数校验模块-->
+        <!--用在控制器，参数校验-->
+        <dependency>
+            <groupId>com.javaguns.roses</groupId>
+            <artifactId>validator-api</artifactId>
+            <version>${roses.version}</version>
+        </dependency>
+
         <!--安全模块的api-->
         <dependency>
             <groupId>com.javaguns.roses</groupId>

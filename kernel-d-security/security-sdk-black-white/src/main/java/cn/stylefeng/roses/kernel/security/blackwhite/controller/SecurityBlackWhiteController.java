@@ -1,13 +1,16 @@
 package cn.stylefeng.roses.kernel.security.blackwhite.controller;
 
+import cn.hutool.core.util.ObjectUtil;
 import cn.stylefeng.roses.kernel.rule.pojo.response.ResponseData;
 import cn.stylefeng.roses.kernel.rule.pojo.response.SuccessResponseData;
 import cn.stylefeng.roses.kernel.scanner.api.annotation.ApiResource;
 import cn.stylefeng.roses.kernel.scanner.api.annotation.GetResource;
+import cn.stylefeng.roses.kernel.scanner.api.annotation.PostResource;
 import cn.stylefeng.roses.kernel.security.api.constants.SecurityPermissionConstants;
 import cn.stylefeng.roses.kernel.security.blackwhite.BlackListService;
 import cn.stylefeng.roses.kernel.security.blackwhite.WhiteListService;
 import cn.stylefeng.roses.kernel.security.blackwhite.pojo.BlackWhiteList;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
@@ -50,6 +53,48 @@ public class SecurityBlackWhiteController {
         blackWhiteList.setWhiteList(new ArrayList<>(whiteList));
 
         return new SuccessResponseData<>(blackWhiteList);
+    }
+
+    /**
+     * 设置黑白名单列表
+     *
+     * @author fengshuonan
+     * @since 2024/7/10 21:29
+     */
+    @PostResource(name = "设置黑白名单列表", path = "/blackWhite/updateBlackWhite")
+    public ResponseData<?> updateBlackWhite(@RequestBody BlackWhiteList blackWhiteList) {
+
+        // 清空黑名单列表
+        Collection<String> blackList = blackListService.getBlackList();
+        if (ObjectUtil.isNotEmpty(blackList)) {
+            for (String key : blackList) {
+                blackListService.removeBlackItem(key);
+            }
+        }
+
+        // 更新黑名单列表
+        if (ObjectUtil.isNotEmpty(blackWhiteList.getBlackList())) {
+            for (String key : blackWhiteList.getBlackList()) {
+                blackListService.addBlackItem(key);
+            }
+        }
+
+        // 清空白名单列表
+        Collection<String> whiteList = whiteListService.getWhiteList();
+        if (ObjectUtil.isNotEmpty(whiteList)) {
+            for (String key : whiteList) {
+                whiteListService.removeWhiteItem(key);
+            }
+        }
+
+        // 更新白名单列表
+        if (ObjectUtil.isNotEmpty(blackWhiteList.getWhiteList())) {
+            for (String key : blackWhiteList.getWhiteList()) {
+                whiteListService.addWhiteItem(key);
+            }
+        }
+
+        return new SuccessResponseData<>();
     }
 
 
