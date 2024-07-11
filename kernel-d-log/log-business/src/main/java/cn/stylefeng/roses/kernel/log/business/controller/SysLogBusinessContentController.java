@@ -1,6 +1,7 @@
 package cn.stylefeng.roses.kernel.log.business.controller;
 
 import cn.stylefeng.roses.kernel.db.api.pojo.page.PageResult;
+import cn.stylefeng.roses.kernel.log.api.constants.LogPermissionCodeConstants;
 import cn.stylefeng.roses.kernel.log.api.pojo.business.SysLogBusinessContentRequest;
 import cn.stylefeng.roses.kernel.log.api.pojo.entity.SysLogBusinessContent;
 import cn.stylefeng.roses.kernel.log.business.service.SysLogBusinessContentService;
@@ -19,7 +20,7 @@ import javax.annotation.Resource;
  * @date 2023/07/21 19:02
  */
 @RestController
-@ApiResource(name = "业务日志详情记录控制器")
+@ApiResource(name = "业务日志详情记录控制器", requiredPermission = true, requirePermissionCode = LogPermissionCodeConstants.BUSINESS_LOG)
 public class SysLogBusinessContentController {
 
     @Resource
