@@ -24,6 +24,13 @@
             <version>${roses.version}</version>
         </dependency>
 
+        <!--安全日志-->
+        <dependency>
+            <groupId>com.javaguns.roses</groupId>
+            <artifactId>log-business-security</artifactId>
+            <version>${roses.version}</version>
+        </dependency>
+
         <!--接口请求日志记录-->
         <dependency>
             <groupId>com.javaguns.roses</groupId>
