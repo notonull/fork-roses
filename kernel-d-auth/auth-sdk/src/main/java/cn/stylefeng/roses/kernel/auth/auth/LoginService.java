@@ -150,7 +150,7 @@ public class LoginService {
         // 演示环境，跳过记录日志，非演示环境则记录登录日志
         if (!DemoConfigExpander.getDemoEnvFlag()) {
             // 12. 更新用户登录时间和ip
-            sysUserServiceApi.updateUserLoginInfo(loginUser.getUserId(), ip);
+            sysUserServiceApi.updateUserLoginInfo(loginUser.getUserId(), ip, tenantId);
 
             // 13.登录成功日志
             loginLogServiceApi.loginSuccess(loginUser.getUserId(), loginUser.getAccount());

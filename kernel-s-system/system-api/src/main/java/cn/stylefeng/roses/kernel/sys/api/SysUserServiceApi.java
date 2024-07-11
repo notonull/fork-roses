@@ -79,7 +79,7 @@ public interface SysUserServiceApi {
      * @author fengshuonan
      * @since 2023/6/17 22:46
      */
-    void updateUserLoginInfo(Long userId, String ip);
+    void updateUserLoginInfo(Long userId, String ip, Long tenantId);
 
     /**
      * 获取用户是否是超级管理员

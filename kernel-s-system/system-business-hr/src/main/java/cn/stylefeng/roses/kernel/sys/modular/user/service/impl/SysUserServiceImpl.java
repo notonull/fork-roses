@@ -523,7 +523,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     }
 
     @Override
-    public void updateUserLoginInfo(Long userId, String ip) {
+    public void updateUserLoginInfo(Long userId, String ip, Long tenantId) {
 
         if (ObjectUtil.isEmpty(userId) || ObjectUtil.isEmpty(ip)) {
             return;
@@ -534,19 +534,33 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         LambdaQueryWrapper<SysUser> sysUserOriginLoginCountWrapper = new LambdaQueryWrapper<>();
         sysUserOriginLoginCountWrapper.eq(SysUser::getUserId, userId);
         sysUserOriginLoginCountWrapper.select(SysUser::getLoginCount);
-        SysUser originUser = this.getOne(sysUserOriginLoginCountWrapper, false);
+        SysUser originUser;
+        try {
+            TenantIdHolder.set(tenantId);
+            originUser = this.getOne(sysUserOriginLoginCountWrapper, false);
+        } finally {
+            TenantIdHolder.remove();
+        }
+
+        // 获取原有的登录次数，准备加1
         if (originUser == null || originUser.getLoginCount() == null) {
             loginCount = 1;
         } else {
             loginCount = originUser.getLoginCount() + 1;
         }
 
+        // 更新登录次数，登录ip，登录时间
         LambdaUpdateWrapper<SysUser> sysUserLambdaUpdateWrapper = new LambdaUpdateWrapper<>();
         sysUserLambdaUpdateWrapper.eq(SysUser::getUserId, userId);
         sysUserLambdaUpdateWrapper.set(SysUser::getLastLoginTime, new Date());
         sysUserLambdaUpdateWrapper.set(SysUser::getLastLoginIp, ip);
         sysUserLambdaUpdateWrapper.set(SysUser::getLoginCount, loginCount);
-        this.update(sysUserLambdaUpdateWrapper);
+        try {
+            TenantIdHolder.set(tenantId);
+            this.update(sysUserLambdaUpdateWrapper);
+        } finally {
+            TenantIdHolder.remove();
+        }
     }
 
     @Override
