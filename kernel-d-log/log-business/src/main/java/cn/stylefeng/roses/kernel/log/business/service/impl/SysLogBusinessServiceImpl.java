@@ -152,7 +152,7 @@ public class SysLogBusinessServiceImpl extends ServiceImpl<SysLogBusinessMapper,
         // 1. 根据日志类型编码查询
         String logTypeCode = sysLogBusinessRequest.getLogTypeCode();
         if (StrUtil.isNotBlank(logTypeCode)) {
-            queryWrapper.eq(SysLogBusiness::getLogTypeCode, logTypeCode);
+            queryWrapper.like(SysLogBusiness::getLogTypeCode, logTypeCode);
         }
 
         // 2. 根据HTTP方法查询
