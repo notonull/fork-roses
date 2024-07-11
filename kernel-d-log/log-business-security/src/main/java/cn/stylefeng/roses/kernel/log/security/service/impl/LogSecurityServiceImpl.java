@@ -5,10 +5,10 @@ import cn.hutool.core.util.ObjectUtil;
 import cn.stylefeng.roses.kernel.db.api.factory.PageFactory;
 import cn.stylefeng.roses.kernel.db.api.factory.PageResultFactory;
 import cn.stylefeng.roses.kernel.db.api.pojo.page.PageResult;
+import cn.stylefeng.roses.kernel.log.api.pojo.security.LogSecurityRequest;
 import cn.stylefeng.roses.kernel.log.security.entity.LogSecurity;
 import cn.stylefeng.roses.kernel.log.security.enums.LogSecurityExceptionEnum;
 import cn.stylefeng.roses.kernel.log.security.mapper.LogSecurityMapper;
-import cn.stylefeng.roses.kernel.log.security.pojo.request.LogSecurityRequest;
 import cn.stylefeng.roses.kernel.log.security.service.LogSecurityService;
 import cn.stylefeng.roses.kernel.rule.exception.base.ServiceException;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
@@ -28,7 +28,7 @@ import java.util.List;
 @Service
 public class LogSecurityServiceImpl extends ServiceImpl<LogSecurityMapper, LogSecurity> implements LogSecurityService {
 
-	@Override
+    @Override
     public void add(LogSecurityRequest logSecurityRequest) {
         LogSecurity logSecurity = new LogSecurity();
         BeanUtil.copyProperties(logSecurityRequest, logSecurity);

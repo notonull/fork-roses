@@ -1,8 +1,8 @@
 package cn.stylefeng.roses.kernel.log.security.controller;
 
 import cn.stylefeng.roses.kernel.db.api.pojo.page.PageResult;
+import cn.stylefeng.roses.kernel.log.api.pojo.security.LogSecurityRequest;
 import cn.stylefeng.roses.kernel.log.security.entity.LogSecurity;
-import cn.stylefeng.roses.kernel.log.security.pojo.request.LogSecurityRequest;
 import cn.stylefeng.roses.kernel.log.security.service.LogSecurityService;
 import cn.stylefeng.roses.kernel.rule.pojo.response.ResponseData;
 import cn.stylefeng.roses.kernel.rule.pojo.response.SuccessResponseData;

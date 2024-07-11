@@ -1,7 +1,7 @@
 package cn.stylefeng.roses.kernel.log.security.mapper;
 
+import cn.stylefeng.roses.kernel.log.api.pojo.security.LogSecurityRequest;
 import cn.stylefeng.roses.kernel.log.security.entity.LogSecurity;
-import cn.stylefeng.roses.kernel.log.security.pojo.request.LogSecurityRequest;
 import cn.stylefeng.roses.kernel.log.security.pojo.response.LogSecurityVo;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;

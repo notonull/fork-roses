@@ -1,8 +1,9 @@
 package cn.stylefeng.roses.kernel.log.security.service;
 
 import cn.stylefeng.roses.kernel.db.api.pojo.page.PageResult;
+import cn.stylefeng.roses.kernel.log.api.SecurityLogServiceApi;
+import cn.stylefeng.roses.kernel.log.api.pojo.security.LogSecurityRequest;
 import cn.stylefeng.roses.kernel.log.security.entity.LogSecurity;
-import cn.stylefeng.roses.kernel.log.security.pojo.request.LogSecurityRequest;
 import com.baomidou.mybatisplus.extension.service.IService;
 
 import java.util.List;
@@ -13,16 +14,7 @@ import java.util.List;
  * @author fengshuonan
  * @since 2024/07/11 15:56
  */
-public interface LogSecurityService extends IService<LogSecurity> {
-
-    /**
-     * 新增安全日志
-     *
-     * @param logSecurityRequest 请求参数
-     * @author fengshuonan
-     * @since 2024/07/11 15:56
-     */
-    void add(LogSecurityRequest logSecurityRequest);
+public interface LogSecurityService extends IService<LogSecurity>, SecurityLogServiceApi {
 
     /**
      * 删除安全日志
@@ -63,7 +55,7 @@ public interface LogSecurityService extends IService<LogSecurity> {
     /**
      * 获取安全日志列表
      *
-     * @param logSecurityRequest         请求参数
+     * @param logSecurityRequest 请求参数
      * @return List<LogSecurity>  返回结果
      * @author fengshuonan
      * @since 2024/07/11 15:56
@@ -73,7 +65,7 @@ public interface LogSecurityService extends IService<LogSecurity> {
     /**
      * 获取安全日志分页列表
      *
-     * @param logSecurityRequest                请求参数
+     * @param logSecurityRequest 请求参数
      * @return PageResult<LogSecurity>   返回结果
      * @author fengshuonan
      * @since 2024/07/11 15:56
