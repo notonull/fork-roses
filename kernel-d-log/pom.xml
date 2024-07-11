@@ -20,6 +20,7 @@
         <module>log-business</module>
         <module>log-business-login-log</module>
         <module>log-business-requestapi</module>
+        <module>log-business-security</module>
         <module>log-spring-boot-starter</module>
     </modules>
 
