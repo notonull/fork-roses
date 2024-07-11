@@ -143,4 +143,9 @@ public interface PermissionCodeConstants {
      */
     String CHANGE_ROLE_BIND_LIMIT = "CHANGE_ROLE_BIND_LIMIT";
 
+    /**
+     * 密码策略配置权限标识
+     */
+    String PASSWORD_STRATEGY_CONFIG = "PASSWORD_STRATEGY_CONFIG";
+
 }

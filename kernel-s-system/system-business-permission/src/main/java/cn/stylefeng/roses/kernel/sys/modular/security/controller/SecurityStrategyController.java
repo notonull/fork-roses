@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
 
+import static cn.stylefeng.roses.kernel.sys.api.constants.PermissionCodeConstants.PASSWORD_STRATEGY_CONFIG;
+
 /**
  * 安全策略配置
  *
@@ -20,7 +22,7 @@ import javax.annotation.Resource;
  * @since 2023/10/4 15:59
  */
 @RestController
-@ApiResource(name = "安全策略配置")
+@ApiResource(name = "安全策略配置", requiredPermission = true, requirePermissionCode = PASSWORD_STRATEGY_CONFIG)
 public class SecurityStrategyController {
 
     @Resource
