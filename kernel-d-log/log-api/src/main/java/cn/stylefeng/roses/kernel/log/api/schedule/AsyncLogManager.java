@@ -2,6 +2,8 @@ package cn.stylefeng.roses.kernel.log.api.schedule;
 
 import cn.hutool.extra.spring.SpringUtil;
 import cn.stylefeng.roses.kernel.log.api.LoginLogServiceApi;
+import cn.stylefeng.roses.kernel.log.api.SecurityLogServiceApi;
+import cn.stylefeng.roses.kernel.log.api.pojo.security.LogSecurityRequest;
 
 import java.util.TimerTask;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
@@ -51,6 +53,22 @@ public class AsyncLogManager {
             public void run() {
                 LoginLogServiceApi loginLogServiceApi = SpringUtil.getBean(LoginLogServiceApi.class);
                 loginLogServiceApi.loginFail(account);
+            }
+        });
+    }
+
+    /**
+     * 异步记录安全日志
+     *
+     * @author fengshuonan
+     * @since 2024/7/11 18:36
+     */
+    public void recordSecurityLog(LogSecurityRequest logSecurityRequest) {
+        this.executeLog(new TimerTask() {
+            @Override
+            public void run() {
+                SecurityLogServiceApi securityLogServiceApi = SpringUtil.getBean(SecurityLogServiceApi.class);
+                securityLogServiceApi.add(logSecurityRequest);
             }
         });
     }
