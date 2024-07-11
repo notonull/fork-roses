@@ -47,4 +47,9 @@ public interface LogConstants {
      */
     String LOG_DEFAULT_APP_NAME = "none-app-name";
 
+    /**
+     * 记录安全日志的前缀
+     */
+    String VALIDATE_COUNT_PREFIX = "SEC_LOG_";
+
 }
