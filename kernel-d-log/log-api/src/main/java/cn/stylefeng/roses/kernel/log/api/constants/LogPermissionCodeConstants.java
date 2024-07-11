@@ -37,4 +37,9 @@ public interface LogPermissionCodeConstants {
      */
     String BUSINESS_LOG = "BUSINESS_LOG";
 
+    /**
+     * 安全日志的标识
+     */
+    String SECURITY_LOG = "SECURITY_LOG";
+
 }
