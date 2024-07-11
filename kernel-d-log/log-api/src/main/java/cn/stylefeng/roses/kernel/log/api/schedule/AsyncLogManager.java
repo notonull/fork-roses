@@ -46,8 +46,13 @@ public class AsyncLogManager {
      * @since 2024/7/10 17:29
      */
     public void recordLoginLogFail(String account) {
-        LoginLogServiceApi loginLogServiceApi = SpringUtil.getBean(LoginLogServiceApi.class);
-        loginLogServiceApi.loginFail(account);
+        this.executeLog(new TimerTask() {
+            @Override
+            public void run() {
+                LoginLogServiceApi loginLogServiceApi = SpringUtil.getBean(LoginLogServiceApi.class);
+                loginLogServiceApi.loginFail(account);
+            }
+        });
     }
 
 }
