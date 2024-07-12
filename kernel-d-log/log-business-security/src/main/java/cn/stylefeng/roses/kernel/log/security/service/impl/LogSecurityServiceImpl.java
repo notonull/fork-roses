@@ -4,6 +4,7 @@ import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.stylefeng.roses.kernel.db.api.factory.PageFactory;
 import cn.stylefeng.roses.kernel.db.api.factory.PageResultFactory;
+import cn.stylefeng.roses.kernel.db.api.pojo.entity.BaseEntity;
 import cn.stylefeng.roses.kernel.db.api.pojo.page.PageResult;
 import cn.stylefeng.roses.kernel.log.api.pojo.security.LogSecurityRequest;
 import cn.stylefeng.roses.kernel.log.security.entity.LogSecurity;
@@ -107,33 +108,24 @@ public class LogSecurityServiceImpl extends ServiceImpl<LogSecurityMapper, LogSe
     private LambdaQueryWrapper<LogSecurity> createWrapper(LogSecurityRequest logSecurityRequest) {
         LambdaQueryWrapper<LogSecurity> queryWrapper = new LambdaQueryWrapper<>();
 
-        Long securityLogId = logSecurityRequest.getSecurityLogId();
-        queryWrapper.eq(ObjectUtil.isNotNull(securityLogId), LogSecurity::getSecurityLogId, securityLogId);
-
+        // 根据请求URL查询
         String requestUrl = logSecurityRequest.getRequestUrl();
         queryWrapper.like(ObjectUtil.isNotEmpty(requestUrl), LogSecurity::getRequestUrl, requestUrl);
 
-        String requestParams = logSecurityRequest.getRequestParams();
-        queryWrapper.like(ObjectUtil.isNotEmpty(requestParams), LogSecurity::getRequestParams, requestParams);
-
-        String serverIp = logSecurityRequest.getServerIp();
-        queryWrapper.like(ObjectUtil.isNotEmpty(serverIp), LogSecurity::getServerIp, serverIp);
-
+        // 根据客户端IP查询
         String clientIp = logSecurityRequest.getClientIp();
         queryWrapper.like(ObjectUtil.isNotEmpty(clientIp), LogSecurity::getClientIp, clientIp);
 
+        // 根据HTTP请求方式查询
         String httpMethod = logSecurityRequest.getHttpMethod();
         queryWrapper.like(ObjectUtil.isNotEmpty(httpMethod), LogSecurity::getHttpMethod, httpMethod);
 
-        String clientBrowser = logSecurityRequest.getClientBrowser();
-        queryWrapper.like(ObjectUtil.isNotEmpty(clientBrowser), LogSecurity::getClientBrowser, clientBrowser);
-
-        String clientOs = logSecurityRequest.getClientOs();
-        queryWrapper.like(ObjectUtil.isNotEmpty(clientOs), LogSecurity::getClientOs, clientOs);
-
+        // 根据请求内容查询
         String logContent = logSecurityRequest.getLogContent();
         queryWrapper.like(ObjectUtil.isNotEmpty(logContent), LogSecurity::getLogContent, logContent);
 
+        // 请求时间倒序排列
+        queryWrapper.orderByDesc(BaseEntity::getCreateTime);
 
         return queryWrapper;
     }
