@@ -484,19 +484,29 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     public UserValidateDTO getUserLoginValidateDTO(Long tenantId, String account) {
         LambdaQueryWrapper<SysUser> sysUserLambdaQueryWrapper = new LambdaQueryWrapper<>();
         sysUserLambdaQueryWrapper.eq(SysUser::getAccount, account);
-        sysUserLambdaQueryWrapper.select(SysUser::getPassword, SysUser::getPasswordSalt, SysUser::getStatusFlag, SysUser::getUserId);
+        sysUserLambdaQueryWrapper.select(SysUser::getPassword, SysUser::getPasswordSalt, SysUser::getStatusFlag, SysUser::getFreezeDeadlineTime, SysUser::getUserId);
 
         // 单独填充租户id
         SysUser sysUserServiceOne;
         try {
             TenantIdHolder.set(tenantId);
             sysUserServiceOne = this.getOne(sysUserLambdaQueryWrapper, false);
+
+            // 用户查询不到，提示账号密码错误
+            if (sysUserServiceOne == null) {
+                throw new ServiceException(SysUserExceptionEnum.ACCOUNT_NOT_EXIST);
+            }
+
+            // 判断用户状态是否被临时冻结，如果超过了临时冻结时间，将用户状态改为正常态
+            if (UserStatusEnum.TEMP_FREEZE.getCode().equals(sysUserServiceOne.getStatusFlag())) {
+                Date freezeDeadlineTime = sysUserServiceOne.getFreezeDeadlineTime();
+                if (freezeDeadlineTime != null && freezeDeadlineTime.before(new Date())) {
+                    sysUserServiceOne.setStatusFlag(UserStatusEnum.ENABLE.getCode());
+                    this.updateById(sysUserServiceOne);
+                }
+            }
         } finally {
             TenantIdHolder.remove();
-        }
-
-        if (sysUserServiceOne == null) {
-            throw new ServiceException(SysUserExceptionEnum.ACCOUNT_NOT_EXIST);
         }
 
         return new UserValidateDTO(sysUserServiceOne.getUserId(), sysUserServiceOne.getPassword(), sysUserServiceOne.getPasswordSalt(), sysUserServiceOne.getStatusFlag(), tenantId, account);

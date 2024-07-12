@@ -219,6 +219,7 @@ public class LoginService {
         Integer loginErrorCount = loginErrorCountCacheApi.get(loginRequest.getAccount());
         if (loginErrorCount != null && loginErrorCount >= LoginConfigExpander.getMaxErrorLoginCount()) {
             // 修改用户状态为锁定
+            // 【2024年7月12日新增，默认锁定1天】
             sysUserServiceApi.lockUserStatus(loginRequest.getTenantCode(), loginRequest.getAccount());
             throw new AuthException(AuthExceptionEnum.LOGIN_LOCKED);
         }
