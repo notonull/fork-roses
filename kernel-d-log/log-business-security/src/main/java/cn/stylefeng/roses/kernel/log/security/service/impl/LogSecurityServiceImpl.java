@@ -2,6 +2,7 @@ package cn.stylefeng.roses.kernel.log.security.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.ObjectUtil;
+import cn.hutool.core.util.StrUtil;
 import cn.stylefeng.roses.kernel.db.api.factory.PageFactory;
 import cn.stylefeng.roses.kernel.db.api.factory.PageResultFactory;
 import cn.stylefeng.roses.kernel.db.api.pojo.entity.BaseEntity;
@@ -123,6 +124,13 @@ public class LogSecurityServiceImpl extends ServiceImpl<LogSecurityMapper, LogSe
         // 根据请求内容查询
         String logContent = logSecurityRequest.getLogContent();
         queryWrapper.like(ObjectUtil.isNotEmpty(logContent), LogSecurity::getLogContent, logContent);
+
+        // 根据时间范围
+        String searchBeginTime = logSecurityRequest.getSearchBeginTime();
+        String searchEndTime = logSecurityRequest.getSearchEndTime();
+        if (StrUtil.isNotBlank(searchBeginTime) && StrUtil.isNotBlank(searchEndTime)) {
+            queryWrapper.between(BaseEntity::getCreateTime, searchBeginTime + " 00:00:00", searchEndTime + " 23:59:59");
+        }
 
         // 请求时间倒序排列
         queryWrapper.orderByDesc(BaseEntity::getCreateTime);

@@ -177,7 +177,7 @@ public class SysLogBusinessServiceImpl extends ServiceImpl<SysLogBusinessMapper,
         String searchBeginTime = sysLogBusinessRequest.getSearchBeginTime();
         String searchEndTime = sysLogBusinessRequest.getSearchEndTime();
         if (StrUtil.isNotBlank(searchBeginTime) && StrUtil.isNotBlank(searchEndTime)) {
-            queryWrapper.between(SysLogBusiness::getCreateTime, searchBeginTime, searchEndTime);
+            queryWrapper.between(SysLogBusiness::getCreateTime, searchBeginTime + " 00:00:00", searchEndTime + " 23:59:59");
         }
 
         // 填充搜索名称和排序
