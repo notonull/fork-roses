@@ -136,7 +136,7 @@ public interface SysUserServiceApi {
     UserInfoDetailDTO getUserDetail(Long userId);
 
     /**
-     * 锁定用户状态
+     * 临时锁定用户状态，默认设定1天的自动解锁日期
      *
      * @author fengshuonan
      * @since 2023/10/3 22:11

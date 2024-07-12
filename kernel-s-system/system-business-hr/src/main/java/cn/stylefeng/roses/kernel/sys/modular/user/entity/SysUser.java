@@ -133,6 +133,13 @@ public class SysUser extends BaseExpandFieldEntity implements GetSortKey {
     private Integer statusFlag;
 
     /**
+     * 冻结截止时间
+     */
+    @TableField("freeze_deadline_time")
+    @ChineseDescription("冻结截止时间")
+    private Date freezeDeadlineTime;
+
+    /**
      * 登录次数
      */
     @TableField("login_count")
