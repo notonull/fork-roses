@@ -4,6 +4,7 @@ import cn.hutool.extra.spring.SpringUtil;
 import cn.stylefeng.roses.kernel.log.api.LoginLogServiceApi;
 import cn.stylefeng.roses.kernel.log.api.SecurityLogServiceApi;
 import cn.stylefeng.roses.kernel.log.api.pojo.security.LogSecurityRequest;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.TimerTask;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
@@ -15,6 +16,7 @@ import java.util.concurrent.TimeUnit;
  * @author fengshuonan
  * @since 2024/7/10 17:25
  */
+@Slf4j
 public class AsyncLogManager {
 
     // 异步操作记录日志的线程池
@@ -51,8 +53,12 @@ public class AsyncLogManager {
         this.executeLog(new TimerTask() {
             @Override
             public void run() {
-                LoginLogServiceApi loginLogServiceApi = SpringUtil.getBean(LoginLogServiceApi.class);
-                loginLogServiceApi.loginFail(account);
+                try {
+                    LoginLogServiceApi loginLogServiceApi = SpringUtil.getBean(LoginLogServiceApi.class);
+                    loginLogServiceApi.loginFail(account);
+                } catch (Exception e) {
+                    log.error("记录登录失败日志异常！", e);
+                }
             }
         });
     }
@@ -67,8 +73,12 @@ public class AsyncLogManager {
         this.executeLog(new TimerTask() {
             @Override
             public void run() {
-                SecurityLogServiceApi securityLogServiceApi = SpringUtil.getBean(SecurityLogServiceApi.class);
-                securityLogServiceApi.add(logSecurityRequest);
+                try {
+                    SecurityLogServiceApi securityLogServiceApi = SpringUtil.getBean(SecurityLogServiceApi.class);
+                    securityLogServiceApi.add(logSecurityRequest);
+                } catch (Exception e) {
+                    log.error("记录安全日志异常！", e);
+                }
             }
         });
     }

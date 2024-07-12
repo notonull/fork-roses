@@ -11,7 +11,6 @@ import cn.stylefeng.roses.kernel.log.security.enums.LogSecurityExceptionEnum;
 import cn.stylefeng.roses.kernel.log.security.mapper.LogSecurityMapper;
 import cn.stylefeng.roses.kernel.log.security.service.LogSecurityService;
 import cn.stylefeng.roses.kernel.rule.exception.base.ServiceException;
-import cn.stylefeng.roses.kernel.rule.util.HttpServletUtil;
 import cn.stylefeng.roses.kernel.security.api.CountValidatorApi;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -40,7 +39,7 @@ public class LogSecurityServiceImpl extends ServiceImpl<LogSecurityMapper, LogSe
     public void add(LogSecurityRequest logSecurityRequest) {
 
         // 同一个IP一个小时内不能超过100条，防止刷接口
-        countValidatorApi.countAndValidate(VALIDATE_COUNT_PREFIX + HttpServletUtil.getRequestClientIp(HttpServletUtil.getRequest()),
+        countValidatorApi.countAndValidate(VALIDATE_COUNT_PREFIX + logSecurityRequest.getClientIp(),
                 3600L, 100L);
 
         LogSecurity logSecurity = new LogSecurity();
