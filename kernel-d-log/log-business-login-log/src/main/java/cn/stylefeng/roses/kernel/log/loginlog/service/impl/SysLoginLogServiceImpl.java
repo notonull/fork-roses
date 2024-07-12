@@ -102,12 +102,12 @@ public class SysLoginLogServiceImpl extends ServiceImpl<SysLoginLogMapper, SysLo
     }
 
     @Override
-    public void loginFail(String account) {
+    public void loginFail(String account, String ip) {
         SysLoginLog sysLoginLog = new SysLoginLog();
         sysLoginLog.setLlgName(LoginLogConstant.LOGIN_IN_LOGINNAME);
         sysLoginLog.setLlgSucceed(LoginLogConstant.OPERATION_FAIL);
         sysLoginLog.setLlgMessage(LoginLogConstant.LOGIN_IN_SUCCESS_FAIL);
-        sysLoginLog.setLlgIpAddress(HttpServletUtil.getRequestClientIp(HttpServletUtil.getRequest()));
+        sysLoginLog.setLlgIpAddress(ip);
         sysLoginLog.setAccount(account);
         this.save(sysLoginLog);
     }

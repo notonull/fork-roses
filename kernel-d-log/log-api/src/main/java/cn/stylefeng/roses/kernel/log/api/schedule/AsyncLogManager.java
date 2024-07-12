@@ -49,13 +49,13 @@ public class AsyncLogManager {
      * @author fengshuonan
      * @since 2024/7/10 17:29
      */
-    public void recordLoginLogFail(String account) {
+    public void recordLoginLogFail(String account, String ip) {
         this.executeLog(new TimerTask() {
             @Override
             public void run() {
                 try {
                     LoginLogServiceApi loginLogServiceApi = SpringUtil.getBean(LoginLogServiceApi.class);
-                    loginLogServiceApi.loginFail(account);
+                    loginLogServiceApi.loginFail(account, ip);
                 } catch (Exception e) {
                     log.error("记录登录失败日志异常！", e);
                 }

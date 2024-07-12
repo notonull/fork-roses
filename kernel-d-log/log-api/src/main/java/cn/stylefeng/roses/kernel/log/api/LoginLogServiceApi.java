@@ -59,7 +59,7 @@ public interface LoginLogServiceApi {
      * @author fengshuonan
      * @since 2024/7/10 17:30
      */
-    void loginFail(String account);
+    void loginFail(String account, String ip);
 
     /**
      * 增加退出成功日志

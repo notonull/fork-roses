@@ -330,7 +330,7 @@ public class LoginService {
             loginErrorCountCacheApi.put(loginRequest.getAccount(), loginErrorCount + 1);
 
             // 记录登录失败日志
-            AsyncLogManager.getInstance().recordLoginLogFail(loginRequest.getAccount());
+            AsyncLogManager.getInstance().recordLoginLogFail(loginRequest.getAccount(), HttpServletUtil.getRequestClientIp(HttpServletUtil.getRequest()));
         }
 
         throw new AuthException(AuthExceptionEnum.USERNAME_PASSWORD_ERROR);
