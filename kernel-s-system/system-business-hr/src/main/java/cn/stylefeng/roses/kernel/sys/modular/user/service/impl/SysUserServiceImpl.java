@@ -497,14 +497,9 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
                 throw new ServiceException(SysUserExceptionEnum.ACCOUNT_NOT_EXIST);
             }
 
-            // 判断用户状态是否被临时冻结，如果超过了临时冻结时间，将用户状态改为正常态
-            if (UserStatusEnum.TEMP_FREEZE.getCode().equals(sysUserServiceOne.getStatusFlag())) {
-                Date freezeDeadlineTime = sysUserServiceOne.getFreezeDeadlineTime();
-                if (freezeDeadlineTime != null && freezeDeadlineTime.before(new Date())) {
-                    sysUserServiceOne.setStatusFlag(UserStatusEnum.ENABLE.getCode());
-                    this.updateById(sysUserServiceOne);
-                }
-            }
+            // 更新用户的冻结状态
+            this.updateSysUserFreezeStatus(account, sysUserServiceOne);
+
         } finally {
             TenantIdHolder.remove();
         }
@@ -950,6 +945,31 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         // 执行删除用户关联业务的操作
         for (RemoveUserCallbackApi removeUserCallbackApi : removeUserCallbackApiMap.values()) {
             removeUserCallbackApi.removeUserAction(userIdList);
+        }
+    }
+
+    /**
+     * 更新用户冻结状态，如果用户被冻结了
+     *
+     * @author fengshuonan
+     * @since 2024/7/12 15:11
+     */
+    private void updateSysUserFreezeStatus(String account, SysUser sysUserServiceOne) {
+        // 判断用户状态是否被临时冻结，如果超过了临时冻结时间，将用户状态改为正常态
+        if (UserStatusEnum.TEMP_FREEZE.getCode().equals(sysUserServiceOne.getStatusFlag())) {
+            Date freezeDeadlineTime = sysUserServiceOne.getFreezeDeadlineTime();
+            if (freezeDeadlineTime != null && freezeDeadlineTime.before(new Date())) {
+
+                // 修改用户状态为启用
+                sysUserServiceOne.setStatusFlag(UserStatusEnum.ENABLE.getCode());
+
+                // 修改库中的状态，并设置截止冻结日期为空
+                LambdaUpdateWrapper<SysUser> objectLambdaUpdateWrapper = new LambdaUpdateWrapper<>();
+                objectLambdaUpdateWrapper.set(SysUser::getStatusFlag, UserStatusEnum.ENABLE.getCode());
+                objectLambdaUpdateWrapper.set(SysUser::getFreezeDeadlineTime, null);
+                objectLambdaUpdateWrapper.eq(SysUser::getAccount, account);
+                this.update(objectLambdaUpdateWrapper);
+            }
         }
     }
 

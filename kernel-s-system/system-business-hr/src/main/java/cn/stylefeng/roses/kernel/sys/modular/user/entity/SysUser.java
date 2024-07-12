@@ -135,7 +135,7 @@ public class SysUser extends BaseExpandFieldEntity implements GetSortKey {
     /**
      * 冻结截止时间
      */
-    @TableField("freeze_deadline_time")
+    @TableField(value = "freeze_deadline_time", updateStrategy = FieldStrategy.IGNORED, insertStrategy = FieldStrategy.IGNORED)
     @ChineseDescription("冻结截止时间")
     private Date freezeDeadlineTime;
 
