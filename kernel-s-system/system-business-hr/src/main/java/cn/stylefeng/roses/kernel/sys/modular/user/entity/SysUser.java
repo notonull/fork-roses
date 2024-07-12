@@ -125,10 +125,10 @@ public class SysUser extends BaseExpandFieldEntity implements GetSortKey {
     private String superAdminFlag;
 
     /**
-     * 状态：1-正常，2-冻结
+     * 状态：1-正常，2-冻结，3-临时冻结
      */
     @TableField("status_flag")
-    @ChineseDescription("状态：1-正常，2-冻结")
+    @ChineseDescription("状态：1-正常，2-冻结，3-临时冻结")
     @EnumFieldFormat(processEnum = UserStatusEnum.class)
     private Integer statusFlag;
 

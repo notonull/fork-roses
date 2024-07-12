@@ -49,7 +49,12 @@ public enum UserStatusEnum implements ReadableEnum<UserStatusEnum> {
     /**
      * 冻结
      */
-    DISABLE(2, "冻结");
+    DISABLE(2, "冻结"),
+
+    /**
+     * 临时冻结，这个一般用在密码输入次数超过指定次数后，会被临时冻结
+     */
+    TEMP_FREEZE(3, "临时冻结");
 
     private final Integer code;
 

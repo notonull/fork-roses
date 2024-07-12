@@ -108,9 +108,9 @@ public class UserInfoDetailDTO {
     private String superAdminFlag;
 
     /**
-     * 状态：1-正常，2-冻结
+     * 状态：1-正常，2-冻结，3-临时冻结
      */
-    @ChineseDescription("状态：1-正常，2-冻结")
+    @ChineseDescription("状态：1-正常，2-冻结，3-临时冻结")
     private Integer statusFlag;
 
     /**
