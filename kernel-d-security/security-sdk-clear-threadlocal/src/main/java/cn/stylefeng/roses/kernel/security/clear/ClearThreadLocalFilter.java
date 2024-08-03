@@ -26,9 +26,9 @@ package cn.stylefeng.roses.kernel.security.clear;
 
 import cn.hutool.extra.spring.SpringUtil;
 import cn.stylefeng.roses.kernel.rule.threadlocal.RemoveThreadLocalApi;
+import jakarta.servlet.*;
 import lombok.extern.slf4j.Slf4j;
 
-import javax.servlet.*;
 import java.io.IOException;
 import java.util.Map;
 

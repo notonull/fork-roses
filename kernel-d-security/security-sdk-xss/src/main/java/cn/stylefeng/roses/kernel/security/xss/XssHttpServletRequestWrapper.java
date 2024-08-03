@@ -27,9 +27,8 @@ package cn.stylefeng.roses.kernel.security.xss;
 
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.http.HtmlUtil;
-
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletRequestWrapper;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequestWrapper;
 
 /**
  * 对原有HttpServletRequest包装，在执行获取参数等操作时候，进行xss过滤

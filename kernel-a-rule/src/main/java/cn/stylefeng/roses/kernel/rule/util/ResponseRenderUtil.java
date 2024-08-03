@@ -31,9 +31,9 @@ import cn.hutool.core.util.URLUtil;
 import cn.hutool.http.ContentType;
 import cn.stylefeng.roses.kernel.rule.pojo.response.ErrorResponseData;
 import com.alibaba.fastjson.JSON;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
 
-import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
