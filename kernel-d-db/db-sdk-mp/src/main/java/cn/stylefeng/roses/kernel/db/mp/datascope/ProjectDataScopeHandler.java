@@ -16,9 +16,9 @@ import net.sf.jsqlparser.expression.operators.relational.InExpression;
 import net.sf.jsqlparser.expression.operators.relational.LikeExpression;
 import net.sf.jsqlparser.schema.Column;
 import net.sf.jsqlparser.schema.Table;
+import net.sf.jsqlparser.statement.select.LateralSubSelect;
 import net.sf.jsqlparser.statement.select.PlainSelect;
-import net.sf.jsqlparser.statement.select.SelectExpressionItem;
-import net.sf.jsqlparser.statement.select.SubSelect;
+import net.sf.jsqlparser.statement.select.SelectItem;
 
 import java.util.stream.Collectors;
 
@@ -202,7 +202,7 @@ public class ProjectDataScopeHandler implements MultiDataPermissionHandler {
         // 创建 IN 表达式
         InExpression inExpression = new InExpression();
         inExpression.setLeftExpression(orgIdColumn);
-        inExpression.setRightItemsList(expressionList);
+        inExpression.setRightExpression(expressionList);
         return inExpression;
     }
 
@@ -220,9 +220,9 @@ public class ProjectDataScopeHandler implements MultiDataPermissionHandler {
         Column orgIdColumn = new Column(dataScopeConfig.getOrgIdFieldName());
 
         // 创建子查询 select 部分
-        SubSelect subSelect = new SubSelect();
+        LateralSubSelect subSelect = new LateralSubSelect();
         PlainSelect selectBody = new PlainSelect();
-        selectBody.setSelectItems(ListUtil.of(new SelectExpressionItem(orgIdColumn)));
+        selectBody.setSelectItems(ListUtil.of(new SelectItem<>(orgIdColumn)));
         selectBody.setFromItem(new Table("sys_hr_organization"));
 
         // 创建 LIKE 表达式
@@ -240,7 +240,7 @@ public class ProjectDataScopeHandler implements MultiDataPermissionHandler {
 
         // 设置子查询的 WHERE 条件
         selectBody.setWhere(orExpression);
-        subSelect.setSelectBody(selectBody);
+        subSelect.setSelect(selectBody);
 
         // 创建 IN 表达式
         return new InExpression(orgIdColumn, subSelect);

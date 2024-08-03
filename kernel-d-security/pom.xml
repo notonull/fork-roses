@@ -22,7 +22,6 @@
         <module>security-sdk-captcha</module>
         <module>security-sdk-clear-threadlocal</module>
         <module>security-sdk-count</module>
-        <module>security-sdk-database-field</module>
         <module>security-sdk-guomi</module>
         <module>security-sdk-request-encrypt-and-decode</module>
         <module>security-sdk-xss</module>
