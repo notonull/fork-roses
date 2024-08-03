@@ -7,8 +7,6 @@ import cn.hutool.extra.spring.SpringUtil;
 import cn.stylefeng.roses.kernel.rule.enums.FieldTypeEnum;
 import cn.stylefeng.roses.kernel.scanner.api.pojo.scanner.ScannerProperties;
 import lombok.extern.slf4j.Slf4j;
-import sun.reflect.generics.reflectiveObjects.TypeVariableImpl;
-import sun.reflect.generics.reflectiveObjects.WildcardTypeImpl;
 
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
@@ -160,16 +158,6 @@ public class AdvancedClassTypeUtil {
                 log.debug("rawType为非Class类型？打印出rawType：{}", rawType.getTypeName());
                 return FieldTypeEnum.OTHER;
             }
-        }
-
-        // 带T的参数，例如解析到ResponseData<T>中的data字段就是这种情况
-        else if (type instanceof TypeVariableImpl<?>) {
-            return FieldTypeEnum.WITH_UNKNOWN_GENERIC;
-        }
-
-        // 带?的参数，例如解析到ResponseData<?>中的data字段就是这种情况
-        else if (type instanceof WildcardTypeImpl) {
-            return FieldTypeEnum.OTHER;
         }
 
         // 其他情况，既不是class也不是ParameterizedType
