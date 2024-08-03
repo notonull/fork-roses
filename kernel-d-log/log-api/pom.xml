@@ -45,8 +45,8 @@
         <!--LogRecordFactory快速创建http类的日志参数会用到-->
         <!--如果不要记录当前请求的http接口信息，就不用本模块，所以optional=true-->
         <dependency>
-            <groupId>javax.servlet</groupId>
-            <artifactId>javax.servlet-api</artifactId>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
         </dependency>
 
     </dependencies>

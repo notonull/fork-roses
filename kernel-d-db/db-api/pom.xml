@@ -35,8 +35,8 @@
         <!-- servlet库 -->
         <!-- PageFactory类会从http请求获取分页参数 -->
         <dependency>
-            <groupId>javax.servlet</groupId>
-            <artifactId>javax.servlet-api</artifactId>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
         </dependency>
 
         <!--数据库连接池，项目默认采用druid，用别的连接池可以排除这个包-->

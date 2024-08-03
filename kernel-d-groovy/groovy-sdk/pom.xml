@@ -28,6 +28,7 @@
         <dependency>
             <groupId>org.codehaus.groovy</groupId>
             <artifactId>groovy</artifactId>
+            <version>${guns.groovy.version}</version>
         </dependency>
 
     </dependencies>
