@@ -23,6 +23,13 @@
             <artifactId>jjwt</artifactId>
         </dependency>
 
+        <!--缺失的组件-->
+        <dependency>
+            <groupId>javax.xml.bind</groupId>
+            <artifactId>jaxb-api</artifactId>
+            <version>${jaxb-api.version}</version>
+        </dependency>
+
     </dependencies>
 
 </project>
