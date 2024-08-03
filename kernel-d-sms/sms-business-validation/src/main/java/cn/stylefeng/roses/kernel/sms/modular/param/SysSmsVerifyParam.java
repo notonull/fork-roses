@@ -26,9 +26,8 @@ package cn.stylefeng.roses.kernel.sms.modular.param;
 
 import cn.stylefeng.roses.kernel.rule.annotation.ChineseDescription;
 import cn.stylefeng.roses.kernel.sms.modular.enums.SmsSendSourceEnum;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
-
-import javax.validation.constraints.NotBlank;
 
 /**
  * 验证短信的参数

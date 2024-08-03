@@ -7,9 +7,8 @@ import cn.stylefeng.roses.kernel.scanner.api.annotation.GetResource;
 import cn.stylefeng.roses.kernel.sys.modular.theme.pojo.DefaultTheme;
 import cn.stylefeng.roses.kernel.sys.modular.theme.pojo.SysThemeRequest;
 import cn.stylefeng.roses.kernel.sys.modular.theme.service.SysThemeService;
+import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.RestController;
-
-import javax.annotation.Resource;
 
 /**
  * 主题开放接口的API

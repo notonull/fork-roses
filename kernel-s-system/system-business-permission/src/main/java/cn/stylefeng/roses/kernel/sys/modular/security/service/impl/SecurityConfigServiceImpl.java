@@ -10,9 +10,9 @@ import cn.stylefeng.roses.kernel.sys.api.exception.enums.SecurityStrategyExcepti
 import cn.stylefeng.roses.kernel.sys.api.pojo.security.SecurityConfig;
 import cn.stylefeng.roses.kernel.sys.modular.security.entity.SysUserPasswordRecord;
 import cn.stylefeng.roses.kernel.sys.modular.security.service.SysUserPasswordRecordService;
+import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
 import java.util.Date;
 import java.util.List;
 

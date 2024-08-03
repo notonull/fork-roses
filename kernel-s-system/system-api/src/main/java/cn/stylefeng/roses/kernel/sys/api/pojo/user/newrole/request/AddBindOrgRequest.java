@@ -1,9 +1,8 @@
 package cn.stylefeng.roses.kernel.sys.api.pojo.user.newrole.request;
 
 import cn.stylefeng.roses.kernel.rule.annotation.ChineseDescription;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
-
-import javax.validation.constraints.NotNull;
 
 /**
  * 新的授权界面，点击单个启用禁用的操作

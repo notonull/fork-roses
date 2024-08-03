@@ -12,11 +12,10 @@ import cn.stylefeng.roses.kernel.sys.api.constants.PermissionCodeConstants;
 import cn.stylefeng.roses.kernel.sys.modular.position.entity.HrPosition;
 import cn.stylefeng.roses.kernel.sys.modular.position.pojo.request.HrPositionRequest;
 import cn.stylefeng.roses.kernel.sys.modular.position.service.HrPositionService;
+import jakarta.annotation.Resource;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
-
-import javax.annotation.Resource;
 
 /**
  * 职位信息控制器

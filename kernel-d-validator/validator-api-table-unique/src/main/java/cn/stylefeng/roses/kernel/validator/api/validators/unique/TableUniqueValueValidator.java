@@ -32,9 +32,8 @@ import cn.stylefeng.roses.kernel.validator.api.context.RequestGroupContext;
 import cn.stylefeng.roses.kernel.validator.api.context.RequestParamContext;
 import cn.stylefeng.roses.kernel.validator.api.pojo.UniqueValidateParam;
 import cn.stylefeng.roses.kernel.validator.api.validators.unique.service.TableUniqueValueService;
-
-import javax.validation.ConstraintValidator;
-import javax.validation.ConstraintValidatorContext;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
 
 /**
  * 验证表的的某个字段值是否在是唯一值

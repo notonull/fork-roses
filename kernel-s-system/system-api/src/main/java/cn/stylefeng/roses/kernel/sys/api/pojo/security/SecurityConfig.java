@@ -1,9 +1,8 @@
 package cn.stylefeng.roses.kernel.sys.api.pojo.security;
 
 import cn.stylefeng.roses.kernel.rule.annotation.ChineseDescription;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
-
-import javax.validation.constraints.NotNull;
 
 /**
  * 安全策略配置的DTO

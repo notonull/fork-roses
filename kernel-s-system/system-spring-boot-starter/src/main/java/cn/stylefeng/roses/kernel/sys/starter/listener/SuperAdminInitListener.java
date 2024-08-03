@@ -27,12 +27,11 @@ package cn.stylefeng.roses.kernel.sys.starter.listener;
 import cn.stylefeng.roses.kernel.rule.listener.ApplicationReadyListener;
 import cn.stylefeng.roses.kernel.sys.api.constants.SysConstants;
 import cn.stylefeng.roses.kernel.sys.starter.init.InitAdminService;
+import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.event.ApplicationStartedEvent;
 import org.springframework.core.Ordered;
 import org.springframework.stereotype.Component;
-
-import javax.annotation.Resource;
 
 /**
  * 项目启动后初始化超级管理员

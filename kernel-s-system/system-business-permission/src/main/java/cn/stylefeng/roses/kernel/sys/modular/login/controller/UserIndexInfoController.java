@@ -8,11 +8,10 @@ import cn.stylefeng.roses.kernel.scanner.api.annotation.PostResource;
 import cn.stylefeng.roses.kernel.sys.modular.login.pojo.UpdateUserOrgAppRequest;
 import cn.stylefeng.roses.kernel.sys.modular.login.pojo.UserIndexInfo;
 import cn.stylefeng.roses.kernel.sys.modular.login.service.UserIndexInfoService;
+import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
-
-import javax.annotation.Resource;
 
 /**
  * 用户信息获取的接口

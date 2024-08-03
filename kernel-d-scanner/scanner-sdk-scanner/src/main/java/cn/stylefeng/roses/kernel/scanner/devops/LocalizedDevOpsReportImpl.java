@@ -5,8 +5,8 @@ import cn.stylefeng.roses.kernel.scanner.api.DevOpsReportApi;
 import cn.stylefeng.roses.kernel.scanner.api.pojo.devops.DevOpsReportProperties;
 import cn.stylefeng.roses.kernel.scanner.api.pojo.devops.DevOpsReportResourceParam;
 import cn.stylefeng.roses.kernel.scanner.api.pojo.resource.SysResourcePersistencePojo;
+import jakarta.annotation.Resource;
 
-import javax.annotation.Resource;
 import java.util.List;
 
 /**

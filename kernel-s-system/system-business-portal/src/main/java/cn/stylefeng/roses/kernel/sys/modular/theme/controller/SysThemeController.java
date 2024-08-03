@@ -12,11 +12,10 @@ import cn.stylefeng.roses.kernel.sys.modular.theme.entity.SysTheme;
 import cn.stylefeng.roses.kernel.sys.modular.theme.pojo.SysThemeDTO;
 import cn.stylefeng.roses.kernel.sys.modular.theme.pojo.SysThemeRequest;
 import cn.stylefeng.roses.kernel.sys.modular.theme.service.SysThemeService;
+import jakarta.annotation.Resource;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
-
-import javax.annotation.Resource;
 
 /**
  * 系统主题控制器

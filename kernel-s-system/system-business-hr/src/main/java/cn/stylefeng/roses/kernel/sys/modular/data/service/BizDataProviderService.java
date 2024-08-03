@@ -6,9 +6,8 @@ import cn.stylefeng.roses.kernel.sys.api.PositionServiceApi;
 import cn.stylefeng.roses.kernel.sys.api.SysRoleServiceApi;
 import cn.stylefeng.roses.kernel.sys.api.SysUserServiceApi;
 import cn.stylefeng.roses.kernel.sys.api.pojo.org.HrOrganizationDTO;
+import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
-
-import javax.annotation.Resource;
 
 /**
  * 表单组件数据提供

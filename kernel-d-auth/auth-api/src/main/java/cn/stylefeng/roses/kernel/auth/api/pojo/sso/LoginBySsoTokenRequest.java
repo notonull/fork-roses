@@ -1,10 +1,9 @@
 package cn.stylefeng.roses.kernel.auth.api.pojo.sso;
 
 import cn.stylefeng.roses.kernel.rule.pojo.request.BaseRequest;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-
-import javax.validation.constraints.NotBlank;
 
 /**
  * 单点获取到的token

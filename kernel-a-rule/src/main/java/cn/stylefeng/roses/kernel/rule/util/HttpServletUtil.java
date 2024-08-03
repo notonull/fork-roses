@@ -26,7 +26,7 @@ package cn.stylefeng.roses.kernel.rule.util;
 
 import cn.hutool.core.net.NetUtil;
 import cn.hutool.core.util.ObjectUtil;
-import cn.hutool.extra.servlet.ServletUtil;
+import cn.hutool.extra.servlet.JakartaServletUtil;
 import cn.hutool.http.HttpRequest;
 import cn.hutool.http.HttpUtil;
 import cn.hutool.http.useragent.UserAgent;
@@ -113,7 +113,7 @@ public class HttpServletUtil {
         if (ObjectUtil.isEmpty(request)) {
             return LOCAL_IP;
         } else {
-            String remoteHost = ServletUtil.getClientIP(request, AGENT_SOURCE_IP);
+            String remoteHost = JakartaServletUtil.getClientIP(request, AGENT_SOURCE_IP);
             return LOCAL_REMOTE_HOST.equals(remoteHost) ? LOCAL_IP : remoteHost;
         }
     }
@@ -177,7 +177,7 @@ public class HttpServletUtil {
     public static UserAgent getUserAgent(HttpServletRequest request) {
 
         // 获取http header的内容
-        String userAgentStr = ServletUtil.getHeaderIgnoreCase(request, USER_AGENT_HTTP_HEADER);
+        String userAgentStr = JakartaServletUtil.getHeaderIgnoreCase(request, USER_AGENT_HTTP_HEADER);
 
         // 如果http header内容不为空，则解析这个字符串获取UserAgent对象
         if (ObjectUtil.isNotEmpty(userAgentStr)) {

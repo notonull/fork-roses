@@ -25,9 +25,8 @@
 package cn.stylefeng.roses.kernel.validator.api.validators.status;
 
 import cn.stylefeng.roses.kernel.rule.enums.StatusEnum;
-
-import javax.validation.ConstraintValidator;
-import javax.validation.ConstraintValidatorContext;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
 
 /**
  * 校验状态，判断是否为 StatusEnum 中的值

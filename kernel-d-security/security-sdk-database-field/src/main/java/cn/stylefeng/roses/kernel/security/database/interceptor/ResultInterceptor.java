@@ -4,13 +4,13 @@ import cn.hutool.core.util.ObjectUtil;
 import cn.stylefeng.roses.kernel.security.database.algorithm.EncryptAlgorithmApi;
 import cn.stylefeng.roses.kernel.security.database.annotation.ProtectedData;
 import cn.stylefeng.roses.kernel.security.database.annotation.ProtectedField;
+import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.ibatis.executor.resultset.ResultSetHandler;
 import org.apache.ibatis.plugin.*;
 import org.springframework.core.annotation.AnnotationUtils;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.Resource;
 import java.lang.reflect.Field;
 import java.sql.Statement;
 import java.util.List;

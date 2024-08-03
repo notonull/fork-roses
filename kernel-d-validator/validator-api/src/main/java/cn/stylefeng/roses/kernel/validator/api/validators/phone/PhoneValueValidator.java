@@ -1,9 +1,8 @@
 package cn.stylefeng.roses.kernel.validator.api.validators.phone;
 
 import cn.hutool.core.util.StrUtil;
-
-import javax.validation.ConstraintValidator;
-import javax.validation.ConstraintValidatorContext;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
 
 /**
  * 校验手机号是否为11位

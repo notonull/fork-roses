@@ -27,9 +27,8 @@ package cn.stylefeng.roses.kernel.security.blackwhite;
 import cn.hutool.core.util.ObjectUtil;
 import cn.stylefeng.roses.kernel.rule.exception.base.ServiceException;
 import cn.stylefeng.roses.kernel.security.blackwhite.exception.BlackWhiteExceptionEnum;
+import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
-
-import javax.annotation.Resource;
 
 /**
  * 根据ip和黑白名单，校验当前ip是否能通过

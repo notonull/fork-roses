@@ -33,9 +33,8 @@ import cn.stylefeng.roses.kernel.sys.api.constants.PermissionCodeConstants;
 import cn.stylefeng.roses.kernel.sys.modular.resource.entity.SysResource;
 import cn.stylefeng.roses.kernel.sys.modular.resource.pojo.ResourceRequest;
 import cn.stylefeng.roses.kernel.sys.modular.resource.service.SysResourceService;
+import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.RestController;
-
-import javax.annotation.Resource;
 
 /**
  * 资源管理控制器

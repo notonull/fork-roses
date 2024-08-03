@@ -13,11 +13,11 @@ import cn.stylefeng.roses.kernel.sys.modular.theme.entity.SysThemeTemplate;
 import cn.stylefeng.roses.kernel.sys.modular.theme.pojo.SysThemeTemplateDataDTO;
 import cn.stylefeng.roses.kernel.sys.modular.theme.pojo.SysThemeTemplateRequest;
 import cn.stylefeng.roses.kernel.sys.modular.theme.service.SysThemeTemplateService;
+import jakarta.annotation.Resource;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.annotation.Resource;
 import java.util.List;
 
 /**

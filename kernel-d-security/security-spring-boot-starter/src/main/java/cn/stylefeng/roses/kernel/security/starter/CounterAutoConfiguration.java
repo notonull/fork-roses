@@ -29,11 +29,10 @@ import cn.stylefeng.roses.kernel.security.api.CountValidatorApi;
 import cn.stylefeng.roses.kernel.security.count.DefaultCountValidator;
 import cn.stylefeng.roses.kernel.security.starter.cache.SecurityMemoryCacheAutoConfiguration;
 import cn.stylefeng.roses.kernel.security.starter.cache.SecurityRedisCacheAutoConfiguration;
+import jakarta.annotation.Resource;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import javax.annotation.Resource;
 
 
 /**

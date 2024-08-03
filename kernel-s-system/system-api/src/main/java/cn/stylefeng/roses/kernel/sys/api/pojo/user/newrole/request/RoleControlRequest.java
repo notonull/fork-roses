@@ -1,8 +1,7 @@
 package cn.stylefeng.roses.kernel.sys.api.pojo.user.newrole.request;
 
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
-
-import javax.validation.constraints.NotNull;
 
 /**
  * 新的授权界面，点击单个角色绑定的请求参数

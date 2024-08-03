@@ -10,10 +10,10 @@ import cn.stylefeng.roses.kernel.security.api.constants.SecurityPermissionConsta
 import cn.stylefeng.roses.kernel.security.blackwhite.BlackListService;
 import cn.stylefeng.roses.kernel.security.blackwhite.WhiteListService;
 import cn.stylefeng.roses.kernel.security.blackwhite.pojo.BlackWhiteList;
+import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.annotation.Resource;
 import java.util.ArrayList;
 import java.util.Collection;
 

@@ -27,9 +27,9 @@ package cn.stylefeng.roses.kernel.sms.modular.param;
 import cn.stylefeng.roses.kernel.rule.annotation.ChineseDescription;
 import cn.stylefeng.roses.kernel.sms.modular.enums.SmsSendSourceEnum;
 import cn.stylefeng.roses.kernel.sms.modular.enums.SmsTypeEnum;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
-import javax.validation.constraints.NotBlank;
 import java.util.Map;
 
 /**
