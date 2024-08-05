@@ -93,9 +93,9 @@ public class FieldMetadata {
     private String validationMessages;
 
     /**
-     * 泛型或object类型的字段的描述类型(1-字段，2-泛型)
+     * 针对数组或集合类型的字段，指定泛型的类型，1-基本类型，2-对象类型
      */
-    @ChineseDescription("泛型或object类型的字段的描述(1-字段，2-泛型)")
+    @ChineseDescription("针对数组或集合类型的字段，指定泛型的类型，1-基本类型，2-对象类型")
     private Integer genericFieldMetadataType;
 
     /**

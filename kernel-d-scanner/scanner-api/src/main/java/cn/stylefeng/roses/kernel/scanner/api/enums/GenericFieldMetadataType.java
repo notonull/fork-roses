@@ -27,25 +27,25 @@ package cn.stylefeng.roses.kernel.scanner.api.enums;
 import lombok.Getter;
 
 /**
- * 字段元数据类型
+ * 针对数组或集合类型的字段，指定泛型的类型，如果是1-则是基本类型，如果是2-则是对象类型
  *
- * @author majianguo
- * @since 2022/1/11 9:25
+ * @author fengshuonan
+ * @since 2024/8/5 13:59
  */
 @Getter
-public enum FieldMetadataTypeEnum {
+public enum GenericFieldMetadataType {
 
     /**
-     * 字段
+     * 基本类型
      */
-    FIELD(1),
+    BASE_TYPE(1),
 
     /**
-     * 泛型
+     * 对象类型
      */
-    GENERIC(2);
+    OBJECT_TYPE(2);
 
-    FieldMetadataTypeEnum(Integer code) {
+    GenericFieldMetadataType(Integer code) {
         this.code = code;
     }
 
