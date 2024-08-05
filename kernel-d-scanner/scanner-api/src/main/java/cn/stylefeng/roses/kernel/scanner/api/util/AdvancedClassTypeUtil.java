@@ -160,6 +160,11 @@ public class AdvancedClassTypeUtil {
             }
         }
 
+        // 带T的参数，例如解析到ResponseData<T>中的data字段就是这种情况
+        else if (type.getTypeName().equals("T")) {
+            return FieldTypeEnum.WITH_UNKNOWN_GENERIC;
+        }
+
         // 其他情况，既不是class也不是ParameterizedType
         else {
             log.debug("未知类型的处理，既不是class也不是ParameterizedType，打印出类的信息如下：{}", type.getTypeName());
