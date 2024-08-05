@@ -3,12 +3,14 @@ package cn.stylefeng.roses.kernel.scanner.api.util;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.stylefeng.roses.kernel.rule.enums.FieldTypeEnum;
+import cn.stylefeng.roses.kernel.rule.util.ClassTypeUtil;
 import cn.stylefeng.roses.kernel.scanner.api.context.MetadataContext;
-import cn.stylefeng.roses.kernel.scanner.api.enums.FieldMetadataTypeEnum;
+import cn.stylefeng.roses.kernel.scanner.api.enums.GenericFieldMetadataType;
 import cn.stylefeng.roses.kernel.scanner.api.enums.ParamTypeEnum;
 import cn.stylefeng.roses.kernel.scanner.api.pojo.resource.FieldMetadata;
 
 import java.lang.reflect.ParameterizedType;
+import java.lang.reflect.Type;
 
 /**
  * 类的元数据描述
@@ -39,8 +41,19 @@ public class ClassDescriptionUtil {
         if (StrUtil.isNotBlank(paramName)) {
             fieldMetadataItem.setFieldName(paramName);
         }
-        // 设置是否带泛型
-        fieldMetadataItem.setGenericFieldMetadataType(FieldMetadataTypeEnum.FIELD.getCode());
+
+        // 【2024年8月5日新增】判断数组的类型
+        fieldMetadataItem.setGenericFieldMetadataType(GenericFieldMetadataType.BASE_TYPE.getCode());
+        if (FieldTypeEnum.ARRAY_WITH_OBJECT.equals(fieldTypeEnum)) {
+            fieldMetadataItem.setGenericFieldMetadataType(GenericFieldMetadataType.OBJECT_TYPE.getCode());
+        }
+        // 如果是集合类型，判断集合的泛型，集合的泛型是对象的话，就是对象类型，否则就是基本类型
+        else if (FieldTypeEnum.COLLECTION_WITH_OBJECT.equals(fieldTypeEnum)) {
+            if (getClassGenObjectFlag(clazz)) {
+                fieldMetadataItem.setGenericFieldMetadataType(GenericFieldMetadataType.OBJECT_TYPE.getCode());
+            }
+        }
+
         // 设置字段类型，基本、数组、还是object
         fieldMetadataItem.setFieldType(fieldTypeEnum.getCode());
         // 设置当前context构造的参数类型
@@ -61,6 +74,35 @@ public class ClassDescriptionUtil {
     public static FieldMetadata createParameterizedMetadata(ParameterizedType parameterizedType, FieldTypeEnum fieldTypeEnum, String uuid) {
         Class<?> rawType = (Class<?>) parameterizedType.getRawType();
         return createClassMetadata(rawType, fieldTypeEnum, uuid);
+    }
+
+    /**
+     * 获取类的泛型，是否为Object类型
+     *
+     * @author fengshuonan
+     * @since 2024/8/5 14:36
+     */
+    public static boolean getClassGenObjectFlag(Class<?> clazz) {
+        Type genericSuperclass = clazz.getGenericSuperclass();
+        return getClassGenObjectFlag(genericSuperclass);
+    }
+
+    /**
+     * 获取类的泛型，是否为Object类型
+     *
+     * @author fengshuonan
+     * @since 2024/8/5 14:36
+     */
+    public static boolean getClassGenObjectFlag(Type type) {
+        if (type instanceof ParameterizedType parameterizedType) {
+            Type[] actualTypeArguments = parameterizedType.getActualTypeArguments();
+            if (actualTypeArguments.length > 0) {
+                Type actualTypeArgument = actualTypeArguments[0];
+                FieldTypeEnum classFieldType = ClassTypeUtil.getClassFieldType(actualTypeArgument);
+                return FieldTypeEnum.OBJECT.equals(classFieldType);
+            }
+        }
+        return false;
     }
 
 }

@@ -4,14 +4,13 @@ import cn.hutool.core.util.IdUtil;
 import cn.stylefeng.roses.kernel.rule.annotation.ChineseDescription;
 import cn.stylefeng.roses.kernel.rule.enums.FieldTypeEnum;
 import cn.stylefeng.roses.kernel.scanner.api.context.MetadataContext;
-import cn.stylefeng.roses.kernel.scanner.api.enums.FieldMetadataTypeEnum;
+import cn.stylefeng.roses.kernel.scanner.api.enums.GenericFieldMetadataType;
 import cn.stylefeng.roses.kernel.scanner.api.enums.ParamTypeEnum;
 import cn.stylefeng.roses.kernel.scanner.api.factory.ClassDetailMetadataFactory;
 import cn.stylefeng.roses.kernel.scanner.api.pojo.resource.FieldMetadata;
 
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
-import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.util.HashMap;
 import java.util.Map;
@@ -51,10 +50,12 @@ public class FieldDescriptionUtil {
         parsingAnnotation(field, fieldMetadataItem);
         // 设置是否带泛型
         Type genericType = field.getGenericType();
-        if (genericType instanceof ParameterizedType) {
-            fieldMetadataItem.setGenericFieldMetadataType(FieldMetadataTypeEnum.GENERIC.getCode());
+        // 【2024年8月5日新增】更新判断泛型的对象类型的方法
+        boolean classGenObjectFlag = ClassDescriptionUtil.getClassGenObjectFlag(genericType);
+        if (classGenObjectFlag) {
+            fieldMetadataItem.setGenericFieldMetadataType(GenericFieldMetadataType.OBJECT_TYPE.getCode());
         } else {
-            fieldMetadataItem.setGenericFieldMetadataType(FieldMetadataTypeEnum.FIELD.getCode());
+            fieldMetadataItem.setGenericFieldMetadataType(GenericFieldMetadataType.BASE_TYPE.getCode());
         }
         // 设置字段类型，基本、数组、还是object
         FieldTypeEnum classFieldType = AdvancedClassTypeUtil.getClassFieldType(genericType);
