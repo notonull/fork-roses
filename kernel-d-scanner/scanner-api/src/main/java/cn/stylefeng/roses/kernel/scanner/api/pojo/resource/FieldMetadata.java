@@ -94,8 +94,11 @@ public class FieldMetadata {
 
     /**
      * 针对数组或集合类型的字段，指定泛型的类型，1-基本类型，2-对象类型
+     * <p>
+     * 废弃这个字段，用一个新的字段，记录数组的子类型，新字段为：arrayFieldMetadata
      */
     @ChineseDescription("针对数组或集合类型的字段，指定泛型的类型，1-基本类型，2-对象类型")
+    @Deprecated
     private Integer genericFieldMetadataType;
 
     /**
@@ -115,5 +118,11 @@ public class FieldMetadata {
      */
     @ChineseDescription("泛型或object类型的字段的描述")
     private Set<FieldMetadata> genericFieldMetadata;
+
+    /**
+     * 针对数组类型的字段，指定数组的子类型
+     */
+    @ChineseDescription("针对数组类型的字段，指定数组的子类型")
+    private FieldMetadata arrayFieldMetadata;
 
 }
