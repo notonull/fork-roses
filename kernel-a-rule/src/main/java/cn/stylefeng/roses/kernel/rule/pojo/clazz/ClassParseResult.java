@@ -1,7 +1,9 @@
 package cn.stylefeng.roses.kernel.rule.pojo.clazz;
 
 import cn.stylefeng.roses.kernel.rule.enums.FieldTypeEnum;
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.lang.reflect.Type;
 
@@ -12,6 +14,8 @@ import java.lang.reflect.Type;
  * @since 2024/8/6 21:49
  */
 @Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class ClassParseResult {
 
     /**
