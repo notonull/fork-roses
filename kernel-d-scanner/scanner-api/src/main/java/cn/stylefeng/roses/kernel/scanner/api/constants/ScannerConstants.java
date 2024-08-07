@@ -85,7 +85,7 @@ public interface ScannerConstants {
      * 不需要解析的字段
      */
     List<String> DONT_PARSE_FIELD = ListUtil.list(false, "serialVersionUID", "delFlag", "createTime", "createUser", "updateTime",
-            "updateUser");
+            "updateUser", "versionFlag", "expandField");
 
     /**
      * 用在为validateGroups字段的标识，@Validate注解，不带class类时候的标识
