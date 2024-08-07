@@ -3,6 +3,8 @@ package cn.stylefeng.roses.kernel.scanner.api;
 import cn.hutool.core.collection.ListUtil;
 import cn.hutool.core.lang.TypeReference;
 import cn.hutool.core.util.IdUtil;
+import cn.stylefeng.roses.kernel.db.api.pojo.page.PageResult;
+import cn.stylefeng.roses.kernel.rule.pojo.response.ResponseData;
 import cn.stylefeng.roses.kernel.scanner.api.factory.ClassMetaFactory;
 import cn.stylefeng.roses.kernel.scanner.api.pojo.SimpleObject;
 import cn.stylefeng.roses.kernel.scanner.api.pojo.resource.FieldMetadata;
@@ -38,5 +40,18 @@ public class TestObject {
 
         System.out.println(jsonString);
     }
+
+    @Test
+    public void testPageResult() {
+        Type type = new TypeReference<ResponseData<PageResult<SimpleObject>>>() {
+        }.getType();
+
+        FieldMetadata fieldMetadata = ClassMetaFactory.beginCreateFieldMetadata(type, IdUtil.fastSimpleUUID());
+
+        String jsonString = JSON.toJSONString(fieldMetadata, JSONWriter.Feature.PrettyFormat);
+
+        System.out.println(jsonString);
+    }
+
 
 }
