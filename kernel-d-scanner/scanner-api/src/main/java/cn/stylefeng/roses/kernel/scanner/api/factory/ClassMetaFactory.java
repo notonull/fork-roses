@@ -36,13 +36,20 @@ public class ClassMetaFactory {
      * @since 2022/1/13 13:51
      */
     public static FieldMetadata beginCreateFieldMetadata(Type type, String uuid) {
-
-        // 获取类型的枚举
         ClassParseResult classParseResult = AdvancedClassTypeUtil.getClassFieldType(type);
+        return beginCreateFieldMetadata(classParseResult, uuid);
+    }
 
+    /**
+     * 通过传入ClassParseResult进行字段校验
+     *
+     * @author fengshuonan
+     * @since 2024/8/7 16:27
+     */
+    public static FieldMetadata beginCreateFieldMetadata(ClassParseResult classParseResult, String uuid) {
         // 1. 如果是基础类型，直接渲染结果
         if (FieldTypeEnum.BASIC.equals(classParseResult.getFieldTypeEnum())) {
-            return MetadataCreateFactory.createBaseClassMetadata((Class<?>) type, classParseResult.getFieldTypeEnum(), uuid);
+            return MetadataCreateFactory.createBaseClassMetadata((Class<?>) classParseResult.getOriginType(), classParseResult.getFieldTypeEnum(), uuid);
         }
 
         // 2. 如果是数组类型，则先创建一个数组类型的元数据，再获取数组具体的类型，再继续解析数组的类型
@@ -58,10 +65,10 @@ public class ClassMetaFactory {
         // 4. 如果是Object类型，则找到对象的所有的子字段，填充到genericFieldMetadata这个字段中
         else if (FieldTypeEnum.OBJECT.equals(classParseResult.getFieldTypeEnum())) {
             // 获取对象的类信息
-            Class<?> clazz = (Class<?>) type;
+            Class<?> clazz = (Class<?>) classParseResult.getOriginType();
 
             // 创建对象的基础信息
-            FieldMetadata currentClassMetaData = MetadataCreateFactory.createBaseClassMetadata((Class<?>) type, classParseResult.getFieldTypeEnum(), uuid);
+            FieldMetadata currentClassMetaData = MetadataCreateFactory.createBaseClassMetadata(clazz, classParseResult.getFieldTypeEnum(), uuid);
 
             // 如果被初始化过，则不继续进行解析
             if (MetadataContext.ensureFieldClassHaveParse(uuid, clazz)) {
@@ -85,21 +92,24 @@ public class ClassMetaFactory {
             FieldMetadata rawTypeMetadata = ClassMetaFactory.beginCreateFieldMetadata(rawTypeClass, uuid);
 
             // **这里需要遍历一下所有字段，如果有T类型，则需要单独配置一下T类型的FieldMetadata**
-            // 1. 遍历所有字段
+            // 遍历所有字段
             Set<FieldMetadata> genericFieldMetadata = rawTypeMetadata.getGenericFieldMetadata();
             if (ObjectUtil.isEmpty(genericFieldMetadata)) {
                 return rawTypeMetadata;
             }
             for (FieldMetadata subField : genericFieldMetadata) {
-                if (!FieldTypeEnum.WITH_UNKNOWN_GENERIC.getCode().equals(subField.getFieldType())) {
-                    continue;
+
+                // 1. 如果是带T的对象，则需要获取泛型的具体类型
+                if (FieldTypeEnum.WITH_UNKNOWN_OBJ_GENERIC.getCode().equals(subField.getFieldType())) {
+                    Type subFieldGenericType = classParseResult.getGenericType();
+                    ClassMetaFactory.getGenericObjFieldTypeAndFillOriginMeta(uuid, subField, subFieldGenericType);
                 }
 
-                // 2. 获取这个字段的类型，也就是泛型对象的泛型
-                Type subFieldType = classParseResult.getGenericType();
-
-                // 3. 继续进行这个字段的解析，判断是否需要填充子字段或者数组字段
-                ClassMetaFactory.getSubFieldTypeAndFillOriginMeta(uuid, subField, subFieldType);
+                // 2. 如果是List<T>也一样，需要从这里获取泛型的具体类型
+                if (FieldTypeEnum.WITH_UNKNOWN_ARRAY_GENERIC.getCode().equals(subField.getFieldType())) {
+                    Type arrayRealGenericType = classParseResult.getGenericType();
+                    ClassMetaFactory.getGenericListFieldTypeAndFillOriginMeta(uuid, subField, arrayRealGenericType);
+                }
             }
             return rawTypeMetadata;
         }
@@ -210,7 +220,7 @@ public class ClassMetaFactory {
      * @author fengshuonan
      * @since 2024/8/7 15:11
      */
-    private static void getSubFieldTypeAndFillOriginMeta(String uuid, FieldMetadata subField, Type subFieldType) {
+    private static void getGenericObjFieldTypeAndFillOriginMeta(String uuid, FieldMetadata subField, Type subFieldType) {
         FieldMetadata realSubFieldMetadata = ClassMetaFactory.beginCreateFieldMetadata(subFieldType, uuid);
         subField.setFieldClassType(realSubFieldMetadata.getFieldClassType());
         subField.setFieldClassPath(realSubFieldMetadata.getFieldClassPath());
@@ -218,4 +228,18 @@ public class ClassMetaFactory {
         subField.setGenericFieldMetadata(realSubFieldMetadata.getGenericFieldMetadata());
         subField.setArrayFieldMetadata(realSubFieldMetadata.getArrayFieldMetadata());
     }
+
+    /**
+     * 填充泛型子字段的类型和信息，并填充原有的解析字段的部分内容
+     *
+     * @author fengshuonan
+     * @since 2024/8/7 16:32
+     */
+    private static void getGenericListFieldTypeAndFillOriginMeta(String uuid, FieldMetadata subField, Type arrayRealGenericType) {
+        ClassParseResult arrayRealGenericTypeResult = new ClassParseResult(FieldTypeEnum.ARRAY, arrayRealGenericType);
+        FieldMetadata fieldMetadata = ClassMetaFactory.beginCreateFieldMetadata(arrayRealGenericTypeResult, uuid);
+        subField.setFieldType(FieldTypeEnum.ARRAY.getCode());
+        subField.setArrayFieldMetadata(fieldMetadata.getArrayFieldMetadata());
+    }
+
 }

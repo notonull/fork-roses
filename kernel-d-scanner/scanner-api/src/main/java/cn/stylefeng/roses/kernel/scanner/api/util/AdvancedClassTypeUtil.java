@@ -87,7 +87,9 @@ public class AdvancedClassTypeUtil {
 
             // 判断是否是基本类型，如果是Map或者Object，也认定为基本类型，不解析他们的字段
             if (ClassUtil.isSimpleValueType(clazz)) {
-                return new ClassParseResult(FieldTypeEnum.BASIC, null);
+                ClassParseResult classParseResult = new ClassParseResult(FieldTypeEnum.BASIC, null);
+                classParseResult.setOriginType(type);
+                return classParseResult;
             }
 
             // 判断是否是数组类型
@@ -104,7 +106,9 @@ public class AdvancedClassTypeUtil {
 
             // 如果是实体对象类型
             else if (AdvancedClassTypeUtil.ensureEntityFlag(clazz)) {
-                return new ClassParseResult(FieldTypeEnum.OBJECT, null);
+                ClassParseResult classParseResult = new ClassParseResult(FieldTypeEnum.OBJECT, null);
+                classParseResult.setOriginType(type);
+                return classParseResult;
             }
 
             // 其他类型，暂不处理
@@ -127,6 +131,9 @@ public class AdvancedClassTypeUtil {
 
             // 如果泛型主体是集合
             if (Collection.class.isAssignableFrom(rawTypeClass)) {
+                if (actualTypeArgument.getTypeName().equals("T")) {
+                    return new ClassParseResult(FieldTypeEnum.WITH_UNKNOWN_ARRAY_GENERIC, null);
+                }
                 return new ClassParseResult(FieldTypeEnum.COLLECTION, actualTypeArgument);
             }
 
@@ -149,7 +156,7 @@ public class AdvancedClassTypeUtil {
 
         // 带T的参数，例如解析到ResponseData<T>中的data字段就是这种情况
         else if (type.getTypeName().equals("T")) {
-            return new ClassParseResult(FieldTypeEnum.WITH_UNKNOWN_GENERIC, null);
+            return new ClassParseResult(FieldTypeEnum.WITH_UNKNOWN_OBJ_GENERIC, null);
         }
 
         // 其他情况，既不是class也不是ParameterizedType

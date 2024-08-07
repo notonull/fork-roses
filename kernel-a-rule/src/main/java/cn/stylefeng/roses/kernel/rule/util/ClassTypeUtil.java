@@ -101,7 +101,7 @@ public class ClassTypeUtil {
         // 带T的参数，例如解析到ResponseData<T>中的data字段就是这种情况
         // 这种情况，单纯从参数中是拿不到T的，需要从外部的参数中获取T的类型
         else if (type.getTypeName().equals("T")) {
-            return new ClassParseResult(FieldTypeEnum.WITH_UNKNOWN_GENERIC, null);
+            return new ClassParseResult(FieldTypeEnum.WITH_UNKNOWN_OBJ_GENERIC, null);
         }
 
         // 其他情况，既不是class也不是ParameterizedType

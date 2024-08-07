@@ -61,9 +61,14 @@ public enum FieldTypeEnum {
     OBJECT_WITH_GENERIC(50),
 
     /**
-     * 带T类型的泛型对象，需要从所属类上再拿到具体泛型的类型，例如字段SomeEntity<T>，List<T>，T
+     * 带T类型的泛型对象，需要从所属类上再拿到具体泛型的类型，例如字段T
      */
-    WITH_UNKNOWN_GENERIC(60),
+    WITH_UNKNOWN_OBJ_GENERIC(60),
+
+    /**
+     * 带T类型的泛型对象，需要从所属类上再拿到具体泛型的类型，例如字段List<T>
+     */
+    WITH_UNKNOWN_ARRAY_GENERIC(61),
 
     /**
      * Map类型，例如Map<String, Object>、Map<String, SysUser>

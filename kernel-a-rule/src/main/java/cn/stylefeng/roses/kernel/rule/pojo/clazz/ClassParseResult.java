@@ -20,6 +20,13 @@ public class ClassParseResult {
     private FieldTypeEnum fieldTypeEnum;
 
     /**
+     * 原始解析的type
+     * <p>
+     * 如果 FieldTypeEnum = FieldTypeEnum.OBJECT ，则这个字段代表object的类型
+     */
+    private Type originType;
+
+    /**
      * 数组、集合、泛型的具体类型
      * <p>
      * 如果 FieldTypeEnum = FieldTypeEnum.ARRAY ，则这个字段代表数组的具体类型
