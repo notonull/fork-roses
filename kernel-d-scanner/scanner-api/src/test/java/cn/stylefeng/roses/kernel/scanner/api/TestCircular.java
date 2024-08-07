@@ -3,6 +3,7 @@ package cn.stylefeng.roses.kernel.scanner.api;
 import cn.hutool.core.collection.ListUtil;
 import cn.hutool.core.lang.TypeReference;
 import cn.hutool.core.util.IdUtil;
+import cn.stylefeng.roses.kernel.rule.pojo.response.ResponseData;
 import cn.stylefeng.roses.kernel.scanner.api.factory.ClassMetaFactory;
 import cn.stylefeng.roses.kernel.scanner.api.pojo.CircularObject;
 import cn.stylefeng.roses.kernel.scanner.api.pojo.resource.FieldMetadata;
@@ -38,5 +39,30 @@ public class TestCircular {
 
         System.out.println(jsonString);
     }
+
+    @Test
+    public void testResObj() {
+        Type type = new TypeReference<ResponseData<CircularObject>>() {
+        }.getType();
+
+        FieldMetadata fieldMetadata = ClassMetaFactory.beginCreateFieldMetadata(type, IdUtil.fastSimpleUUID());
+
+        String jsonString = JSON.toJSONString(fieldMetadata, JSONWriter.Feature.PrettyFormat);
+
+        System.out.println(jsonString);
+    }
+
+    @Test
+    public void testResResObj() {
+        Type type = new TypeReference<ResponseData<ResponseData<CircularObject>>>() {
+        }.getType();
+
+        FieldMetadata fieldMetadata = ClassMetaFactory.beginCreateFieldMetadata(type, IdUtil.fastSimpleUUID());
+
+        String jsonString = JSON.toJSONString(fieldMetadata, JSONWriter.Feature.PrettyFormat);
+
+        System.out.println(jsonString);
+    }
+
 
 }
