@@ -15,10 +15,10 @@ import java.lang.reflect.Type;
 import java.math.BigDecimal;
 
 /**
- * 测试
+ * 基础类型的解析
  *
  * @author fengshuonan
- * @since 2024/8/7 14:25
+ * @since 2024/8/7 14:40
  */
 public class TestBase {
 

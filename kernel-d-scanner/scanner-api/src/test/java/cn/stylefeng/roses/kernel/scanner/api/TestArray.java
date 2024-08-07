@@ -18,10 +18,10 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * 测试
+ * 测试数组元素的类型解析
  *
  * @author fengshuonan
- * @since 2024/8/7 14:25
+ * @since 2024/8/7 14:39
  */
 public class TestArray {
 
