@@ -66,9 +66,14 @@ public enum FieldTypeEnum {
     WITH_UNKNOWN_GENERIC(60),
 
     /**
+     * Map类型，例如Map<String, Object>、Map<String, SysUser>
+     */
+    MAP(70),
+
+    /**
      * 其他类型，未知
      */
-    OTHER(70);
+    OTHER(80);
 
     FieldTypeEnum(Integer code) {
         this.code = code;

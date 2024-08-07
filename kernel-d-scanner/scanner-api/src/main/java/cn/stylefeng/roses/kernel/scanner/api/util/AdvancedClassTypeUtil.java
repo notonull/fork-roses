@@ -132,7 +132,7 @@ public class AdvancedClassTypeUtil {
 
             // 如果是map类型，则认定为基本类型，不做处理，不解析他的元数据
             else if (Map.class.isAssignableFrom(rawTypeClass)) {
-                return new ClassParseResult(FieldTypeEnum.BASIC, null);
+                return new ClassParseResult(FieldTypeEnum.MAP, null);
             }
 
             // 如果泛型的主体是实体包装类

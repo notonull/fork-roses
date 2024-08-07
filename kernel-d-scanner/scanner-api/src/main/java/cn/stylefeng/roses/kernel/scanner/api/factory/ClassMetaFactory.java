@@ -13,6 +13,7 @@ import lombok.extern.slf4j.Slf4j;
 import java.lang.reflect.Field;
 import java.lang.reflect.Type;
 import java.util.LinkedHashSet;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -104,9 +105,14 @@ public class ClassMetaFactory {
             return rawTypeMetadata;
         }
 
-        // 6. 其他情况，返回最基本的数据
+        // 6. Map的类型
+        else if (FieldTypeEnum.MAP.equals(classParseResult.getFieldTypeEnum())) {
+            return MetadataCreateFactory.createBaseClassMetadata(Map.class, uuid);
+        }
+
+        // 7. 其他情况，返回最基本的数据
         else {
-            return MetadataCreateFactory.createBaseClassMetadata((Class<?>) type, uuid);
+            return MetadataCreateFactory.createBaseClassMetadata(String.class, uuid);
         }
     }
 
