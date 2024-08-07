@@ -2,11 +2,10 @@ package cn.stylefeng.roses.kernel.scanner.api.context;
 
 import cn.hutool.core.util.StrUtil;
 import cn.stylefeng.roses.kernel.rule.enums.FieldTypeEnum;
+import cn.stylefeng.roses.kernel.rule.pojo.clazz.ClassParseResult;
 import cn.stylefeng.roses.kernel.scanner.api.enums.ParamTypeEnum;
 import cn.stylefeng.roses.kernel.scanner.api.util.AdvancedClassTypeUtil;
 
-import java.lang.reflect.ParameterizedType;
-import java.lang.reflect.Type;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -68,32 +67,20 @@ public class MetadataContext {
     /**
      * 判断某个类是否已经被解析过
      *
+     * @return true-已经被解析过，false-没有被解析过
      * @author fengshuonan
      * @since 2022/1/15 10:50
      */
-    public static boolean ensureFieldClassHaveParse(String uuid, Type genericType) {
+    public static boolean ensureFieldClassHaveParse(String uuid, Class<?> genericType) {
         Set<String> classRecords = META_DATA_CLASS_COUNT_CONTEXT.get(uuid);
         if (classRecords != null) {
             // 获取字段类型，如果是数组，collection带实体的，需要获取真实的实体类型
-            FieldTypeEnum classFieldType = AdvancedClassTypeUtil.getClassFieldType(genericType);
+            ClassParseResult classParseResult = AdvancedClassTypeUtil.getClassFieldType(genericType);
+            FieldTypeEnum classFieldType = classParseResult.getFieldTypeEnum();
 
             // 如果是对象类型，直接判断
             if (classFieldType.equals(FieldTypeEnum.OBJECT)) {
-                return classRecords.contains(((Class<?>) genericType).getName());
-            }
-
-            // 数组类型，则获取数组的实体
-            if (classFieldType.equals(FieldTypeEnum.ARRAY_WITH_OBJECT)) {
-                Class<?> originClass = (Class<?>) genericType;
-                return classRecords.contains(originClass.getComponentType().getName());
-            }
-
-            // 集合类型，获取集合的真实类型
-            if (classFieldType.equals(FieldTypeEnum.COLLECTION_WITH_OBJECT)) {
-                // 获取泛型
-                ParameterizedType parameterizedType = (ParameterizedType) genericType;
-                Type actualTypeArgument = parameterizedType.getActualTypeArguments()[0];
-                return ensureFieldClassHaveParse(uuid, actualTypeArgument);
+                return classRecords.contains(genericType.getName());
             }
         }
         return false;

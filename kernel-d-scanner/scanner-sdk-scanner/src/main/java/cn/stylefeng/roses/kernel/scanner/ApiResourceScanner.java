@@ -38,7 +38,7 @@ import cn.stylefeng.roses.kernel.scanner.api.annotation.PostResource;
 import cn.stylefeng.roses.kernel.scanner.api.constants.ScannerConstants;
 import cn.stylefeng.roses.kernel.scanner.api.context.MetadataContext;
 import cn.stylefeng.roses.kernel.scanner.api.exception.ScannerException;
-import cn.stylefeng.roses.kernel.scanner.api.factory.ClassMetadataFactory;
+import cn.stylefeng.roses.kernel.scanner.api.factory.ClassMetaFactory;
 import cn.stylefeng.roses.kernel.scanner.api.holder.IpAddrHolder;
 import cn.stylefeng.roses.kernel.scanner.api.pojo.resource.FieldMetadata;
 import cn.stylefeng.roses.kernel.scanner.api.pojo.resource.ParameterMetadata;
@@ -312,7 +312,7 @@ public class ApiResourceScanner implements BeanPostProcessor {
         // 填充方法返回结果字段的详细信息
         Type returnType = MethodReflectUtil.getMethodReturnType(method);
         String processReturnTypeUuid = RandomUtil.randomString(32);
-        resourceDefinition.setResponseFieldDescriptions(ClassMetadataFactory.beginCreateFieldMetadata(returnType, processReturnTypeUuid));
+        resourceDefinition.setResponseFieldDescriptions(ClassMetaFactory.beginCreateFieldMetadata(returnType, processReturnTypeUuid));
         MetadataContext.cleanContext(processReturnTypeUuid);
 
         // 填充方法的请求参数字段的详细信息
@@ -325,7 +325,7 @@ public class ApiResourceScanner implements BeanPostProcessor {
                 MetadataContext.addParamTypeMetadata(parameterContextUuid, parameterMetadata.getParamTypeEnum());
                 MetadataContext.addParameterName(parameterContextUuid, parameterMetadata.getParameterName());
                 fieldMetadataLinkedHashSet.add(
-                        ClassMetadataFactory.beginCreateFieldMetadata(parameterMetadata.getParameterizedType(), parameterContextUuid));
+                        ClassMetaFactory.beginCreateFieldMetadata(parameterMetadata.getParameterizedType(), parameterContextUuid));
                 MetadataContext.cleanContext(parameterContextUuid);
             }
             resourceDefinition.setParamFieldDescriptions(fieldMetadataLinkedHashSet);

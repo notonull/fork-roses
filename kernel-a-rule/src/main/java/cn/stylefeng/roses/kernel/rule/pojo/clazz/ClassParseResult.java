@@ -1,9 +1,7 @@
 package cn.stylefeng.roses.kernel.rule.pojo.clazz;
 
 import cn.stylefeng.roses.kernel.rule.enums.FieldTypeEnum;
-import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 
 import java.lang.reflect.Type;
 
@@ -14,8 +12,6 @@ import java.lang.reflect.Type;
  * @since 2024/8/6 21:49
  */
 @Data
-@AllArgsConstructor
-@NoArgsConstructor
 public class ClassParseResult {
 
     /**
@@ -32,5 +28,24 @@ public class ClassParseResult {
      * 如果 FieldTypeEnum = FieldTypeEnum.WITH_UNKNOWN_GENERIC ，则这个字段代表 泛型 的具体类型
      */
     private Type genericType;
+
+    /**
+     * 针对 FieldTypeEnum = FieldTypeEnum.OBJECT_WITH_GENERIC ，返回主体的class类型
+     */
+    private Class<?> rawTypeClass;
+
+    public ClassParseResult() {
+    }
+
+    public ClassParseResult(FieldTypeEnum fieldTypeEnum, Type genericType) {
+        this.fieldTypeEnum = fieldTypeEnum;
+        this.genericType = genericType;
+    }
+
+    public ClassParseResult(FieldTypeEnum fieldTypeEnum, Type genericType, Class<?> rawTypeClass) {
+        this.fieldTypeEnum = fieldTypeEnum;
+        this.genericType = genericType;
+        this.rawTypeClass = rawTypeClass;
+    }
 
 }

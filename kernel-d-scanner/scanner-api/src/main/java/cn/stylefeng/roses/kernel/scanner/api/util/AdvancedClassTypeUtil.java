@@ -137,7 +137,7 @@ public class AdvancedClassTypeUtil {
 
             // 如果泛型的主体是实体包装类
             else if (AdvancedClassTypeUtil.ensureEntityFlag(rawTypeClass)) {
-                return new ClassParseResult(FieldTypeEnum.OBJECT_WITH_GENERIC, actualTypeArgument);
+                return new ClassParseResult(FieldTypeEnum.OBJECT_WITH_GENERIC, actualTypeArgument, rawTypeClass);
             }
 
             // 泛型的主体情况不确定，不处理
