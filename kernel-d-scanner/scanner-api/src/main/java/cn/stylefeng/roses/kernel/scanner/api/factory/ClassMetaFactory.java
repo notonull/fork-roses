@@ -140,6 +140,9 @@ public class ClassMetaFactory {
 
         // 再将数组的类型进行解析，（递归调用）
         FieldMetadata arrayFieldMetadata = ClassMetaFactory.beginCreateFieldMetadata(genericType, uuid);
+
+        // 【2024年8月14日新增】填充数组特殊处理
+        ArrayMetadataFactory.fillArrayItemFieldMetaData(arrayFieldMetadata);
         arrayItemMetadata.setArrayFieldMetadata(arrayFieldMetadata);
 
         return arrayItemMetadata;
@@ -176,6 +179,9 @@ public class ClassMetaFactory {
 
             SubFieldMetadataDTO typeSubInfo = ClassMetaFactory.getTypeSubInfo(uuid, genericType);
             fieldInfo.setGenericFieldMetadata(typeSubInfo.getGenericFieldMetadata());
+
+            // 【2024年8月14日新增】填充数组特殊处理
+            ArrayMetadataFactory.fillArrayItemFieldMetaData(typeSubInfo.getArrayFieldMetadata());
             fieldInfo.setArrayFieldMetadata(typeSubInfo.getArrayFieldMetadata());
 
             fieldMetadata.add(fieldInfo);
@@ -226,6 +232,9 @@ public class ClassMetaFactory {
         subField.setFieldClassPath(realSubFieldMetadata.getFieldClassPath());
         subField.setFieldType(realSubFieldMetadata.getFieldType());
         subField.setGenericFieldMetadata(realSubFieldMetadata.getGenericFieldMetadata());
+
+        // 【2024年8月14日新增】填充数组特殊处理
+        ArrayMetadataFactory.fillArrayItemFieldMetaData(realSubFieldMetadata.getArrayFieldMetadata());
         subField.setArrayFieldMetadata(realSubFieldMetadata.getArrayFieldMetadata());
     }
 
@@ -239,6 +248,9 @@ public class ClassMetaFactory {
         ClassParseResult arrayRealGenericTypeResult = new ClassParseResult(FieldTypeEnum.ARRAY, arrayRealGenericType);
         FieldMetadata fieldMetadata = ClassMetaFactory.beginCreateFieldMetadata(arrayRealGenericTypeResult, uuid);
         subField.setFieldType(FieldTypeEnum.ARRAY.getCode());
+
+        // 【2024年8月14日新增】填充数组特殊处理
+        ArrayMetadataFactory.fillArrayItemFieldMetaData(fieldMetadata.getArrayFieldMetadata());
         subField.setArrayFieldMetadata(fieldMetadata.getArrayFieldMetadata());
     }
 
