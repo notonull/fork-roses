@@ -41,6 +41,8 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.File;
 import java.math.BigDecimal;
+import java.util.HashMap;
+import java.util.Map;
 
 import static cn.stylefeng.roses.kernel.file.api.constants.FileConstants.FILE_POSTFIX_SEPARATOR;
 
@@ -51,6 +53,20 @@ import static cn.stylefeng.roses.kernel.file.api.constants.FileConstants.FILE_PO
  * @since 2020/12/30 22:16
  */
 public class FileInfoFactory {
+
+    /**
+     * 批量创建上传文件的信息
+     *
+     * @author fengshuonan
+     * @since 2024/8/20 12:32
+     */
+    public static Map<MultipartFile, SysFileInfo> batchCreateFileInfo(MultipartFile[] fileList, SysFileInfoRequest sysFileInfoRequest) {
+        Map<MultipartFile, SysFileInfo> result = new HashMap<>();
+        for (MultipartFile multipartFile : fileList) {
+            result.put(multipartFile, createSysFileInfo(multipartFile, sysFileInfoRequest));
+        }
+        return result;
+    }
 
     /**
      * 创建文件信息

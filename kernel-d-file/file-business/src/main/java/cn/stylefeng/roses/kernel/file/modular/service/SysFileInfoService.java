@@ -159,4 +159,20 @@ public interface SysFileInfoService extends IService<SysFileInfo>, FileInfoApi {
      */
     List<SysFileInfoResponse> getFileInfoListByFileIds(List<Long> fileIdList);
 
+    /**
+     * 存储文件到本地或者云
+     *
+     * @author fengshuonan
+     * @since 2024/8/20 12:38
+     */
+    void storageFile(MultipartFile file, SysFileInfo sysFileInfo);
+
+    /**
+     * 获取文件的响应信息
+     *
+     * @author fengshuonan
+     * @since 2024/8/20 12:43
+     */
+    SysFileInfoResponse getFileInfoResponse(SysFileInfo sysFileInfo);
+
 }

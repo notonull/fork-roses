@@ -146,34 +146,10 @@ public class SysFileInfoServiceImpl extends ServiceImpl<SysFileInfoMapper, SysFi
         this.save(sysFileInfo);
 
         // 存储文件到云或者本地
-        try {
-            byte[] bytes = file.getBytes();
-
-            // 如果是存在数据库库里，单独处理
-            if (FileLocationEnum.DB.getCode().equals(sysFileInfoRequest.getFileLocation())) {
-                sysFileStorageService.saveFile(sysFileInfo.getFileId(), bytes);
-            } else {
-                fileOperatorApi.storageFile(sysFileInfo.getFileBucket(), sysFileInfo.getFileObjectName(), bytes);
-            }
-        } catch (IOException e) {
-            throw new FileException(FileExceptionEnum.ERROR_FILE, e.getMessage());
-        }
+        this.storageFile(file, sysFileInfo);
 
         // 返回文件信息体
-        SysFileInfoResponse fileUploadInfoResult = new SysFileInfoResponse();
-        BeanUtil.copyProperties(sysFileInfo, fileUploadInfoResult);
-
-        // 拼接文件可直接访问的url
-        String fileAuthUrl;
-        if (YesOrNotEnum.Y.getCode().equals(sysFileInfoRequest.getSecretFlag())) {
-            fileAuthUrl = fileOperatorApi.getFileAuthUrl(sysFileInfo.getFileBucket(), sysFileInfo.getFileObjectName(),
-                    FileConfigExpander.getDefaultFileTimeoutSeconds() * 1000);
-        } else {
-            fileAuthUrl = fileOperatorApi.getFileUnAuthUrl(sysFileInfo.getFileBucket(), sysFileInfo.getFileObjectName());
-        }
-        fileUploadInfoResult.setFileUrl(fileAuthUrl);
-
-        return fileUploadInfoResult;
+        return getFileInfoResponse(sysFileInfo);
     }
 
     @Override
@@ -621,6 +597,39 @@ public class SysFileInfoServiceImpl extends ServiceImpl<SysFileInfoMapper, SysFi
         SysFileInfoResponse fileUploadInfoResult = new SysFileInfoResponse();
         BeanUtil.copyProperties(sysFileInfo, fileUploadInfoResult);
 
+        return fileUploadInfoResult;
+    }
+
+    @Override
+    public void storageFile(MultipartFile file, SysFileInfo sysFileInfo) {
+        try {
+            byte[] bytes = file.getBytes();
+
+            // 如果是存在数据库库里，单独处理
+            if (FileLocationEnum.DB.getCode().equals(sysFileInfo.getFileLocation())) {
+                sysFileStorageService.saveFile(sysFileInfo.getFileId(), bytes);
+            } else {
+                fileOperatorApi.storageFile(sysFileInfo.getFileBucket(), sysFileInfo.getFileObjectName(), bytes);
+            }
+        } catch (IOException e) {
+            throw new FileException(FileExceptionEnum.ERROR_FILE, e.getMessage());
+        }
+    }
+
+    @Override
+    public SysFileInfoResponse getFileInfoResponse(SysFileInfo sysFileInfo) {
+        SysFileInfoResponse fileUploadInfoResult = new SysFileInfoResponse();
+        BeanUtil.copyProperties(sysFileInfo, fileUploadInfoResult);
+
+        // 拼接文件可直接访问的url
+        String fileAuthUrl;
+        if (YesOrNotEnum.Y.getCode().equals(sysFileInfo.getSecretFlag())) {
+            fileAuthUrl = fileOperatorApi.getFileAuthUrl(sysFileInfo.getFileBucket(), sysFileInfo.getFileObjectName(),
+                    FileConfigExpander.getDefaultFileTimeoutSeconds() * 1000);
+        } else {
+            fileAuthUrl = fileOperatorApi.getFileUnAuthUrl(sysFileInfo.getFileBucket(), sysFileInfo.getFileObjectName());
+        }
+        fileUploadInfoResult.setFileUrl(fileAuthUrl);
         return fileUploadInfoResult;
     }
 
