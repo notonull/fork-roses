@@ -102,4 +102,9 @@ public interface ScannerConstants {
      */
     String REPORT_RES_AND_GET_RESULT_URL = "/resourceService/reportResourcesAndGetResult";
 
+    /**
+     * 数组类型固定的元素名称
+     */
+    String ARRAY_FILED_CODE = "arrayItems";
+
 }

@@ -1,5 +1,6 @@
 package cn.stylefeng.roses.kernel.scanner.api.factory;
 
+import cn.stylefeng.roses.kernel.scanner.api.constants.ScannerConstants;
 import cn.stylefeng.roses.kernel.scanner.api.pojo.resource.FieldMetadata;
 
 /**
@@ -21,7 +22,7 @@ public class ArrayMetadataFactory {
             return;
         }
         fieldMetadata.setChineseName("数组元素类型");
-        fieldMetadata.setFieldName("arrayItems");
+        fieldMetadata.setFieldName(ScannerConstants.ARRAY_FILED_CODE);
     }
 
 }
