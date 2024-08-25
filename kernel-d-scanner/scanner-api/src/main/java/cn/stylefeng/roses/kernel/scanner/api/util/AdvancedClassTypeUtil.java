@@ -88,7 +88,9 @@ public class AdvancedClassTypeUtil {
 
             // 判断数字类型
             if (ClassTypeUtil.validateNumericTypeFlag(clazz)) {
-                return new ClassParseResult(FieldTypeEnum.NUMBER, null);
+                ClassParseResult classParseResult = new ClassParseResult(FieldTypeEnum.NUMBER, null);
+                classParseResult.setOriginType(type);
+                return classParseResult;
             }
 
             // 判断是否是其他基本类型，如果是其他类型，认为是字符串
