@@ -36,9 +36,14 @@ import lombok.Getter;
 public enum FieldTypeEnum {
 
     /**
-     * 基本类型，描述java中的int、long、Integer、String、Double、BigDecimal等
+     * 字符串，描述java中的String字段，Long归属为字符串，前端识别不了Long
      */
-    BASIC(10),
+    STRING(10),
+
+    /**
+     * 数字类型，描述java中的int、Integer、Double、Float、BigDecimal等
+     */
+    NUMBER(11),
 
     /**
      * 基础数组类型，描述java中的数组，例如long[]、SysUser[]

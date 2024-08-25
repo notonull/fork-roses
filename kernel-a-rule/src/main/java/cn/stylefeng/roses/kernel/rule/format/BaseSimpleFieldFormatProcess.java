@@ -31,7 +31,8 @@ public abstract class BaseSimpleFieldFormatProcess implements SimpleFieldFormatP
         ClassParseResult classParseResult = ClassTypeUtil.getClassFieldType(originValue.getClass());
 
         // 基础类型，直接转化
-        if (FieldTypeEnum.BASIC.equals(classParseResult.getFieldTypeEnum())) {
+        if (FieldTypeEnum.STRING.equals(classParseResult.getFieldTypeEnum())
+                || FieldTypeEnum.NUMBER.equals(classParseResult.getFieldTypeEnum())) {
             return this.simpleItemFormat(originValue);
         }
 

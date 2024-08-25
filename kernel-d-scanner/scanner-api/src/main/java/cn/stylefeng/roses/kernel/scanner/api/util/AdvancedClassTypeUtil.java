@@ -6,6 +6,7 @@ import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.extra.spring.SpringUtil;
 import cn.stylefeng.roses.kernel.rule.enums.FieldTypeEnum;
 import cn.stylefeng.roses.kernel.rule.pojo.clazz.ClassParseResult;
+import cn.stylefeng.roses.kernel.rule.util.ClassTypeUtil;
 import cn.stylefeng.roses.kernel.scanner.api.pojo.scanner.ScannerProperties;
 import lombok.extern.slf4j.Slf4j;
 
@@ -85,9 +86,14 @@ public class AdvancedClassTypeUtil {
 
             Class<?> clazz = (Class<?>) type;
 
-            // 判断是否是基本类型，如果是Map或者Object，也认定为基本类型，不解析他们的字段
-            if (ClassUtil.isSimpleValueType(clazz)) {
-                ClassParseResult classParseResult = new ClassParseResult(FieldTypeEnum.BASIC, null);
+            // 判断数字类型
+            if (ClassTypeUtil.validateNumericTypeFlag(clazz)) {
+                return new ClassParseResult(FieldTypeEnum.NUMBER, null);
+            }
+
+            // 判断是否是其他基本类型，如果是其他类型，认为是字符串
+            else if (ClassUtil.isSimpleValueType(clazz)) {
+                ClassParseResult classParseResult = new ClassParseResult(FieldTypeEnum.STRING, null);
                 classParseResult.setOriginType(type);
                 return classParseResult;
             }

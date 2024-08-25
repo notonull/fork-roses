@@ -48,7 +48,7 @@ public class ClassMetaFactory {
      */
     public static FieldMetadata beginCreateFieldMetadata(ClassParseResult classParseResult, String uuid) {
         // 1. 如果是基础类型，直接渲染结果
-        if (FieldTypeEnum.BASIC.equals(classParseResult.getFieldTypeEnum())) {
+        if (FieldTypeEnum.STRING.equals(classParseResult.getFieldTypeEnum()) || FieldTypeEnum.NUMBER.equals(classParseResult.getFieldTypeEnum())) {
             return MetadataCreateFactory.createBaseClassMetadata((Class<?>) classParseResult.getOriginType(), classParseResult.getFieldTypeEnum(), uuid);
         }
 
@@ -121,7 +121,7 @@ public class ClassMetaFactory {
 
         // 7. 其他情况，返回最基本的数据
         else {
-            return MetadataCreateFactory.createBaseClassMetadata(String.class, FieldTypeEnum.BASIC, uuid);
+            return MetadataCreateFactory.createBaseClassMetadata(String.class, FieldTypeEnum.STRING, uuid);
         }
     }
 

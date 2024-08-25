@@ -34,9 +34,14 @@ public class ClassTypeUtil {
 
             Class<?> clazz = (Class<?>) type;
 
-            // 判断是否是基本类型，如果是Map或者Object，也认定为基本类型，不解析他们的字段
-            if (ClassUtil.isSimpleValueType(clazz)) {
-                return new ClassParseResult(FieldTypeEnum.BASIC, null);
+            // 判断数字类型
+            if (validateNumericTypeFlag(clazz)) {
+                return new ClassParseResult(FieldTypeEnum.NUMBER, null);
+            }
+
+            // 判断是否是其他基本类型，如果是其他类型，认为是字符串
+            else if (ClassUtil.isSimpleValueType(clazz)) {
+                return new ClassParseResult(FieldTypeEnum.STRING, null);
             }
 
             // 判断是否是数组类型
@@ -82,7 +87,7 @@ public class ClassTypeUtil {
 
             // 如果是map类型，则认定为基本类型，不做处理，不解析他的元数据
             else if (Map.class.isAssignableFrom(rawTypeClass)) {
-                return new ClassParseResult(FieldTypeEnum.BASIC, null);
+                return new ClassParseResult(FieldTypeEnum.STRING, null);
             }
 
             // 如果是Object类型，则认定为基本类型，不解析他的具体内容
@@ -108,6 +113,25 @@ public class ClassTypeUtil {
         else {
             log.debug("未知类型的处理，既不是class也不是ParameterizedType，打印出类的信息如下：{}", type.getTypeName());
             return new ClassParseResult(FieldTypeEnum.OTHER, null);
+        }
+    }
+
+    /**
+     * 判断一个class是否为数字类型
+     *
+     * @author fengshuonan
+     * @since 2024/8/25 22:27
+     */
+    public static boolean validateNumericTypeFlag(Class<?> clazz) {
+
+        // 如果是原始类型
+        if (clazz.isPrimitive()) {
+            return clazz == byte.class || clazz == short.class || clazz == int.class || clazz == long.class || clazz == float.class || clazz == double.class;
+        }
+
+        // 如果是包装类型
+        else {
+            return Number.class.isAssignableFrom(clazz);
         }
     }
 
