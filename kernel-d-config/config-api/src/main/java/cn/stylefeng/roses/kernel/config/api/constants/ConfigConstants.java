@@ -52,4 +52,26 @@ public interface ConfigConstants {
      */
     String CONFIG_GROUP_DICT_TYPE_CODE = "config_group";
 
+    /**
+     * 文件存储类型的配置
+     * <p>
+     * 10-本地，存储到默认路径（jar所在目录）
+     * 11-本地，存储到指定路径下（需要配置linux和windows的路径）
+     * 20-存储到MinIO
+     * 30-存储到阿里云
+     * 40-存储到腾讯云
+     * 50-存储到青云
+     */
+    String SYS_FILE_SAVE_TYPE_CONFIG_CODE = "SYS_FILE_SAVE_TYPE";
+
+    /**
+     * 配置编码，LINUX本地存储的目录
+     */
+    String SYS_LOCAL_FILE_SAVE_PATH_LINUX = "SYS_LOCAL_FILE_SAVE_PATH_LINUX";
+
+    /**
+     * 配置编码，windows本地文件存储的目录
+     */
+    String SYS_LOCAL_FILE_SAVE_PATH_WINDOWS = "SYS_LOCAL_FILE_SAVE_PATH_WINDOWS";
+
 }

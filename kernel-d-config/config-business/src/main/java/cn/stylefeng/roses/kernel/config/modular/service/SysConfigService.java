@@ -131,4 +131,21 @@ public interface SysConfigService extends IService<SysConfig>, InitConfigApi, Co
      */
     void updateSysConfigTypeCode(String originTypeCode, String destTypeCode);
 
+    /**
+     * 根据配置编码获取配置值
+     *
+     * @author fengshuonan
+     * @since 2024/8/29 21:35
+     */
+    String getConfigValueByCode(String configCode);
+
+    /**
+     * 初始化文件存储配置，针对本地存储的方式
+     *
+     * @return 初始化后的本地文件存储路径
+     * @author fengshuonan
+     * @since 2024/8/29 22:16
+     */
+    String initLocalDefaultStoragePath();
+
 }

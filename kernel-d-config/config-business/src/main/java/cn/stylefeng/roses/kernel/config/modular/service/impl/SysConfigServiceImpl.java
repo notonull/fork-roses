@@ -29,9 +29,11 @@ import cn.hutool.core.convert.Convert;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.extra.spring.SpringUtil;
+import cn.hutool.system.SystemUtil;
 import cn.stylefeng.roses.kernel.config.api.ConfigInitCallbackApi;
 import cn.stylefeng.roses.kernel.config.api.ConfigInitStrategyApi;
 import cn.stylefeng.roses.kernel.config.api.context.ConfigContext;
+import cn.stylefeng.roses.kernel.config.api.enums.FileStorageTypeEnum;
 import cn.stylefeng.roses.kernel.config.api.exception.ConfigException;
 import cn.stylefeng.roses.kernel.config.api.exception.enums.ConfigExceptionEnum;
 import cn.stylefeng.roses.kernel.config.api.pojo.ConfigInitItem;
@@ -50,6 +52,7 @@ import cn.stylefeng.roses.kernel.rule.callback.ConfigUpdateCallback;
 import cn.stylefeng.roses.kernel.rule.constants.RuleConstants;
 import cn.stylefeng.roses.kernel.rule.enums.StatusEnum;
 import cn.stylefeng.roses.kernel.rule.enums.YesOrNotEnum;
+import cn.stylefeng.roses.kernel.rule.util.JarPathUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -60,6 +63,8 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+
+import static cn.stylefeng.roses.kernel.config.api.constants.ConfigConstants.*;
 
 /**
  * 系统参数配置service接口实现类
@@ -275,6 +280,46 @@ public class SysConfigServiceImpl extends ServiceImpl<SysConfigMapper, SysConfig
         sysConfigLambdaUpdateWrapper.eq(SysConfig::getGroupCode, originTypeCode);
         sysConfigLambdaUpdateWrapper.set(SysConfig::getGroupCode, destTypeCode);
         this.update(sysConfigLambdaUpdateWrapper);
+    }
+
+    @Override
+    public String getConfigValueByCode(String configCode) {
+        LambdaQueryWrapper<SysConfig> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(SysConfig::getConfigCode, configCode);
+        wrapper.select(SysConfig::getConfigId, SysConfig::getConfigValue);
+        SysConfig sysConfig = this.getOne(wrapper, false);
+        if (sysConfig == null) {
+            return "";
+        } else {
+            return sysConfig.getConfigValue();
+        }
+    }
+
+    @Override
+    public String initLocalDefaultStoragePath() {
+        // 1. 获取文件存储的配置类型，是否为默认，还是指定位置存储
+        String configValueByCode = this.getConfigValueByCode(SYS_FILE_SAVE_TYPE_CONFIG_CODE);
+        Integer configValue = Convert.toInt(configValueByCode);
+
+        // 2. 如果不是存储到默认路径，直接跳过本类执行
+        if (ObjectUtil.notEqual(configValue, FileStorageTypeEnum.LOCAL_DEFAULT.getCode())) {
+            return null;
+        }
+
+        // 3. 获取当前jar启动的位置的目录
+        String currentJarPath = JarPathUtil.getJarPath();
+        if (StrUtil.isBlank(currentJarPath)) {
+            return null;
+        }
+
+        // 4. 获取当前系统的类型，是windows还是linux
+        if (SystemUtil.getOsInfo().isWindows()) {
+            this.updateConfigByCode(SYS_LOCAL_FILE_SAVE_PATH_WINDOWS, currentJarPath);
+        } else {
+            this.updateConfigByCode(SYS_LOCAL_FILE_SAVE_PATH_LINUX, currentJarPath);
+        }
+
+        return currentJarPath;
     }
 
     /**
