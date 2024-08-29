@@ -53,7 +53,7 @@ public class DefaultStrategyImpl implements ConfigInitStrategyApi {
         configInitItems.add(new ConfigInitItem("数据库加密AES秘钥", "SYS_ENCRYPT_SECRET_KEY", RandomUtil.randomString(32), "对称加密秘钥，用在数据库数据加密"));
         configInitItems.add(new ConfigInitItem("SSO服务端加密Token信息秘钥", "SYS_AUTH_SSO_DECRYPT_DATA_SECRET", RandomUtil.randomString(32), "SSO服务端加密Token信息秘钥，用在单点登录认证时候加密生成Token"));
 
-        // 【2024年8月29日新增】设置文件存储的类型，10-本地存储（jar启动路径）
+        // 【2024年8月29日新增】设置文件存储的类型，新项目采用10-本地存储（jar启动路径）
         configInitItems.add(new ConfigInitItem("文件存储类型", ConfigConstants.SYS_FILE_SAVE_TYPE_CONFIG_CODE, String.valueOf(FileStorageTypeEnum.LOCAL_DEFAULT.getCode()), "文件存储位置类型：10-本地存储（jar包所在位置），11-本地存储（指定位置）"));
 
         // 【2024年8月29日新增】获取初始化路径地址
