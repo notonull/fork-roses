@@ -82,12 +82,4 @@ public interface DbOperatorApi {
      */
     Long getMaxSortByTableName(String tableName, String fieldName);
 
-    /**
-     * 更新子节点的parentIdListString
-     *
-     * @author fengshuonan
-     * @since 2024/8/30 17:22
-     */
-    void updateSubParentIdListString(String tableName, String pidsFieldName, String oldParentIdListString, String newParentIdListString);
-
 }

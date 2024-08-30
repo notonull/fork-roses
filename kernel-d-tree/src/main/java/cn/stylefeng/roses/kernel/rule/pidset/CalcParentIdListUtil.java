@@ -1,12 +1,17 @@
 package cn.stylefeng.roses.kernel.rule.pidset;
 
+import cn.hutool.core.date.DateUtil;
 import cn.hutool.extra.spring.SpringUtil;
-import cn.stylefeng.roses.kernel.db.api.DbOperatorApi;
+import cn.stylefeng.roses.kernel.auth.api.context.LoginContext;
+import cn.stylefeng.roses.kernel.auth.api.pojo.login.LoginUser;
 import cn.stylefeng.roses.kernel.rule.constants.SymbolConstant;
 import cn.stylefeng.roses.kernel.rule.constants.TreeConstants;
 import cn.stylefeng.roses.kernel.rule.pidset.callback.PidGetterService;
 import cn.stylefeng.roses.kernel.rule.pidset.callback.PidSettable;
+import cn.stylefeng.roses.kernel.rule.pidset.mapper.CommonUpdatePidMapper;
 import cn.stylefeng.roses.kernel.rule.pidset.pojo.ParentIdInfoPojo;
+
+import java.util.Date;
 
 /**
  * pid和pids的填充计算
@@ -69,14 +74,21 @@ public class CalcParentIdListUtil {
 
         // 计算出被更新的pids
         String oldPids = oldItem.getParentIdListString();
-        oldPids = oldPids + SymbolConstant.COMMA + SymbolConstant.LEFT_SQUARE_BRACKETS + oldItem.getCurrentId() + SymbolConstant.RIGHT_SQUARE_BRACKETS;
+        oldPids = oldPids + SymbolConstant.LEFT_SQUARE_BRACKETS + oldItem.getCurrentId() + SymbolConstant.RIGHT_SQUARE_BRACKETS + SymbolConstant.COMMA;
 
         // 将pids更改为新的pids
-        String newParentIds = newItem.getParentIdListString() + SymbolConstant.COMMA + SymbolConstant.LEFT_SQUARE_BRACKETS + newItem.getCurrentId() + SymbolConstant.RIGHT_SQUARE_BRACKETS;
+        String newParentIds = newItem.getParentIdListString() + SymbolConstant.LEFT_SQUARE_BRACKETS + newItem.getCurrentId() + SymbolConstant.RIGHT_SQUARE_BRACKETS + SymbolConstant.COMMA;
+
+        // 获取用户id
+        Long loginUserId = -1L;
+        LoginUser loginUserNullable = LoginContext.me().getLoginUserNullable();
+        if (loginUserNullable != null) {
+            loginUserId = loginUserNullable.getUserId();
+        }
 
         // 更新pids结构
-        DbOperatorApi dbOperatorApi = SpringUtil.getBean(DbOperatorApi.class);
-        dbOperatorApi.updateSubParentIdListString(tableName, pidsFieldName, oldPids, newParentIds);
+        CommonUpdatePidMapper commonUpdatePidMapper = SpringUtil.getBean(CommonUpdatePidMapper.class);
+        commonUpdatePidMapper.updateSubParentIdListString(tableName, pidsFieldName, oldPids, newParentIds, DateUtil.formatDateTime(new Date()), loginUserId);
     }
 
 }

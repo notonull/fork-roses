@@ -24,10 +24,10 @@
             <version>${roses.version}</version>
         </dependency>
 
-        <!-- 数据库操作依赖，需要更新树节点的子节点 -->
+        <!-- 获取当前用户 -->
         <dependency>
             <groupId>com.javaguns.roses</groupId>
-            <artifactId>db-api</artifactId>
+            <artifactId>auth-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
 
