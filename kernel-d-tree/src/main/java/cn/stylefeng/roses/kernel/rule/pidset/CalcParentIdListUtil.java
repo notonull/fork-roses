@@ -1,5 +1,7 @@
 package cn.stylefeng.roses.kernel.rule.pidset;
 
+import cn.hutool.extra.spring.SpringUtil;
+import cn.stylefeng.roses.kernel.db.api.DbOperatorApi;
 import cn.stylefeng.roses.kernel.rule.constants.SymbolConstant;
 import cn.stylefeng.roses.kernel.rule.constants.TreeConstants;
 import cn.stylefeng.roses.kernel.rule.pidset.callback.PidGetterService;
@@ -40,6 +42,41 @@ public class CalcParentIdListUtil {
             pidSettable.setParentIdListString(pointNodePidInfo.getParentIdListString() + SymbolConstant.LEFT_SQUARE_BRACKETS + pointNodePidInfo.getId() + SymbolConstant.RIGHT_SQUARE_BRACKETS + SymbolConstant.COMMA);
         }
 
+    }
+
+    /**
+     * 检测是否变化了parentId，如果变化了parentId则需要更新子节点的子节点的pids
+     * <p>
+     * 更新节点的所有子节点的pid_list_string集合
+     *
+     * @author fengshuonan
+     * @since 2024/8/30 17:03
+     */
+    public static void updateParentIdStringList(String tableName, String pidsFieldName,
+                                                PidSettable oldItem, PidSettable newItem, PidGetterService pidGetterService) {
+
+        if (oldItem == null || newItem == null) {
+            return;
+        }
+
+        // 如果新旧pid都一样，则不需要更新
+        if (oldItem.getParentId().equals(newItem.getParentId())) {
+            return;
+        }
+
+        // 计算出来新的parentIdListString，并填充到新Item上
+        fillParentIds(newItem, pidGetterService);
+
+        // 计算出被更新的pids
+        String oldPids = oldItem.getParentIdListString();
+        oldPids = oldPids + SymbolConstant.COMMA + SymbolConstant.LEFT_SQUARE_BRACKETS + oldItem.getCurrentId() + SymbolConstant.RIGHT_SQUARE_BRACKETS;
+
+        // 将pids更改为新的pids
+        String newParentIds = newItem.getParentIdListString() + SymbolConstant.COMMA + SymbolConstant.LEFT_SQUARE_BRACKETS + newItem.getCurrentId() + SymbolConstant.RIGHT_SQUARE_BRACKETS;
+
+        // 更新pids结构
+        DbOperatorApi dbOperatorApi = SpringUtil.getBean(DbOperatorApi.class);
+        dbOperatorApi.updateSubParentIdListString(tableName, pidsFieldName, oldPids, newParentIds);
     }
 
 }

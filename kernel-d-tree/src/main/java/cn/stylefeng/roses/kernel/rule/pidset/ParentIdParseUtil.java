@@ -1,4 +1,4 @@
-package cn.stylefeng.roses.kernel.rule.tree.buildpids;
+package cn.stylefeng.roses.kernel.rule.pidset;
 
 import cn.hutool.core.convert.Convert;
 import cn.hutool.core.util.StrUtil;
@@ -12,7 +12,7 @@ import java.util.List;
  * @author fengshuonan
  * @since 2024/8/30 11:10
  */
-public class PidParseUtil {
+public class ParentIdParseUtil {
 
     /**
      * 将字符串类型的pid结构，解析成Long类型List
