@@ -42,4 +42,12 @@ public interface NewConfigService {
      */
     StorageConfig getStorageConfig();
 
+    /**
+     * 更新文件的配置
+     *
+     * @author fengshuonan
+     * @since 2024/8/31 18:01
+     */
+    void updateFileConfig(StorageConfig storageConfig);
+
 }

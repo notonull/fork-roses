@@ -30,7 +30,10 @@ import cn.stylefeng.roses.kernel.rule.pojo.response.ResponseData;
 import cn.stylefeng.roses.kernel.rule.pojo.response.SuccessResponseData;
 import cn.stylefeng.roses.kernel.scanner.api.annotation.ApiResource;
 import cn.stylefeng.roses.kernel.scanner.api.annotation.GetResource;
+import cn.stylefeng.roses.kernel.scanner.api.annotation.PostResource;
 import jakarta.annotation.Resource;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -56,6 +59,18 @@ public class NewFileConfigController {
     public ResponseData<StorageConfig> getFileConfig() {
         StorageConfig storageConfig = newConfigService.getStorageConfig();
         return new SuccessResponseData<>(storageConfig);
+    }
+
+    /**
+     * 更新文件配置
+     *
+     * @author fengshuonan
+     * @since 2024/8/31 18:00
+     */
+    @PostResource(name = "更新文件配置", path = "/new/sysConfig/updateFileConfig")
+    public ResponseData<?> updateFileConfig(@RequestBody @Validated StorageConfig storageConfig) {
+        newConfigService.updateFileConfig(storageConfig);
+        return new SuccessResponseData<>();
     }
 
 }
