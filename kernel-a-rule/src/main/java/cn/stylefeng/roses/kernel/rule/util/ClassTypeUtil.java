@@ -29,6 +29,10 @@ public class ClassTypeUtil {
      */
     public static ClassParseResult getClassFieldType(Type type) {
 
+        if(type == null){
+            return new ClassParseResult(FieldTypeEnum.OTHER, null);
+        }
+
         // 如果是具体类，不带泛型
         if (type instanceof Class) {
 
