@@ -38,7 +38,7 @@ import java.util.List;
  * @since 2018/7/25 下午5:59
  */
 @Data
-public class DefaultTreeBuildFactory<T extends AbstractTreeNode> implements AbstractTreeBuildFactory<T> {
+public class DefaultTreeBuildFactory<T extends AbstractTreeNode<T>> implements AbstractTreeBuildFactory<T> {
 
     /**
      * 顶级节点的父节点id(默认-1)
@@ -79,14 +79,14 @@ public class DefaultTreeBuildFactory<T extends AbstractTreeNode> implements Abst
      * @param node           被查询节点的id
      * @param childNodeLists 被查询节点的子节点集合
      */
-    private void buildChildNodes(List<T> totalNodes, T node, List<T> childNodeLists) {
+    protected void buildChildNodes(List<T> totalNodes, T node, List<T> childNodeLists) {
         if (totalNodes == null || node == null) {
             return;
         }
 
         List<T> nodeSubLists = getSubChildsLevelOne(totalNodes, node);
 
-        if (nodeSubLists.size() == 0) {
+        if (nodeSubLists.isEmpty()) {
 
         } else {
             for (T nodeSubList : nodeSubLists) {
@@ -105,7 +105,7 @@ public class DefaultTreeBuildFactory<T extends AbstractTreeNode> implements Abst
      * @param node 被查询节点的model
      * @author fengshuonan
      */
-    private List<T> getSubChildsLevelOne(List<T> list, T node) {
+    protected List<T> getSubChildsLevelOne(List<T> list, T node) {
         List<T> nodeList = new ArrayList<>();
         for (T nodeItem : list) {
             if (nodeItem.getNodeParentId().equals(node.getNodeId())) {
