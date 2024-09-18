@@ -31,6 +31,7 @@ import cn.hutool.core.io.IoUtil;
 import cn.hutool.core.io.resource.ResourceUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
+import cn.hutool.crypto.digest.MD5;
 import cn.stylefeng.roses.kernel.auth.api.context.LoginContext;
 import cn.stylefeng.roses.kernel.db.api.factory.PageFactory;
 import cn.stylefeng.roses.kernel.db.api.factory.PageResultFactory;
@@ -142,11 +143,11 @@ public class SysFileInfoServiceImpl extends ServiceImpl<SysFileInfoMapper, SysFi
         // 文件请求转换存入数据库的附件信息
         SysFileInfo sysFileInfo = FileInfoFactory.createSysFileInfo(file, sysFileInfoRequest);
 
-        // 保存文件信息
-        this.save(sysFileInfo);
-
         // 存储文件到云或者本地
         this.storageFile(file, sysFileInfo);
+
+        // 保存文件信息
+        this.save(sysFileInfo);
 
         // 返回文件信息体
         return getFileInfoResponse(sysFileInfo);
@@ -611,6 +612,10 @@ public class SysFileInfoServiceImpl extends ServiceImpl<SysFileInfoMapper, SysFi
             } else {
                 fileOperatorApi.storageFile(sysFileInfo.getFileBucket(), sysFileInfo.getFileObjectName(), bytes);
             }
+
+            // 【2024年9月18日新增】将文件信息，进行md5加密
+            sysFileInfo.setFileMd5(new MD5().digestHex(bytes));
+
         } catch (IOException e) {
             throw new FileException(FileExceptionEnum.ERROR_FILE, e.getMessage());
         }

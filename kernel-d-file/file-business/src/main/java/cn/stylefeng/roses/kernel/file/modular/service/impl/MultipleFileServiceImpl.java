@@ -8,6 +8,7 @@ import cn.stylefeng.roses.kernel.file.modular.service.MultipleFileService;
 import cn.stylefeng.roses.kernel.file.modular.service.SysFileInfoService;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.ArrayList;
@@ -28,12 +29,11 @@ public class MultipleFileServiceImpl implements MultipleFileService {
     private SysFileInfoService sysFileInfoService;
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public List<SysFileInfoResponse> batchUploadFile(MultipartFile[] fileList, SysFileInfoRequest sysFileInfoRequest) {
 
         // 1. 创建文件基本信息
         Map<MultipartFile, SysFileInfo> multipartFileSysFileInfoMap = FileInfoFactory.batchCreateFileInfo(fileList, sysFileInfoRequest);
-        Collection<SysFileInfo> sysFileInfos = multipartFileSysFileInfoMap.values();
-        this.sysFileInfoService.saveBatch(sysFileInfos);
 
         // 2. 进行批量保存文件
         for (Map.Entry<MultipartFile, SysFileInfo> entry : multipartFileSysFileInfoMap.entrySet()) {
@@ -41,6 +41,10 @@ public class MultipleFileServiceImpl implements MultipleFileService {
             SysFileInfo fileInfo = entry.getValue();
             this.sysFileInfoService.storageFile(file, fileInfo);
         }
+
+        // 2.1 批量保存文件信息
+        Collection<SysFileInfo> sysFileInfos = multipartFileSysFileInfoMap.values();
+        this.sysFileInfoService.saveBatch(sysFileInfos);
 
         // 3. 获取文件信息
         List<SysFileInfoResponse> fileInfoResponses = new ArrayList<>();
