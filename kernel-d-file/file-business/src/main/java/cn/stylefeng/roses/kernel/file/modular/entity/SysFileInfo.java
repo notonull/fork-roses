@@ -137,6 +137,13 @@ public class SysFileInfo extends BaseEntity {
     private String secretFlag;
 
     /**
+     * 文件的md5值
+     */
+    @TableField("file_md5")
+    @ChineseDescription("文件的md5值")
+    private String fileMd5;
+
+    /**
      * 是否删除：Y-被删除，N-未删除
      */
     @TableField(value = "del_flag", fill = FieldFill.INSERT)
