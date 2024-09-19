@@ -103,6 +103,9 @@
         <!--用户收藏模块-->
         <module>kernel-s-user-favorite</module>
 
+        <!--分布式锁-->
+        <module>kernel-d-lock</module>
+
     </modules>
 
     <properties>
@@ -143,6 +146,7 @@
         <openfeign.version>2.2.6.RELEASE</openfeign.version>
         <bcprov.version>1.78.1</bcprov.version>
         <flyway.version>7.1.1</flyway.version>
+        <redisson.version>3.18.0</redisson.version>
     </properties>
 
     <dependencyManagement>
