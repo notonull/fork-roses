@@ -150,4 +150,10 @@ public class SysFileInfoResponse {
     @ChineseDescription("上传时间")
     private Date uploadTime;
 
+    /**
+     * 文件的md5值
+     */
+    @ChineseDescription("文件的md5值")
+    private String fileMd5;
+
 }
