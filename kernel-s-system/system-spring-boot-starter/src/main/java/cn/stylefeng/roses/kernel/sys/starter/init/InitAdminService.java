@@ -27,8 +27,6 @@ package cn.stylefeng.roses.kernel.sys.starter.init;
 import cn.stylefeng.roses.kernel.db.mp.tenant.holder.TenantIdHolder;
 import cn.stylefeng.roses.kernel.sys.api.constants.SysConstants;
 import cn.stylefeng.roses.kernel.sys.api.expander.TenantConfigExpander;
-import cn.stylefeng.roses.kernel.sys.modular.menu.entity.SysMenu;
-import cn.stylefeng.roses.kernel.sys.modular.menu.entity.SysMenuOptions;
 import cn.stylefeng.roses.kernel.sys.modular.menu.service.SysMenuOptionsService;
 import cn.stylefeng.roses.kernel.sys.modular.menu.service.SysMenuService;
 import cn.stylefeng.roses.kernel.sys.modular.role.entity.SysRole;
@@ -40,7 +38,7 @@ import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 /**
  * 初始化admin管理员的服务
@@ -88,13 +86,16 @@ public class InitAdminService {
             TenantIdHolder.remove();
         }
 
-        // 获取所有的菜单和功能
-        List<SysMenu> totalMenuList = sysMenuService.getTotalMenuList();
-        List<SysMenuOptions> totalMenuOptionsList = sysMenuOptionsService.getTotalMenuOptionsList();
+        // 获取所有的菜单和绑定所有的菜单
+        CompletableFuture.supplyAsync(() -> sysMenuService.getTotalMenuList()).thenAccept((totalMenuList) -> {
+            sysRoleMenuService.bindRoleMenus(superAdminRole.getRoleId(), totalMenuList);
+        });
 
-        // 后台管理员绑定所有的菜单和菜单功能
-        sysRoleMenuService.bindRoleMenus(superAdminRole.getRoleId(), totalMenuList);
-        sysRoleMenuOptionsService.bindRoleMenuOptions(superAdminRole.getRoleId(), totalMenuOptionsList);
+        // 获取所有的菜单功能和绑定所有的菜单功能
+        CompletableFuture.supplyAsync(() -> sysMenuOptionsService.getTotalMenuOptionsList()).thenAccept((totalMenuOptionsList) -> {
+            sysRoleMenuOptionsService.bindRoleMenuOptions(superAdminRole.getRoleId(), totalMenuOptionsList);
+        });
+
     }
 
 }

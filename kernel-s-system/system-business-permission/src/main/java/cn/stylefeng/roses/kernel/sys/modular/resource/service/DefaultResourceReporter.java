@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 
 /**
  * 资源扫描的搜集
@@ -48,9 +49,6 @@ public class DefaultResourceReporter implements ResourceReportApi {
             return new ArrayList<>();
         }
 
-        // 根据project删除该项目下的所有资源
-        this.sysResourceService.deleteResourceByProjectCode(projectCode);
-
         // 获取当前应用的所有资源
         ArrayList<SysResource> allResources = new ArrayList<>();
         ArrayList<ResourceDefinition> resourceDefinitionArrayList = new ArrayList<>();
@@ -63,8 +61,12 @@ public class DefaultResourceReporter implements ResourceReportApi {
             }
         }
 
-        // 将资源存入库中
-        sysResourceService.batchSaveResourceList(allResources);
+        CompletableFuture.runAsync(() -> {
+            // 根据project删除该项目下的所有资源
+            this.sysResourceService.deleteResourceByProjectCode(projectCode);
+            // 将资源存入库中
+            sysResourceService.batchSaveResourceList(allResources);
+        });
 
         // 将资源存入缓存一份
         Map<String, ResourceDefinition> resourceDefinitionMap = ResourceFactory.orderedResourceDefinition(resourceDefinitionArrayList);
