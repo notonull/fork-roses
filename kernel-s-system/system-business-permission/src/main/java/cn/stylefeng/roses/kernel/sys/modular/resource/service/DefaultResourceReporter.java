@@ -10,6 +10,7 @@ import cn.stylefeng.roses.kernel.scanner.api.pojo.resource.SysResourcePersistenc
 import cn.stylefeng.roses.kernel.sys.modular.resource.entity.SysResource;
 import cn.stylefeng.roses.kernel.sys.modular.resource.factory.ResourceFactory;
 import jakarta.annotation.Resource;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -26,6 +27,7 @@ import java.util.concurrent.CompletableFuture;
  * @since 2023/6/18 10:34
  */
 @Service
+@Slf4j
 public class DefaultResourceReporter implements ResourceReportApi {
 
     @Resource
@@ -64,8 +66,12 @@ public class DefaultResourceReporter implements ResourceReportApi {
         CompletableFuture.runAsync(() -> {
             // 根据project删除该项目下的所有资源
             this.sysResourceService.deleteResourceByProjectCode(projectCode);
+
             // 将资源存入库中
             sysResourceService.batchSaveResourceList(allResources);
+        }).exceptionally(ex -> {
+            log.error("资源扫描保存到库中出现错误，请检查问题，以免影响后续运行！", ex);
+            return null;
         });
 
         // 将资源存入缓存一份

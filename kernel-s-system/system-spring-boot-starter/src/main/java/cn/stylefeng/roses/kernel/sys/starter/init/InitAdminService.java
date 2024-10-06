@@ -35,6 +35,7 @@ import cn.stylefeng.roses.kernel.sys.modular.role.service.SysRoleMenuService;
 import cn.stylefeng.roses.kernel.sys.modular.role.service.SysRoleService;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import jakarta.annotation.Resource;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -47,6 +48,7 @@ import java.util.concurrent.CompletableFuture;
  * @since 2020/12/17 21:56
  */
 @Service
+@Slf4j
 public class InitAdminService {
 
     @Resource
@@ -89,11 +91,17 @@ public class InitAdminService {
         // 获取所有的菜单和绑定所有的菜单
         CompletableFuture.supplyAsync(() -> sysMenuService.getTotalMenuList()).thenAccept((totalMenuList) -> {
             sysRoleMenuService.bindRoleMenus(superAdminRole.getRoleId(), totalMenuList);
+        }).exceptionally(ex -> {
+            log.error("超级管理员绑定菜单出现错误！请及时检查错误，以免影响程序后续运行！", ex);
+            return null;
         });
 
         // 获取所有的菜单功能和绑定所有的菜单功能
         CompletableFuture.supplyAsync(() -> sysMenuOptionsService.getTotalMenuOptionsList()).thenAccept((totalMenuOptionsList) -> {
             sysRoleMenuOptionsService.bindRoleMenuOptions(superAdminRole.getRoleId(), totalMenuOptionsList);
+        }).exceptionally(ex -> {
+            log.error("超级管理员绑定菜单功能出现错误！请及时检查错误，以免影响程序后续运行！", ex);
+            return null;
         });
 
     }
