@@ -5,6 +5,7 @@ import cn.hutool.extra.spring.SpringUtil;
 import cn.stylefeng.roses.kernel.event.sdk.publish.BusinessEventPublisher;
 import cn.stylefeng.roses.kernel.log.api.util.BusinessLogUtil;
 import cn.stylefeng.roses.kernel.sys.api.SysUserRoleServiceApi;
+import cn.stylefeng.roses.kernel.sys.api.factory.RoleBindPermissionFactory;
 import cn.stylefeng.roses.kernel.sys.api.pojo.role.request.RoleBindPermissionRequest;
 import cn.stylefeng.roses.kernel.sys.api.pojo.role.response.RoleBindPermissionItem;
 import cn.stylefeng.roses.kernel.sys.api.pojo.role.response.RoleBindPermissionResponse;
@@ -72,7 +73,7 @@ public class PermissionAssignServiceImpl implements PermissionAssignService {
         Set<Long> roleBindMenusAndOptions = this.getRoleBindMenusAndOptions(roleBindPermissionRequest.getRoleId());
 
         // 4. 组合结构树和角色绑定的信息，填充选择状态，封装返回结果
-        return PermissionAssignFactory.fillCheckedFlag(selectTreeStructure, roleBindMenusAndOptions);
+        return RoleBindPermissionFactory.fillCheckedFlag(selectTreeStructure, roleBindMenusAndOptions);
     }
 
     @Override
@@ -147,7 +148,7 @@ public class PermissionAssignServiceImpl implements PermissionAssignService {
         List<RoleBindPermissionItem> totalResultOptions = PermissionAssignFactory.createMenuOptions(sysMenuOptionsList);
 
         // 将应用、菜单、功能组成返回结果
-        return PermissionAssignFactory.composeSelectStructure(totalResultApps, totalResultMenus, totalResultOptions);
+        return RoleBindPermissionFactory.composeSelectStructure(totalResultApps, totalResultMenus, totalResultOptions);
     }
 
     @Override

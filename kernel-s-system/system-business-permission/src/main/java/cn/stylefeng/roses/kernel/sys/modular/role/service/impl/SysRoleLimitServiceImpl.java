@@ -3,12 +3,12 @@ package cn.stylefeng.roses.kernel.sys.modular.role.service.impl;
 import cn.hutool.core.collection.ListUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.extra.spring.SpringUtil;
+import cn.stylefeng.roses.kernel.sys.api.factory.RoleBindPermissionFactory;
 import cn.stylefeng.roses.kernel.sys.api.pojo.role.request.RoleBindPermissionRequest;
 import cn.stylefeng.roses.kernel.sys.api.pojo.role.response.RoleBindPermissionResponse;
 import cn.stylefeng.roses.kernel.sys.modular.role.action.RoleBindLimitAction;
 import cn.stylefeng.roses.kernel.sys.modular.role.entity.SysRoleLimit;
 import cn.stylefeng.roses.kernel.sys.modular.role.enums.RoleLimitTypeEnum;
-import cn.stylefeng.roses.kernel.sys.modular.role.factory.PermissionAssignFactory;
 import cn.stylefeng.roses.kernel.sys.modular.role.mapper.SysRoleLimitMapper;
 import cn.stylefeng.roses.kernel.sys.modular.role.service.PermissionAssignService;
 import cn.stylefeng.roses.kernel.sys.modular.role.service.SysRoleLimitService;
@@ -43,7 +43,7 @@ public class SysRoleLimitServiceImpl extends ServiceImpl<SysRoleLimitMapper, Sys
         Set<Long> roleBindLimitList = this.getRoleBindLimitList(roleBindPermissionRequest.getRoleId());
 
         // 3. 组合结构和角色绑定的限制信息，填充选择状态，封装返回结果
-        return PermissionAssignFactory.fillCheckedFlag(selectTreeStructure, roleBindLimitList);
+        return RoleBindPermissionFactory.fillCheckedFlag(selectTreeStructure, roleBindLimitList);
     }
 
     @Override
