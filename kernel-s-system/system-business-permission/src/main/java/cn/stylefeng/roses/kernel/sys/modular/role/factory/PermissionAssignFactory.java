@@ -12,7 +12,6 @@ import cn.stylefeng.roses.kernel.sys.modular.role.pojo.response.RoleBindPermissi
 import cn.stylefeng.roses.kernel.sys.modular.role.pojo.response.RoleBindPermissionResponse;
 
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -33,25 +32,32 @@ public class PermissionAssignFactory {
      * @author fengshuonan
      * @since 2023/6/13 16:32
      */
-    public static List<RoleBindPermissionItem> createPermissionMenus(List<SysMenu> sysMenus) {
+    public static List<RoleBindPermissionItem> createPermissionMenus(List<SysMenu> limitScopeTotalMenusWithTree) {
 
-        if (ObjectUtil.isEmpty(sysMenus)) {
+        if (ObjectUtil.isEmpty(limitScopeTotalMenusWithTree)) {
             return new ArrayList<>();
         }
 
         // 搜集所有的父级菜单id
-        Set<Long> totalParentMenuId = sysMenus.stream().map(SysMenu::getMenuParentId).collect(Collectors.toSet());
+        Set<Long> totalParentMenuId = limitScopeTotalMenusWithTree.stream().map(SysMenu::getMenuParentId).collect(Collectors.toSet());
 
         // 通过父级菜单，筛选出来所有的叶子节点（如果菜单不存在父级菜单里，则代表是叶子节点）
-        Set<SysMenu> leafMenus = sysMenus.stream().filter(item -> !totalParentMenuId.contains(item.getMenuId()))
-                .collect(Collectors.toCollection(LinkedHashSet::new));
+        Set<Long> leafMenus = limitScopeTotalMenusWithTree.stream().map(SysMenu::getMenuId).filter(menuId -> !totalParentMenuId.contains(menuId)).collect(Collectors.toSet());
 
         // 叶子节点转化为RoleBindPermissionItem结构
         ArrayList<RoleBindPermissionItem> roleBindPermissionItems = new ArrayList<>();
+        for (SysMenu sysMenu : limitScopeTotalMenusWithTree) {
 
-        for (SysMenu leafMenu : leafMenus) {
-            RoleBindPermissionItem roleBindPermissionItem = new RoleBindPermissionItem(leafMenu.getMenuId(),
-                    leafMenu.getAppId(), leafMenu.getMenuName(), PermissionNodeTypeEnum.MENU.getCode(), false);
+            // 转化结构
+            RoleBindPermissionItem roleBindPermissionItem = new RoleBindPermissionItem(sysMenu.getMenuId(), sysMenu.getAppId(), sysMenu.getMenuName(), PermissionNodeTypeEnum.MENU.getCode(), false);
+
+            // 判断是否是叶子节点
+            if (leafMenus.contains(sysMenu.getMenuId())) {
+                roleBindPermissionItem.setLeafFlag(true);
+            } else {
+                roleBindPermissionItem.setLeafFlag(false);
+            }
+
             roleBindPermissionItems.add(roleBindPermissionItem);
         }
 
@@ -74,8 +80,8 @@ public class PermissionAssignFactory {
 
         // 封装响应结果
         for (SysApp sysApp : sysApps) {
-            RoleBindPermissionItem roleBindPermissionItem = new RoleBindPermissionItem(sysApp.getAppId(),
-                    TreeConstants.DEFAULT_PARENT_ID, sysApp.getAppName(), PermissionNodeTypeEnum.APP.getCode(), false);
+            RoleBindPermissionItem roleBindPermissionItem = new RoleBindPermissionItem(sysApp.getAppId(), TreeConstants.DEFAULT_PARENT_ID, sysApp.getAppName(), PermissionNodeTypeEnum.APP.getCode(),
+                    false);
             appResults.add(roleBindPermissionItem);
         }
 
@@ -98,8 +104,7 @@ public class PermissionAssignFactory {
 
         // 封装响应结果
         for (SysMenuOptions sysMenuOptions : sysMenuOptionsList) {
-            RoleBindPermissionItem roleBindPermissionItem = new RoleBindPermissionItem(sysMenuOptions.getMenuOptionId(),
-                    sysMenuOptions.getMenuId(), sysMenuOptions.getOptionName(),
+            RoleBindPermissionItem roleBindPermissionItem = new RoleBindPermissionItem(sysMenuOptions.getMenuOptionId(), sysMenuOptions.getMenuId(), sysMenuOptions.getOptionName(),
                     PermissionNodeTypeEnum.OPTIONS.getCode(), false);
             optionsResult.add(roleBindPermissionItem);
         }
@@ -116,20 +121,30 @@ public class PermissionAssignFactory {
      * @author fengshuonan
      * @since 2023/6/13 17:43
      */
-    public static RoleBindPermissionResponse composeSelectStructure(List<RoleBindPermissionItem> apps,
-                                                                    List<RoleBindPermissionItem> menus,
-                                                                    List<RoleBindPermissionItem> options) {
+    public static RoleBindPermissionResponse composeSelectStructure(List<RoleBindPermissionItem> apps, List<RoleBindPermissionItem> menus, List<RoleBindPermissionItem> options) {
 
         // 定义全选属性
         RoleBindPermissionResponse roleBindPermissionResponse = new RoleBindPermissionResponse();
         roleBindPermissionResponse.setChecked(false);
 
+        // 【2024年10月30日】把菜单上的功能挂载到菜单上
+        for (RoleBindPermissionItem menuItem : menus) {
+            for (RoleBindPermissionItem optionItem : options) {
+                if (Convert.toLong(optionItem.getNodeParentId()).equals(Convert.toLong(menuItem.getNodeId()))) {
+                    List<RoleBindPermissionItem> functionList = menuItem.getFunctionList();
+                    if (ObjectUtil.isEmpty(functionList)) {
+                        functionList = new ArrayList<>();
+                    }
+                    functionList.add(optionItem);
+                    menuItem.setFunctionList(functionList);
+                }
+            }
+        }
+
         // 合并应用菜单和功能，并构建树形结构
         apps.addAll(menus);
-        apps.addAll(options);
 
-        List<RoleBindPermissionItem> roleBindPermissionItems = new DefaultTreeBuildFactory<RoleBindPermissionItem>().doTreeBuild(
-                apps);
+        List<RoleBindPermissionItem> roleBindPermissionItems = new DefaultTreeBuildFactory<RoleBindPermissionItem>().doTreeBuild(apps);
         roleBindPermissionResponse.setAppPermissionList(roleBindPermissionItems);
 
         return roleBindPermissionResponse;
@@ -143,8 +158,7 @@ public class PermissionAssignFactory {
      * @author fengshuonan
      * @since 2023/6/13 19:00
      */
-    public static RoleBindPermissionResponse fillCheckedFlag(RoleBindPermissionResponse roleBindPermissionResponse,
-                                                             Set<Long> rolePermissions) {
+    public static RoleBindPermissionResponse fillCheckedFlag(RoleBindPermissionResponse roleBindPermissionResponse, Set<Long> rolePermissions) {
 
         List<RoleBindPermissionItem> appList = roleBindPermissionResponse.getAppPermissionList();
 

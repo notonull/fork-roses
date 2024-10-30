@@ -134,4 +134,14 @@ public interface SysMenuService extends IService<SysMenu>, SysMenuServiceApi {
      */
     Map<Long, Long> getMenuIdParentIdMap();
 
+    /**
+     * 将指定的菜单补全父级菜单
+     * <p>
+     * 一般用在参数是叶子节点的情况下，向上补全，为了方便展示菜单树
+     *
+     * @author fengshuonan
+     * @since 2024/10/30 20:57
+     */
+    List<SysMenu> completeParentMenu(List<SysMenu> menuList);
+
 }

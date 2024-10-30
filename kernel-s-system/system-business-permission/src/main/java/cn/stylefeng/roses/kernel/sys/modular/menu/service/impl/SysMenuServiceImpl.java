@@ -10,6 +10,7 @@ import cn.stylefeng.roses.kernel.event.sdk.publish.BusinessEventPublisher;
 import cn.stylefeng.roses.kernel.rule.constants.SymbolConstant;
 import cn.stylefeng.roses.kernel.rule.constants.TreeConstants;
 import cn.stylefeng.roses.kernel.rule.exception.base.ServiceException;
+import cn.stylefeng.roses.kernel.rule.pidset.ParentIdParseUtil;
 import cn.stylefeng.roses.kernel.rule.tree.buildpids.PidStructureBuildUtil;
 import cn.stylefeng.roses.kernel.sys.api.callback.RemoveMenuCallbackApi;
 import cn.stylefeng.roses.kernel.sys.api.constants.SysConstants;
@@ -159,7 +160,7 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
     @Override
     public List<SysMenu> getTotalMenus(Set<Long> limitMenuIds) {
         LambdaQueryWrapper<SysMenu> menuLambdaQueryWrapper = new LambdaQueryWrapper<>();
-        menuLambdaQueryWrapper.select(SysMenu::getMenuId, SysMenu::getMenuName, SysMenu::getMenuParentId, SysMenu::getAppId,
+        menuLambdaQueryWrapper.select(SysMenu::getMenuId, SysMenu::getMenuName, SysMenu::getMenuParentId, SysMenu::getAppId, SysMenu::getMenuPids,
                 SysMenu::getMenuSort);
 
         // 如果限制菜单不为空，则根据限制菜单id进行筛选，否则查询所有菜单
@@ -282,6 +283,51 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
         }
 
         return sysMenuList.stream().collect(Collectors.toMap(SysMenu::getMenuId, SysMenu::getMenuParentId));
+    }
+
+    @Override
+    public List<SysMenu> completeParentMenu(List<SysMenu> menuList) {
+        if (ObjectUtil.isEmpty(menuList)) {
+            return new ArrayList<>();
+        }
+
+        // 获取菜单的所有id，获取所有菜单的父级id集合
+        Set<Long> menuIds = menuList.stream().map(SysMenu::getMenuId).collect(Collectors.toSet());
+        Set<Long> needToAddMenuIdList = new HashSet<>();
+        for (SysMenu sysMenu : menuList) {
+            String menuPids = sysMenu.getMenuPids();
+            if (ObjectUtil.isEmpty(menuPids)) {
+                continue;
+            }
+            List<Long> parentIdList = ParentIdParseUtil.parseToPidList(menuPids);
+            if (ObjectUtil.isEmpty(parentIdList)) {
+                continue;
+            }
+            for (Long parentId : parentIdList) {
+                if (!parentId.equals(TreeConstants.DEFAULT_PARENT_ID)) {
+                    if (!menuIds.contains(parentId)) {
+                        needToAddMenuIdList.add(parentId);
+                    }
+                }
+            }
+        }
+
+        if (ObjectUtil.isEmpty(needToAddMenuIdList)) {
+            return menuList;
+        }
+
+        // 查找新家菜单的集合
+        List<SysMenu> newAddMenuList = this.listByIds(needToAddMenuIdList);
+
+        // 组合新增的和旧的菜单集合
+        ArrayList<SysMenu> sysMenus = new ArrayList<>();
+        sysMenus.addAll(menuList);
+        sysMenus.addAll(newAddMenuList);
+
+        // 对菜单进行再次排序，因为有的菜单是101，有的菜单是10101，需要将位数小的补0，再次排序
+        MenuOrderFixUtil.fixOrder(sysMenus);
+
+        return sysMenus;
     }
 
     @Override

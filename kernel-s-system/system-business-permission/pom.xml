@@ -17,6 +17,13 @@
 
     <dependencies>
 
+        <!--ids解析工具-->
+        <dependency>
+            <groupId>com.javaguns.roses</groupId>
+            <artifactId>kernel-d-tree</artifactId>
+            <version>${roses.version}</version>
+        </dependency>
+
         <!--获取拖拽验证码图片-->
         <dependency>
             <groupId>com.javaguns.roses</groupId>

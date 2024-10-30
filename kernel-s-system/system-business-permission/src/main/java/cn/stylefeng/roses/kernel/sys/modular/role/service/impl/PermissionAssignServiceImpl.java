@@ -119,18 +119,21 @@ public class PermissionAssignServiceImpl implements PermissionAssignService {
     public RoleBindPermissionResponse createSelectTreeStructure(Set<Long> limitMenuIdsAndOptionIds) {
 
         // 获取指定所有的菜单，如果不限制范围，则直接查询所有的菜单
-        List<SysMenu> totalMenus = null;
+        List<SysMenu> limitScopeTotalMenus = null;
         if (ObjectUtil.isEmpty(limitMenuIdsAndOptionIds)) {
-            totalMenus = this.sysMenuService.getTotalMenus();
+            limitScopeTotalMenus = this.sysMenuService.getTotalMenus();
         } else {
-            totalMenus = this.sysMenuService.getTotalMenus(limitMenuIdsAndOptionIds);
+            limitScopeTotalMenus = this.sysMenuService.getTotalMenus(limitMenuIdsAndOptionIds);
         }
 
+        // 【2024年10月30日新增】将这些菜单，补全父级节点，因为角色权限分配这块，单纯渲染叶子节点不方便
+        List<SysMenu> limitScopeTotalMenusWithTree = this.sysMenuService.completeParentMenu(limitScopeTotalMenus);
+
         // 组装所有的叶子节点菜单【初始化菜单】
-        List<RoleBindPermissionItem> totalResultMenus = PermissionAssignFactory.createPermissionMenus(totalMenus);
+        List<RoleBindPermissionItem> totalResultMenus = PermissionAssignFactory.createPermissionMenus(limitScopeTotalMenusWithTree);
 
         // 查询菜单对应的所有应用
-        Set<Long> appIdList = totalMenus.stream().map(SysMenu::getAppId).collect(Collectors.toSet());
+        Set<Long> appIdList = limitScopeTotalMenusWithTree.stream().map(SysMenu::getAppId).collect(Collectors.toSet());
         LambdaQueryWrapper<SysApp> sysAppLambdaQueryWrapper = new LambdaQueryWrapper<>();
         sysAppLambdaQueryWrapper.in(SysApp::getAppId, appIdList);
         sysAppLambdaQueryWrapper.select(SysApp::getAppId, SysApp::getAppName);

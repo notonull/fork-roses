@@ -60,9 +60,11 @@ public class RoleBindPermissionItem implements AbstractTreeNode<RoleBindPermissi
     private String nodeName;
 
     /**
-     * 节点类型：1-应用，2-菜单，3-功能，-1-所有权限
+     * 节点类型：1-应用，2-菜单，-1-所有权限
+     * <p>
+     * 【2024年10月30日修改】去掉了3-功能，功能现在单独放在functionList这个字段
      */
-    @ChineseDescription("节点类型：1-应用，2-菜单，3-功能，-1-所有权限")
+    @ChineseDescription("节点类型：1-应用，2-菜单，-1-所有权限")
     private Integer permissionNodeType;
 
     /**
@@ -76,6 +78,18 @@ public class RoleBindPermissionItem implements AbstractTreeNode<RoleBindPermissi
      */
     @ChineseDescription("子节点集合")
     private List<RoleBindPermissionItem> children;
+
+    /**
+     * 是否是叶子节点
+     */
+    @ChineseDescription("是否是叶子节点")
+    private Boolean leafFlag;
+
+    /**
+     * 功能集合
+     */
+    @ChineseDescription("功能集合")
+    private List<RoleBindPermissionItem> functionList;
 
     public RoleBindPermissionItem() {
 
