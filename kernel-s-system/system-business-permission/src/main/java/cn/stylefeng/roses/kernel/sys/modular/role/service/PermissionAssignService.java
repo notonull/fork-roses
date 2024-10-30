@@ -1,7 +1,7 @@
 package cn.stylefeng.roses.kernel.sys.modular.role.service;
 
-import cn.stylefeng.roses.kernel.sys.modular.role.pojo.request.RoleBindPermissionRequest;
-import cn.stylefeng.roses.kernel.sys.modular.role.pojo.response.RoleBindPermissionResponse;
+import cn.stylefeng.roses.kernel.sys.api.pojo.role.request.RoleBindPermissionRequest;
+import cn.stylefeng.roses.kernel.sys.api.pojo.role.response.RoleBindPermissionResponse;
 
 import java.util.Set;
 

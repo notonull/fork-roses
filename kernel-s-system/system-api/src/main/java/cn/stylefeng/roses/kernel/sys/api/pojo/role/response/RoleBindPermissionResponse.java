@@ -22,57 +22,40 @@
  * 5.在修改包名，模块名称，项目代码等时，请注明软件出处 https://gitee.com/stylefeng/guns
  * 6.若您的项目无法满足以上几点，可申请商业授权
  */
-package cn.stylefeng.roses.kernel.sys.modular.role.pojo.request;
+package cn.stylefeng.roses.kernel.sys.api.pojo.role.response;
 
 import cn.stylefeng.roses.kernel.rule.annotation.ChineseDescription;
-import cn.stylefeng.roses.kernel.rule.pojo.request.BaseRequest;
-import jakarta.validation.constraints.NotNull;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
+
+import java.util.List;
 
 /**
- * 角色绑定权限的请求
+ * 角色绑定权限界面的响应封装
  *
  * @author fengshuonan
- * @since 2023/6/13 13:43
+ * @since 2023/6/13 13:54
  */
-@EqualsAndHashCode(callSuper = true)
 @Data
-public class RoleBindPermissionRequest extends BaseRequest {
+public class RoleBindPermissionResponse {
 
     /**
-     * 角色id
+     * 是否选择(已拥有的是true)
      */
-    @NotNull(message = "角色id不能为空", groups = {roleBindPermission.class, detail.class})
-    @ChineseDescription("角色id")
-    private Long roleId;
-
-    /**
-     * 节点ID，可以是菜单id和按钮id，或者是应用id
-     * <p>
-     * 如果permissionNodeType = -1，则不用传递此值
-     */
-    @ChineseDescription("节点ID")
-    private Long nodeId;
+    @ChineseDescription("是否选择(已拥有的是true)")
+    private Boolean checked;
 
     /**
      * 节点类型：1-应用，2-菜单，3-功能，-1-所有权限
      */
     @ChineseDescription("节点类型：1-应用，2-菜单，3-功能，-1-所有权限")
-    @NotNull(message = "节点类型不能为空", groups = {roleBindPermission.class})
-    private Integer permissionNodeType;
+    private Integer permissionNodeType = -1;
 
     /**
-     * 是否选中
+     * 应用权限列表
+     * <p>
+     * 应用下边是菜单，菜单下边是功能
      */
-    @ChineseDescription("是否选中")
-    @NotNull(message = "是否选中不能为空", groups = {roleBindPermission.class})
-    private Boolean checked;
-
-    /**
-     * 参数校验分组：角色绑定权限
-     */
-    public @interface roleBindPermission {
-    }
+    @ChineseDescription("应用权限列表")
+    private List<RoleBindPermissionItem> appPermissionList;
 
 }
