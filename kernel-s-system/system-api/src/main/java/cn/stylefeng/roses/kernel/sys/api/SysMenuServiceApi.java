@@ -57,4 +57,12 @@ public interface SysMenuServiceApi {
      */
     Map<Long, Long> getMenuAppId(List<Long> menuIdList);
 
+    /**
+     * 获取指定应用下的所有菜单和功能的id
+     *
+     * @author fengshuonan
+     * @since 2024/10/31 0:22
+     */
+    Set<Long> getAppMenuAndOptionIds(Long appId);
+
 }
