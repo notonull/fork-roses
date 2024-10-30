@@ -1,7 +1,7 @@
 package cn.stylefeng.roses.kernel.sys.modular.role.action;
 
+import cn.stylefeng.roses.kernel.sys.api.enums.PermissionNodeTypeEnum;
 import cn.stylefeng.roses.kernel.sys.api.pojo.role.request.RoleBindPermissionRequest;
-import cn.stylefeng.roses.kernel.sys.modular.role.enums.PermissionNodeTypeEnum;
 
 /**
  * 角色绑定权限限制的接口
