@@ -1,6 +1,6 @@
 package cn.stylefeng.roses.kernel.sys.modular.menu.mapper;
 
-import cn.stylefeng.roses.kernel.sys.modular.menu.entity.SysMenuOptions;
+import cn.stylefeng.roses.kernel.sys.api.entity.SysMenuOptions;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 /**

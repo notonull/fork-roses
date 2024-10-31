@@ -2,11 +2,11 @@ package cn.stylefeng.roses.kernel.sys.modular.role.factory;
 
 import cn.hutool.core.util.ObjectUtil;
 import cn.stylefeng.roses.kernel.rule.constants.TreeConstants;
+import cn.stylefeng.roses.kernel.sys.api.entity.SysMenuOptions;
 import cn.stylefeng.roses.kernel.sys.api.enums.PermissionNodeTypeEnum;
 import cn.stylefeng.roses.kernel.sys.api.pojo.role.response.RoleBindPermissionItem;
 import cn.stylefeng.roses.kernel.sys.modular.app.entity.SysApp;
 import cn.stylefeng.roses.kernel.sys.modular.menu.entity.SysMenu;
-import cn.stylefeng.roses.kernel.sys.modular.menu.entity.SysMenuOptions;
 
 import java.util.ArrayList;
 import java.util.List;

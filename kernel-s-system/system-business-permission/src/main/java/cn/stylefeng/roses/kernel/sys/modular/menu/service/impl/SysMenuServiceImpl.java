@@ -14,11 +14,11 @@ import cn.stylefeng.roses.kernel.rule.pidset.ParentIdParseUtil;
 import cn.stylefeng.roses.kernel.rule.tree.buildpids.PidStructureBuildUtil;
 import cn.stylefeng.roses.kernel.sys.api.callback.RemoveMenuCallbackApi;
 import cn.stylefeng.roses.kernel.sys.api.constants.SysConstants;
+import cn.stylefeng.roses.kernel.sys.api.entity.SysMenuOptions;
 import cn.stylefeng.roses.kernel.sys.api.pojo.menu.UserAppMenuInfo;
 import cn.stylefeng.roses.kernel.sys.modular.app.service.SysAppService;
 import cn.stylefeng.roses.kernel.sys.modular.menu.constants.MenuConstants;
 import cn.stylefeng.roses.kernel.sys.modular.menu.entity.SysMenu;
-import cn.stylefeng.roses.kernel.sys.modular.menu.entity.SysMenuOptions;
 import cn.stylefeng.roses.kernel.sys.modular.menu.enums.SysMenuExceptionEnum;
 import cn.stylefeng.roses.kernel.sys.modular.menu.factory.MenuFactory;
 import cn.stylefeng.roses.kernel.sys.modular.menu.factory.MenuTreeFactory;
@@ -303,6 +303,34 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
             return new ArrayList<>();
         }
         return list.stream().map(SysMenuOptions::getMenuOptionId).collect(Collectors.toList());
+    }
+
+    @Override
+    public Set<Long> getAppMenuIds(Long appId, Set<Long> roleLimitMenuIdsAndOptionIds) {
+        LambdaQueryWrapper<SysMenu> menuLambdaQueryWrapper = new LambdaQueryWrapper<>();
+        menuLambdaQueryWrapper.eq(SysMenu::getAppId, appId);
+        // 如果有范围限制，则查询范围内的菜单
+        if (ObjectUtil.isNotEmpty(roleLimitMenuIdsAndOptionIds)) {
+            menuLambdaQueryWrapper.in(SysMenu::getMenuId, roleLimitMenuIdsAndOptionIds);
+        }
+        menuLambdaQueryWrapper.select(SysMenu::getMenuId);
+        List<SysMenu> totalMenus = this.list(menuLambdaQueryWrapper);
+        if (ObjectUtil.isEmpty(totalMenus)) {
+            return new HashSet<>();
+        }
+        return totalMenus.stream().map(SysMenu::getMenuId).collect(Collectors.toSet());
+    }
+
+    @Override
+    public List<SysMenuOptions> getAppMenuOptions(Long appId, Set<Long> roleLimitMenuIdsAndOptionIds) {
+        LambdaQueryWrapper<SysMenuOptions> menuOptionsLambdaQueryWrapper = new LambdaQueryWrapper<>();
+        menuOptionsLambdaQueryWrapper.eq(SysMenuOptions::getAppId, appId);
+        // 如果有范围限制，则查询范围内的菜单
+        if (ObjectUtil.isNotEmpty(roleLimitMenuIdsAndOptionIds)) {
+            menuOptionsLambdaQueryWrapper.in(SysMenuOptions::getMenuOptionId, roleLimitMenuIdsAndOptionIds);
+        }
+        menuOptionsLambdaQueryWrapper.select(SysMenuOptions::getMenuOptionId, SysMenuOptions::getMenuId);
+        return sysMenuOptionsService.list(menuOptionsLambdaQueryWrapper);
     }
 
     @Override

@@ -2,10 +2,9 @@ package cn.stylefeng.roses.kernel.sys.modular.role.service.impl;
 
 import cn.hutool.core.collection.ListUtil;
 import cn.hutool.core.util.ObjectUtil;
+import cn.stylefeng.roses.kernel.sys.api.entity.SysMenuOptions;
 import cn.stylefeng.roses.kernel.sys.api.enums.PermissionNodeTypeEnum;
 import cn.stylefeng.roses.kernel.sys.api.pojo.role.request.RoleBindPermissionRequest;
-import cn.stylefeng.roses.kernel.sys.modular.menu.entity.SysMenu;
-import cn.stylefeng.roses.kernel.sys.modular.menu.entity.SysMenuOptions;
 import cn.stylefeng.roses.kernel.sys.modular.menu.service.SysMenuOptionsService;
 import cn.stylefeng.roses.kernel.sys.modular.menu.service.SysMenuService;
 import cn.stylefeng.roses.kernel.sys.modular.role.action.RoleAssignOperateAction;
@@ -23,7 +22,6 @@ import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -65,13 +63,13 @@ public class RoleBindAppImpl implements RoleAssignOperateAction, RoleBindLimitAc
         Long appId = roleBindPermissionRequest.getNodeId();
 
         // 找到所选应用的对应的所有菜单
-        Set<Long> appMenuIds = this.getAppMenuIds(appId, roleLimitMenuIdsAndOptionIds);
+        Set<Long> appMenuIds = this.sysMenuService.getAppMenuIds(appId, roleLimitMenuIdsAndOptionIds);
         if (ObjectUtil.isEmpty(appMenuIds)) {
             return;
         }
 
         // 找到所选应用的对应的所有菜单功能
-        List<SysMenuOptions> totalMenuOptions = this.getAppMenuOptions(appId, roleLimitMenuIdsAndOptionIds);
+        List<SysMenuOptions> totalMenuOptions = this.sysMenuService.getAppMenuOptions(appId, roleLimitMenuIdsAndOptionIds);
         Set<Long> totalMenuOptionIds = totalMenuOptions.stream().map(SysMenuOptions::getMenuOptionId).collect(Collectors.toSet());
 
         // 先删除角色绑定的这些菜单
@@ -126,7 +124,7 @@ public class RoleBindAppImpl implements RoleAssignOperateAction, RoleBindLimitAc
         Long appId = roleBindPermissionRequest.getNodeId();
 
         // 找到所选应用的对应的所有菜单
-        Set<Long> menuIds = this.getAppMenuIds(appId);
+        Set<Long> menuIds = this.sysMenuService.getAppMenuIds(appId, null);
 
         // 菜单为空，则直接返回
         if (ObjectUtil.isEmpty(menuIds)) {
@@ -134,7 +132,7 @@ public class RoleBindAppImpl implements RoleAssignOperateAction, RoleBindLimitAc
         }
 
         // 找到所选应用的对应的所有菜单功能
-        List<SysMenuOptions> totalMenuOptions = this.getAppMenuOptions(appId);
+        List<SysMenuOptions> totalMenuOptions = this.sysMenuService.getAppMenuOptions(appId, null);
         Set<Long> menuOptionIds = totalMenuOptions.stream().map(SysMenuOptions::getMenuOptionId).collect(Collectors.toSet());
 
         // 组装菜单id和功能id的集合
@@ -176,64 +174,6 @@ public class RoleBindAppImpl implements RoleAssignOperateAction, RoleBindLimitAc
             this.sysRoleLimitService.saveBatch(totalRoleLimit);
         }
 
-    }
-
-    /**
-     * 获取应用下的所有菜单id
-     *
-     * @author fengshuonan
-     * @since 2023/9/8 15:03
-     */
-    private Set<Long> getAppMenuIds(Long appId) {
-        return this.getAppMenuIds(appId, null);
-    }
-
-    /**
-     * 获取应用下的所有菜单id
-     *
-     * @author fengshuonan
-     * @since 2023/9/8 15:03
-     */
-    private Set<Long> getAppMenuIds(Long appId, Set<Long> roleLimitMenuIdsAndOptionIds) {
-        LambdaQueryWrapper<SysMenu> menuLambdaQueryWrapper = new LambdaQueryWrapper<>();
-        menuLambdaQueryWrapper.eq(SysMenu::getAppId, appId);
-        // 如果有范围限制，则查询范围内的菜单
-        if (ObjectUtil.isNotEmpty(roleLimitMenuIdsAndOptionIds)) {
-            menuLambdaQueryWrapper.in(SysMenu::getMenuId, roleLimitMenuIdsAndOptionIds);
-        }
-        menuLambdaQueryWrapper.select(SysMenu::getMenuId);
-        List<SysMenu> totalMenus = sysMenuService.list(menuLambdaQueryWrapper);
-        if (ObjectUtil.isEmpty(totalMenus)) {
-            return new HashSet<>();
-        }
-        return totalMenus.stream().map(SysMenu::getMenuId).collect(Collectors.toSet());
-    }
-
-    /**
-     * 获取应用下的所有菜单功能
-     *
-     * @author fengshuonan
-     * @since 2023/9/8 15:13
-     */
-    private List<SysMenuOptions> getAppMenuOptions(Long appId) {
-        return this.getAppMenuOptions(appId, null);
-    }
-
-    /**
-     * 获取应用下的所有菜单功能
-     *
-     * @author fengshuonan
-     * @since 2023/9/8 15:13
-     */
-    private List<SysMenuOptions> getAppMenuOptions(Long appId, Set<Long> roleLimitMenuIdsAndOptionIds) {
-        LambdaQueryWrapper<SysMenuOptions> menuOptionsLambdaQueryWrapper = new LambdaQueryWrapper<>();
-        menuOptionsLambdaQueryWrapper.eq(SysMenuOptions::getAppId, appId);
-        // 如果有范围限制，则查询范围内的菜单
-        if (ObjectUtil.isNotEmpty(roleLimitMenuIdsAndOptionIds)) {
-            menuOptionsLambdaQueryWrapper.in(SysMenuOptions::getMenuOptionId, roleLimitMenuIdsAndOptionIds);
-        }
-        menuOptionsLambdaQueryWrapper.select(SysMenuOptions::getMenuOptionId, SysMenuOptions::getMenuId);
-        return sysMenuOptionsService.list(menuOptionsLambdaQueryWrapper);
     }
 
 }

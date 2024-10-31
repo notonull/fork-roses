@@ -24,6 +24,7 @@
  */
 package cn.stylefeng.roses.kernel.sys.api;
 
+import cn.stylefeng.roses.kernel.sys.api.entity.SysMenuOptions;
 import cn.stylefeng.roses.kernel.sys.api.pojo.menu.UserAppMenuInfo;
 
 import java.util.List;
@@ -83,5 +84,25 @@ public interface SysMenuServiceApi {
      * @since 2024/10/31 9:51
      */
     List<Long> getMenuOptions(Long menuId, Set<Long> roleLimitMenuIdsAndOptionIds);
+
+    /**
+     * 获取应用下的所有菜单id
+     *
+     * @param appId                        指定应用id
+     * @param roleLimitMenuIdsAndOptionIds 被限制指定范围的菜单集合
+     * @author fengshuonan
+     * @since 2023/9/8 15:03
+     */
+    Set<Long> getAppMenuIds(Long appId, Set<Long> roleLimitMenuIdsAndOptionIds);
+
+    /**
+     * 获取应用下的所有菜单功能
+     *
+     * @param appId                        应用id
+     * @param roleLimitMenuIdsAndOptionIds 被限制的功能和id集合
+     * @author fengshuonan
+     * @since 2023/9/8 15:13
+     */
+    List<SysMenuOptions> getAppMenuOptions(Long appId, Set<Long> roleLimitMenuIdsAndOptionIds);
 
 }
