@@ -107,8 +107,20 @@ public class RoleBindPermissionFactory {
         }
 
         for (RoleBindPermissionItem roleBindPermissionItem : beFilled) {
+
+            // 针对菜单的选中填充
             if (rolePermissionList.contains(Convert.toLong(roleBindPermissionItem.getNodeId()))) {
                 roleBindPermissionItem.setChecked(true);
+            }
+
+            // 针对功能的选中填充
+            List<RoleBindPermissionItem> functionList = roleBindPermissionItem.getFunctionList();
+            if (ObjectUtil.isNotEmpty(functionList)) {
+                for (RoleBindPermissionItem bindPermissionItem : functionList) {
+                    if (rolePermissionList.contains(Convert.toLong(bindPermissionItem.getNodeId()))) {
+                        bindPermissionItem.setChecked(true);
+                    }
+                }
             }
 
             fillSubItemCheckedFlag(roleBindPermissionItem.getChildren(), rolePermissionList);
