@@ -1,4 +1,4 @@
-package cn.stylefeng.roses.kernel.sys.modular.menu.factory;
+package cn.stylefeng.roses.kernel.sys.api.factory;
 
 import cn.stylefeng.roses.kernel.rule.constants.TreeConstants;
 

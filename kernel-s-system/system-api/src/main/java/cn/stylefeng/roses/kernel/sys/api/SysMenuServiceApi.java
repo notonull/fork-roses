@@ -65,4 +65,23 @@ public interface SysMenuServiceApi {
      */
     Set<Long> getAppMenuAndOptionIds(Long appId);
 
+    /**
+     * 获取所有菜单的id和父级id的映射关系
+     *
+     * @return 菜单id和父级id的映射关系
+     * @author fengshuonan
+     * @since 2024/6/24 12:38
+     */
+    Map<Long, Long> getMenuIdParentIdMap();
+
+    /**
+     * 获取菜单下的所有功能
+     *
+     * @param menuId                       指定菜单id
+     * @param roleLimitMenuIdsAndOptionIds 被限制的功能和id集合
+     * @author fengshuonan
+     * @since 2024/10/31 9:51
+     */
+    List<Long> getMenuOptions(Long menuId, Set<Long> roleLimitMenuIdsAndOptionIds);
+
 }

@@ -291,6 +291,21 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
     }
 
     @Override
+    public List<Long> getMenuOptions(Long menuId, Set<Long> roleLimitMenuIdsAndOptionIds) {
+        LambdaQueryWrapper<SysMenuOptions> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(SysMenuOptions::getMenuId, menuId);
+        if (ObjectUtil.isNotEmpty(roleLimitMenuIdsAndOptionIds)) {
+            queryWrapper.in(SysMenuOptions::getMenuOptionId, roleLimitMenuIdsAndOptionIds);
+        }
+        queryWrapper.select(SysMenuOptions::getMenuOptionId);
+        List<SysMenuOptions> list = sysMenuOptionsService.list(queryWrapper);
+        if (ObjectUtil.isEmpty(list)) {
+            return new ArrayList<>();
+        }
+        return list.stream().map(SysMenuOptions::getMenuOptionId).collect(Collectors.toList());
+    }
+
+    @Override
     public List<SysMenu> completeParentMenu(List<SysMenu> menuList) {
         if (ObjectUtil.isEmpty(menuList)) {
             return new ArrayList<>();
