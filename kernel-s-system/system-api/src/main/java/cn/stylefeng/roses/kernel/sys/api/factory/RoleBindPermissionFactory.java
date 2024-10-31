@@ -154,7 +154,7 @@ public class RoleBindPermissionFactory {
             }
 
             // 菜单是叶子节点，并且未选中，则设置应用也未选中
-            if (!menuItem.getChecked()) {
+            if (menuItem.getLeafFlag() && !menuItem.getChecked()) {
                 appItem.setChecked(false);
                 return;
             }
