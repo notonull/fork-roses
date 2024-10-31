@@ -2,7 +2,7 @@ package cn.stylefeng.roses.kernel.sys.modular.role.cache.roleoptions;
 
 import cn.hutool.cache.impl.TimedCache;
 import cn.stylefeng.roses.kernel.cache.memory.AbstractMemoryCacheOperator;
-import cn.stylefeng.roses.kernel.sys.modular.role.constants.RoleConstants;
+import cn.stylefeng.roses.kernel.sys.api.constants.RoleConstants;
 
 import java.util.List;
 

@@ -3,7 +3,7 @@ package cn.stylefeng.roses.kernel.sys.modular.role.cache;
 import cn.hutool.core.util.ObjectUtil;
 import cn.stylefeng.roses.kernel.cache.api.CacheOperatorApi;
 import cn.stylefeng.roses.kernel.event.api.annotation.BusinessListener;
-import cn.stylefeng.roses.kernel.sys.modular.role.constants.RoleConstants;
+import cn.stylefeng.roses.kernel.sys.api.constants.RoleConstants;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
 

@@ -1,4 +1,4 @@
-package cn.stylefeng.roses.kernel.sys.modular.role.constants;
+package cn.stylefeng.roses.kernel.sys.api.constants;
 
 /**
  * 角色的常量

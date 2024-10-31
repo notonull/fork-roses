@@ -1,7 +1,7 @@
 package cn.stylefeng.roses.kernel.sys.modular.role.cache.roleoptions;
 
 import cn.stylefeng.roses.kernel.cache.redis.AbstractRedisCacheOperator;
-import cn.stylefeng.roses.kernel.sys.modular.role.constants.RoleConstants;
+import cn.stylefeng.roses.kernel.sys.api.constants.RoleConstants;
 import org.springframework.data.redis.core.RedisTemplate;
 
 import java.util.List;
