@@ -27,7 +27,6 @@ package cn.stylefeng.roses.kernel.scanner;
 import cn.hutool.core.util.ObjectUtil;
 import cn.stylefeng.roses.kernel.rule.listener.ApplicationReadyListener;
 import cn.stylefeng.roses.kernel.scanner.api.DevOpsDetectApi;
-import cn.stylefeng.roses.kernel.scanner.api.DevOpsReportApi;
 import cn.stylefeng.roses.kernel.scanner.api.ResourceCollectorApi;
 import cn.stylefeng.roses.kernel.scanner.api.ResourceReportApi;
 import cn.stylefeng.roses.kernel.scanner.api.constants.ScannerConstants;
@@ -37,6 +36,8 @@ import cn.stylefeng.roses.kernel.scanner.api.pojo.resource.ReportResourceParam;
 import cn.stylefeng.roses.kernel.scanner.api.pojo.resource.ResourceDefinition;
 import cn.stylefeng.roses.kernel.scanner.api.pojo.resource.SysResourcePersistencePojo;
 import cn.stylefeng.roses.kernel.scanner.api.pojo.scanner.ScannerProperties;
+import cn.stylefeng.roses.kernel.scanner.devops.DefaultDevOpsReportImpl;
+import cn.stylefeng.roses.kernel.scanner.devops.LocalizedDevOpsReportImpl;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.event.ApplicationStartedEvent;
 import org.springframework.context.ConfigurableApplicationContext;
@@ -90,14 +91,17 @@ public class ResourceReportListener extends ApplicationReadyListener implements 
             } catch (Exception ignored) {
             }
 
-            // 判断是否配置了host或者本地有集成化的devops平台
-            if (ObjectUtil.isNotEmpty(devOpsReportProperties.getServerHost()) || devOpsDetectApi != null) {
-                DevOpsReportApi devOpsReportApi = applicationContext.getBean(DevOpsReportApi.class);
+            // 如果本地有集成化的devops平台，则直接调用devops平台接口
+            if (devOpsDetectApi != null) {
+                new LocalizedDevOpsReportImpl(devOpsDetectApi).reportResources(devOpsReportProperties, persistencePojos);
+            }
 
+            // 判断是否配置了host或者本地有集成化的devops平台
+            else if (ObjectUtil.isNotEmpty(devOpsReportProperties.getServerHost())) {
                 // 异步化汇报给devops
                 CompletableFuture.runAsync(() -> {
                     long beginDevopsReport = System.currentTimeMillis();
-                    devOpsReportApi.reportResources(devOpsReportProperties, persistencePojos);
+                    new DefaultDevOpsReportImpl().reportResources(devOpsReportProperties, persistencePojos);
                     log.info("向DevOps平台汇报资源信息完成，耗时：{}ms", (System.currentTimeMillis() - beginDevopsReport));
                 }).exceptionally(ex -> {
                     log.error("向DevOps平台汇报异常出现网络错误，如无法联通DevOps平台可关闭相关配置。", ex);

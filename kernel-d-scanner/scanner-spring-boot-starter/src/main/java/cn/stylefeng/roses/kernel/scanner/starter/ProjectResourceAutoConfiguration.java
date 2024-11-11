@@ -27,14 +27,10 @@ package cn.stylefeng.roses.kernel.scanner.starter;
 import cn.hutool.core.util.StrUtil;
 import cn.stylefeng.roses.kernel.scanner.ApiResourceScanner;
 import cn.stylefeng.roses.kernel.scanner.DefaultResourceCollector;
-import cn.stylefeng.roses.kernel.scanner.api.DevOpsDetectApi;
 import cn.stylefeng.roses.kernel.scanner.api.ResourceCollectorApi;
 import cn.stylefeng.roses.kernel.scanner.api.pojo.devops.DevOpsReportProperties;
 import cn.stylefeng.roses.kernel.scanner.api.pojo.scanner.ScannerProperties;
-import cn.stylefeng.roses.kernel.scanner.devops.DefaultDevOpsReportImpl;
-import cn.stylefeng.roses.kernel.scanner.devops.LocalizedDevOpsReportImpl;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -114,30 +110,6 @@ public class ProjectResourceAutoConfiguration {
     @ConditionalOnProperty(prefix = ProjectResourceAutoConfiguration.SCANNER_PREFIX, name = "open", havingValue = "true")
     public ResourceCollectorApi resourceCollectorApi() {
         return new DefaultResourceCollector();
-    }
-
-    /**
-     * 向DevOps平台汇报资源，传统方式，远程资源汇报
-     *
-     * @author fengshuonan
-     * @since 2022/4/2 14:41
-     */
-    @Bean
-    @ConditionalOnMissingBean(DevOpsDetectApi.class)
-    public DefaultDevOpsReportImpl defaultDevOpsReport() {
-        return new DefaultDevOpsReportImpl();
-    }
-
-    /**
-     * 向DevOps平台汇报资源，新方式，本地化集成运维平台
-     *
-     * @author fengshuonan
-     * @since 2022/10/18 0:03
-     */
-    @Bean
-    @ConditionalOnBean(DevOpsDetectApi.class)
-    public LocalizedDevOpsReportImpl localizedDevOpsReport() {
-        return new LocalizedDevOpsReportImpl();
     }
 
 }

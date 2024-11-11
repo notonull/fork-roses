@@ -5,7 +5,6 @@ import cn.stylefeng.roses.kernel.scanner.api.DevOpsReportApi;
 import cn.stylefeng.roses.kernel.scanner.api.pojo.devops.DevOpsReportProperties;
 import cn.stylefeng.roses.kernel.scanner.api.pojo.devops.DevOpsReportResourceParam;
 import cn.stylefeng.roses.kernel.scanner.api.pojo.resource.SysResourcePersistencePojo;
-import jakarta.annotation.Resource;
 
 import java.util.List;
 
@@ -17,8 +16,11 @@ import java.util.List;
  */
 public class LocalizedDevOpsReportImpl implements DevOpsReportApi {
 
-    @Resource
     private DevOpsDetectApi devOpsDetectApi;
+
+    public LocalizedDevOpsReportImpl(DevOpsDetectApi devOpsDetectApi) {
+        this.devOpsDetectApi = devOpsDetectApi;
+    }
 
     @Override
     public void reportResources(DevOpsReportProperties devOpsReportProperties, List<SysResourcePersistencePojo> sysResourcePersistencePojoList) {
