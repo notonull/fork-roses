@@ -17,6 +17,13 @@
 
     <dependencies>
 
+        <!--树操作的sdk-->
+        <dependency>
+            <groupId>com.javaguns.roses</groupId>
+            <artifactId>kernel-d-tree</artifactId>
+            <version>${roses.version}</version>
+        </dependency>
+
         <!-- 多数据源模块，获取数据源上下文 -->
         <dependency>
             <groupId>com.javaguns.roses</groupId>

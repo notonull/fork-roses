@@ -74,4 +74,12 @@ public interface OrganizationServiceApi {
      */
     List<HrOrganizationDTO> getOrgNameList(Collection<Long> orgIdList);
 
+    /**
+     * 获取组织机构的全路径名称，例如：北京公司/信息部门
+     *
+     * @author fengshuonan
+     * @since 2025/1/10 23:55
+     */
+    String getOrgTotalPathName(Long orgId);
+
 }

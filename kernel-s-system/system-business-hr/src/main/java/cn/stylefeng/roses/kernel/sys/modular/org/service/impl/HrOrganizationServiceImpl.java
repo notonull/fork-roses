@@ -21,6 +21,7 @@ import cn.stylefeng.roses.kernel.rule.constants.TreeConstants;
 import cn.stylefeng.roses.kernel.rule.enums.DbTypeEnum;
 import cn.stylefeng.roses.kernel.rule.enums.StatusEnum;
 import cn.stylefeng.roses.kernel.rule.exception.base.ServiceException;
+import cn.stylefeng.roses.kernel.rule.pidset.ParentIdParseUtil;
 import cn.stylefeng.roses.kernel.rule.pojo.dict.SimpleDict;
 import cn.stylefeng.roses.kernel.rule.tree.factory.DefaultTreeBuildFactory;
 import cn.stylefeng.roses.kernel.sys.api.callback.RemoveOrgCallbackApi;
@@ -414,6 +415,39 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
         } else {
             return new ArrayList<>();
         }
+    }
+
+    @Override
+    public String getOrgTotalPathName(Long orgId) {
+
+        // 获取机构的详情
+        HrOrganizationDTO orgInfo = this.getOrgInfo(orgId);
+        if (orgInfo == null || orgInfo.getOrgId() == null) {
+            return "";
+        }
+
+        // 解析pids
+        List<Long> orgIdList = ParentIdParseUtil.parseToPidList(orgInfo.getOrgPids());
+
+        // 去掉-1根节点
+        orgIdList.remove(TreeConstants.DEFAULT_PARENT_ID);
+
+        // 用于存储组织名称的列表
+        List<String> orgNameList = new ArrayList<>();
+
+        // 遍历每个父节点ID，获取组织名称
+        for (Long parentId : orgIdList) {
+            HrOrganizationDTO parentOrgInfo = this.getOrgInfo(parentId);
+            if (parentOrgInfo != null && parentOrgInfo.getOrgName() != null) {
+                orgNameList.add(parentOrgInfo.getOrgName());
+            }
+        }
+
+        // 添加当前组织的名称
+        orgNameList.add(orgInfo.getOrgName());
+
+        // 用斜杠连接所有名称
+        return String.join("/", orgNameList);
     }
 
     @Override
