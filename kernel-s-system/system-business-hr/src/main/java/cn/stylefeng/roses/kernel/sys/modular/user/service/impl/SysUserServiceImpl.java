@@ -353,6 +353,9 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         SysUserCreateFactory.fillUpdateInfo(sysUserRequest, sysUser);
 
         this.updateById(sysUser);
+
+        // 发布修改用户的事件
+        BusinessEventPublisher.publishEvent(UPDATE_USER_NAME_EVENT, sysUserRequest.getUserId());
     }
 
     @Override
