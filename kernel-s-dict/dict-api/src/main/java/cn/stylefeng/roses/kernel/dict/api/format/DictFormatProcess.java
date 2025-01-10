@@ -7,6 +7,8 @@ import cn.stylefeng.roses.kernel.rule.format.BaseSimpleFieldFormatProcess;
 
 /**
  * JSON响应对组织字典id的转化
+ * <p>
+ * 走缓存加速字典名称的获取
  *
  * @author fengshuonan
  * @since 2023/5/4 21:20
