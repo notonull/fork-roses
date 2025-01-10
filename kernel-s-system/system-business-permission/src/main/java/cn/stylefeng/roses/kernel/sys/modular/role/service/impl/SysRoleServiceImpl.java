@@ -7,6 +7,7 @@ import cn.hutool.core.collection.ListUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.extra.spring.SpringUtil;
 import cn.stylefeng.roses.kernel.auth.api.context.LoginContext;
+import cn.stylefeng.roses.kernel.cache.api.CacheOperatorApi;
 import cn.stylefeng.roses.kernel.db.api.factory.PageFactory;
 import cn.stylefeng.roses.kernel.db.api.factory.PageResultFactory;
 import cn.stylefeng.roses.kernel.db.api.pojo.entity.BaseEntity;
@@ -66,6 +67,9 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
 
     @Resource
     private SysRoleLimitService sysRoleLimitService;
+
+    @Resource(name = "roleNameCache")
+    private CacheOperatorApi<String> roleNameCache;
 
     @Override
     public void add(SysRoleRequest sysRoleRequest) {
@@ -169,6 +173,9 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
         }
 
         this.updateById(sysRole);
+
+        // 清空缓存
+        this.roleNameCache.remove(sysRole.getRoleId().toString());
 
         BusinessLogUtil.addContent("修改后角色信息如下：\n", sysRole);
     }
@@ -336,11 +343,18 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
             return "";
         }
 
+        // 先从缓存中获取
+        String roleName = this.roleNameCache.get(roleId.toString());
+        if (roleName != null) {
+            return roleName;
+        }
+
         LambdaQueryWrapper<SysRole> sysRoleLambdaQueryWrapper = new LambdaQueryWrapper<>();
         sysRoleLambdaQueryWrapper.eq(SysRole::getRoleId, roleId);
         sysRoleLambdaQueryWrapper.select(SysRole::getRoleName);
         SysRole sysRole = this.getOne(sysRoleLambdaQueryWrapper, false);
         if (sysRole != null) {
+            this.roleNameCache.put(roleId.toString(), sysRole.getRoleName());
             return sysRole.getRoleName();
         }
 
