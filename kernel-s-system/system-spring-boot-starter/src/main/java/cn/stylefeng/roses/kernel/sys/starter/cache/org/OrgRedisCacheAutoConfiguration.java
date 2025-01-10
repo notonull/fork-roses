@@ -26,6 +26,8 @@ package cn.stylefeng.roses.kernel.sys.starter.cache.org;
 
 import cn.stylefeng.roses.kernel.cache.api.CacheOperatorApi;
 import cn.stylefeng.roses.kernel.cache.redis.util.CreateRedisTemplateUtil;
+import cn.stylefeng.roses.kernel.sys.api.pojo.org.HrOrganizationDTO;
+import cn.stylefeng.roses.kernel.sys.modular.org.cache.orginfo.SysOrgInfoRedisCache;
 import cn.stylefeng.roses.kernel.sys.modular.org.cache.subflag.SysOrgSubFlagRedisCache;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.context.annotation.Bean;
@@ -53,6 +55,18 @@ public class OrgRedisCacheAutoConfiguration {
     public CacheOperatorApi<Boolean> sysOrgSubFlagCache(RedisConnectionFactory redisConnectionFactory) {
         RedisTemplate<String, Boolean> redisTemplate = CreateRedisTemplateUtil.createObject(redisConnectionFactory);
         return new SysOrgSubFlagRedisCache(redisTemplate);
+    }
+
+    /**
+     * 组织机构详情的缓存
+     *
+     * @author fengshuonan
+     * @since 2025/1/10 11:49
+     */
+    @Bean
+    public CacheOperatorApi<HrOrganizationDTO> sysOrgInfoCache(RedisConnectionFactory redisConnectionFactory) {
+        RedisTemplate<String, HrOrganizationDTO> redisTemplate = CreateRedisTemplateUtil.createObject(redisConnectionFactory);
+        return new SysOrgInfoRedisCache(redisTemplate);
     }
 
 }

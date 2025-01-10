@@ -79,6 +79,9 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
     @Resource(name = "sysOrgSubFlagCache")
     private CacheOperatorApi<Boolean> sysOrgSubFlagCache;
 
+    @Resource(name = "sysOrgInfoCache")
+    private CacheOperatorApi<HrOrganizationDTO> sysOrgInfoCache;
+
     @Override
     public void add(HrOrganizationRequest hrOrganizationRequest) {
         HrOrganization hrOrganization = new HrOrganization();
@@ -157,6 +160,7 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
 
         // 发布编辑机构事件
         BusinessEventPublisher.publishEvent(OrgConstants.EDIT_ORG_EVENT, null);
+        BusinessEventPublisher.publishEvent(OrgConstants.UPDATE_ORG_INFO_EVENT, hrOrganization.getOrgId());
 
         // 记录日志
         BusinessLogUtil.addContent("更新后的机构信息为：\n", hrOrganization);
@@ -367,6 +371,15 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
 
     @Override
     public HrOrganizationDTO getOrgInfo(Long orgId) {
+        if (orgId == null) {
+            return new HrOrganizationDTO();
+        }
+
+        // 先从缓存中获取
+        HrOrganizationDTO hrOrganizationDTO = sysOrgInfoCache.get(String.valueOf(orgId));
+        if (hrOrganizationDTO != null) {
+            return hrOrganizationDTO;
+        }
 
         // 查询组织机构对应的信息
         LambdaQueryWrapper<HrOrganization> hrOrganizationLambdaQueryWrapper = new LambdaQueryWrapper<>();
@@ -376,11 +389,14 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
         HrOrganization hrOrganization = this.getOne(hrOrganizationLambdaQueryWrapper, false);
 
         if (ObjectUtil.isEmpty(hrOrganization)) {
+            sysOrgInfoCache.put(String.valueOf(orgId), new HrOrganizationDTO());
             return new HrOrganizationDTO();
         }
 
-        HrOrganizationDTO hrOrganizationDTO = new HrOrganizationDTO();
+        hrOrganizationDTO = new HrOrganizationDTO();
         BeanUtil.copyProperties(hrOrganization, hrOrganizationDTO);
+        sysOrgInfoCache.put(String.valueOf(orgId), hrOrganizationDTO);
+
         return hrOrganizationDTO;
     }
 

@@ -28,6 +28,8 @@ import cn.hutool.cache.CacheUtil;
 import cn.hutool.cache.impl.TimedCache;
 import cn.stylefeng.roses.kernel.cache.api.CacheOperatorApi;
 import cn.stylefeng.roses.kernel.sys.api.constants.SysConstants;
+import cn.stylefeng.roses.kernel.sys.api.pojo.org.HrOrganizationDTO;
+import cn.stylefeng.roses.kernel.sys.modular.org.cache.orginfo.SysOrgInfoMemoryCache;
 import cn.stylefeng.roses.kernel.sys.modular.org.cache.subflag.SysOrgSubFlagMemoryCache;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingClass;
 import org.springframework.context.annotation.Bean;
@@ -54,6 +56,19 @@ public class OrgMemoryCacheAutoConfiguration {
         // 1小时过期
         TimedCache<String, Boolean> themeCache = CacheUtil.newTimedCache(1000 * SysConstants.DEFAULT_SYS_CACHE_TIMEOUT_SECONDS);
         return new SysOrgSubFlagMemoryCache(themeCache);
+    }
+
+    /**
+     * 组织机构详情
+     *
+     * @author fengshuonan
+     * @since 2025/1/10 11:48
+     */
+    @Bean
+    public CacheOperatorApi<HrOrganizationDTO> sysOrgInfoCache() {
+        // 1小时过期
+        TimedCache<String, HrOrganizationDTO> themeCache = CacheUtil.newTimedCache(1000 * SysConstants.DEFAULT_SYS_CACHE_TIMEOUT_SECONDS);
+        return new SysOrgInfoMemoryCache(themeCache);
     }
 
 }

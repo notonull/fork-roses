@@ -57,4 +57,16 @@ public interface OrgConstants {
      */
     String DELETE_ORG_EVENT = "DELETE_ORG_EVENT";
 
+    //-------------------------------组织机构详情缓存-------------------------------
+
+    /**
+     * 组织机构详情的缓存
+     */
+    String ORG_INFO_CACHE_PREFIX = "SYS:ORG:INFO:";
+
+    /**
+     * 更新组织机构详情的事件
+     */
+    String UPDATE_ORG_INFO_EVENT = "UPDATE_ORG_INFO_EVENT";
+
 }
