@@ -7,6 +7,8 @@ import cn.stylefeng.roses.kernel.sys.api.PositionServiceApi;
 
 /**
  * 职位名称的格式化
+ * <p>
+ * 采用职位名称缓存，加速获取
  *
  * @author fengshuonan
  * @since 2023/7/15 21:58

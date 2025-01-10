@@ -4,6 +4,7 @@ import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.extra.spring.SpringUtil;
+import cn.stylefeng.roses.kernel.cache.api.CacheOperatorApi;
 import cn.stylefeng.roses.kernel.db.api.factory.PageFactory;
 import cn.stylefeng.roses.kernel.db.api.factory.PageResultFactory;
 import cn.stylefeng.roses.kernel.db.api.pojo.entity.BaseEntity;
@@ -21,6 +22,7 @@ import cn.stylefeng.roses.kernel.sys.modular.position.service.HrPositionService;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -37,6 +39,9 @@ import java.util.Set;
  */
 @Service
 public class HrPositionServiceImpl extends ServiceImpl<HrPositionMapper, HrPosition> implements HrPositionService {
+
+    @Resource(name = "positionNameCache")
+    private CacheOperatorApi<String> positionNameCache;
 
     @Override
     public void add(HrPositionRequest hrPositionRequest) {
@@ -96,6 +101,9 @@ public class HrPositionServiceImpl extends ServiceImpl<HrPositionMapper, HrPosit
         this.updateById(hrPosition);
 
         BusinessLogUtil.addContent("新职务信息如下：\n", hrPosition);
+
+        // 清空这个id的缓存
+        this.positionNameCache.remove(hrPosition.getPositionId().toString());
     }
 
     @Override
@@ -146,6 +154,12 @@ public class HrPositionServiceImpl extends ServiceImpl<HrPositionMapper, HrPosit
             return null;
         }
 
+        // 先从缓存中获取
+        String positionName = positionNameCache.get(positionId.toString());
+        if (positionName != null) {
+            return positionName;
+        }
+
         LambdaQueryWrapper<HrPosition> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(HrPosition::getPositionId, positionId);
         queryWrapper.select(HrPosition::getPositionName);
@@ -153,6 +167,7 @@ public class HrPositionServiceImpl extends ServiceImpl<HrPositionMapper, HrPosit
         if (hrPosition == null) {
             return null;
         } else {
+            positionNameCache.put(positionId.toString(), hrPosition.getPositionName());
             return hrPosition.getPositionName();
         }
     }
