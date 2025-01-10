@@ -29,6 +29,7 @@ import cn.hutool.cache.impl.TimedCache;
 import cn.stylefeng.roses.kernel.cache.api.CacheOperatorApi;
 import cn.stylefeng.roses.kernel.dict.api.pojo.DictDetail;
 import cn.stylefeng.roses.kernel.dict.modular.cache.dictname.DictInfoMemoryCache;
+import cn.stylefeng.roses.kernel.dict.modular.cache.dictnamemixed.MixedDictNameMemoryCache;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingClass;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -53,6 +54,22 @@ public class DictMemoryCacheAutoConfiguration {
     public CacheOperatorApi<DictDetail> dictInfoCache() {
         TimedCache<String, DictDetail> themeCache = CacheUtil.newTimedCache(1000 * 3600L);
         return new DictInfoMemoryCache(themeCache);
+    }
+
+    /**
+     * 字典名称的缓存，混合类型的key
+     * <p>
+     * key是混合类型的，value是字典名称
+     * <p>
+     * key可能有两种，1. 字典类型id+字典编码 2. 字典类型编码+字典编码
+     *
+     * @author fengshuonan
+     * @since 2025/1/10 16:35
+     */
+    @Bean
+    public CacheOperatorApi<String> dictNameMixedCache() {
+        TimedCache<String, String> themeCache = CacheUtil.newTimedCache(1000 * 3600L);
+        return new MixedDictNameMemoryCache(themeCache);
     }
 
 }

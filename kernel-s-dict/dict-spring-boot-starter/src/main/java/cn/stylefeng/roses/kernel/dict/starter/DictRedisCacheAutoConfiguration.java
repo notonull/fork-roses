@@ -28,6 +28,7 @@ import cn.stylefeng.roses.kernel.cache.api.CacheOperatorApi;
 import cn.stylefeng.roses.kernel.cache.redis.util.CreateRedisTemplateUtil;
 import cn.stylefeng.roses.kernel.dict.api.pojo.DictDetail;
 import cn.stylefeng.roses.kernel.dict.modular.cache.dictname.DictInfoRedisCache;
+import cn.stylefeng.roses.kernel.dict.modular.cache.dictnamemixed.MixedDictNameRedisCache;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -54,6 +55,22 @@ public class DictRedisCacheAutoConfiguration {
     public CacheOperatorApi<DictDetail> dictInfoCache(RedisConnectionFactory redisConnectionFactory) {
         RedisTemplate<String, DictDetail> redisTemplate = CreateRedisTemplateUtil.createObject(redisConnectionFactory);
         return new DictInfoRedisCache(redisTemplate);
+    }
+
+    /**
+     * 字典的Redis缓存
+     * <p>
+     * key是混合类型的，value是字典名称
+     * <p>
+     * key可能有两种，1. 字典类型id+字典编码 2. 字典类型编码+字典编码
+     *
+     * @author fengshuonan
+     * @since 2025/1/10 15:05
+     */
+    @Bean
+    public CacheOperatorApi<String> dictNameMixedCache(RedisConnectionFactory redisConnectionFactory) {
+        RedisTemplate<String, String> redisTemplate = CreateRedisTemplateUtil.createObject(redisConnectionFactory);
+        return new MixedDictNameRedisCache(redisTemplate);
     }
 
 }
