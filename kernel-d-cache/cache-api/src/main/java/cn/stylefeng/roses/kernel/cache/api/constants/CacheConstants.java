@@ -67,4 +67,9 @@ public interface CacheConstants {
      */
     String DEFAULT_STRING_CACHE_PREFIX = "DEFAULT:STRINGS:";
 
+    /**
+     * 默认缓存的过期时间，60分钟
+     */
+    Long DEFAULT_EXP_SECONDS = 60L * 60L;
+
 }
