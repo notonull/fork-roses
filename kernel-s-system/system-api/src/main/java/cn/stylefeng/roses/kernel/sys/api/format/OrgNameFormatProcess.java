@@ -7,6 +7,8 @@ import cn.stylefeng.roses.kernel.sys.api.OrganizationServiceApi;
 
 /**
  * 获取机构名称的处理
+ * <p>
+ * 采用组织机构详情缓存，加速获取
  *
  * @author fengshuonan
  * @since 2023/7/14 16:46

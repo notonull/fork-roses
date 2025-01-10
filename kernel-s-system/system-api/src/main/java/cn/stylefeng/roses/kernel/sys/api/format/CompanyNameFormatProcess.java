@@ -9,6 +9,8 @@ import cn.stylefeng.roses.kernel.sys.api.pojo.org.CompanyDeptDTO;
 
 /**
  * 获取公司名称的处理
+ * <p>
+ * 优先从缓存获取数据，进行名称的获取
  *
  * @author fengshuonan
  * @since 2024-01-16 20:10
