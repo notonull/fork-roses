@@ -1,4 +1,4 @@
-package cn.stylefeng.roses.kernel.dict.modular.cache;
+package cn.stylefeng.roses.kernel.dict.modular.cache.dictname;
 
 import cn.hutool.cache.impl.TimedCache;
 import cn.stylefeng.roses.kernel.cache.memory.AbstractMemoryCacheOperator;

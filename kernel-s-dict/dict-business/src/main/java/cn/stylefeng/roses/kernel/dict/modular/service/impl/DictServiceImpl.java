@@ -130,10 +130,12 @@ public class DictServiceImpl extends ServiceImpl<DictMapper, SysDict> implements
     @Override
     public void del(DictRequest dictRequest) {
         this.removeById(dictRequest.getDictId());
+
+        // 删除字典缓存
+        this.dictInfoCache.remove(String.valueOf(dictRequest.getDictId()));
     }
 
     @Override
-    @Transactional(rollbackFor = Exception.class)
     public void edit(DictRequest dictRequest) {
 
         // 校验字典重复
@@ -151,6 +153,9 @@ public class DictServiceImpl extends ServiceImpl<DictMapper, SysDict> implements
         sysDict.setDictNamePinyin(pinYinApi.parseEveryPinyinFirstLetter(sysDict.getDictName()));
 
         this.updateById(sysDict);
+
+        // 删除字典名称缓存
+        this.dictInfoCache.remove(String.valueOf(sysDict.getDictId()));
     }
 
     @Override
@@ -176,8 +181,22 @@ public class DictServiceImpl extends ServiceImpl<DictMapper, SysDict> implements
 
     @Override
     public void removeByDictTypeId(Long dictTypeId) {
+
+        // 查询字典类型下的所有字典
         LambdaQueryWrapper<SysDict> sysDictLambdaQueryWrapper = new LambdaQueryWrapper<>();
         sysDictLambdaQueryWrapper.eq(SysDict::getDictTypeId, dictTypeId);
+        sysDictLambdaQueryWrapper.select(SysDict::getDictId);
+        List<SysDict> list = this.list(sysDictLambdaQueryWrapper);
+        if (ObjectUtil.isEmpty(list)) {
+            return;
+        }
+
+        // 删除所有字典的缓存
+        list.forEach(sysDict -> {
+            this.dictInfoCache.remove(String.valueOf(sysDict.getDictId()));
+        });
+
+        // 删除字典类型下的所有字典
         this.remove(sysDictLambdaQueryWrapper);
     }
 
@@ -286,6 +305,9 @@ public class DictServiceImpl extends ServiceImpl<DictMapper, SysDict> implements
     @Override
     public void deleteByDictId(Long dictId) {
         this.removeById(dictId);
+
+        // 删除字典详情缓存
+        this.dictInfoCache.remove(dictId.toString());
     }
 
     @Override
@@ -357,6 +379,9 @@ public class DictServiceImpl extends ServiceImpl<DictMapper, SysDict> implements
 
         // 更新字典
         this.edit(dictRequest);
+
+        // 删除字典详情缓存
+        this.dictInfoCache.remove(String.valueOf(dictRequest.getDictId()));
     }
 
     @Override
@@ -537,6 +562,11 @@ public class DictServiceImpl extends ServiceImpl<DictMapper, SysDict> implements
     @Override
     public void batchDelete(DictRequest dictRequest) {
         this.removeBatchByIds(dictRequest.getDictIdList());
+
+        // 循环删除缓存
+        for (Long dictId : dictRequest.getDictIdList()) {
+            this.dictInfoCache.remove(dictId.toString());
+        }
     }
 
 }

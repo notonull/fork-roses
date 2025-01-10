@@ -28,7 +28,7 @@ import cn.hutool.cache.CacheUtil;
 import cn.hutool.cache.impl.TimedCache;
 import cn.stylefeng.roses.kernel.cache.api.CacheOperatorApi;
 import cn.stylefeng.roses.kernel.dict.api.pojo.DictDetail;
-import cn.stylefeng.roses.kernel.dict.modular.cache.DictInfoMemoryCache;
+import cn.stylefeng.roses.kernel.dict.modular.cache.dictname.DictInfoMemoryCache;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingClass;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

@@ -27,7 +27,7 @@ package cn.stylefeng.roses.kernel.dict.starter;
 import cn.stylefeng.roses.kernel.cache.api.CacheOperatorApi;
 import cn.stylefeng.roses.kernel.cache.redis.util.CreateRedisTemplateUtil;
 import cn.stylefeng.roses.kernel.dict.api.pojo.DictDetail;
-import cn.stylefeng.roses.kernel.dict.modular.cache.DictInfoRedisCache;
+import cn.stylefeng.roses.kernel.dict.modular.cache.dictname.DictInfoRedisCache;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

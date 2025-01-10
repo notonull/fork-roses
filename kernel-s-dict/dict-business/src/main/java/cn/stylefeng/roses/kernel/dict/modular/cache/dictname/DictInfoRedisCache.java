@@ -1,4 +1,4 @@
-package cn.stylefeng.roses.kernel.dict.modular.cache;
+package cn.stylefeng.roses.kernel.dict.modular.cache.dictname;
 
 import cn.stylefeng.roses.kernel.cache.redis.AbstractRedisCacheOperator;
 import cn.stylefeng.roses.kernel.dict.api.pojo.DictDetail;
