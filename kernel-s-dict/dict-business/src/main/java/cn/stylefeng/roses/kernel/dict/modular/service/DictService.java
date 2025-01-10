@@ -127,4 +127,20 @@ public interface DictService extends IService<SysDict>, DictApi {
      */
     String getPinyin(String name);
 
+    /**
+     * 清空字典id对应的所有缓存
+     *
+     * @author fengshuonan
+     * @since 2025/1/10 18:16
+     */
+    void deleteDictIdCaches(Long dictId);
+
+    /**
+     * 清空字典对应的所有缓存
+     *
+     * @author fengshuonan
+     * @since 2025/1/10 18:17
+     */
+    void deleteDictIdCaches(SysDict sysDict);
+
 }

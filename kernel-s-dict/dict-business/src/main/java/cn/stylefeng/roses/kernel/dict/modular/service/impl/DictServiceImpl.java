@@ -181,7 +181,7 @@ public class DictServiceImpl extends ServiceImpl<DictMapper, SysDict> implements
         LambdaQueryWrapper<SysDict> wrapper = this.createWrapper(dictRequest);
 
         // 只查询有用字段
-        wrapper.select(SysDict::getDictName, SysDict::getDictCode, SysDict::getDictSort, SysDict::getDictId, SysDict::getDictParentId);
+        wrapper.select(SysDict::getDictId, SysDict::getDictTypeId, SysDict::getDictName, SysDict::getDictCode, SysDict::getDictSort, SysDict::getDictParentId);
 
         return this.list(wrapper);
     }
@@ -499,6 +499,59 @@ public class DictServiceImpl extends ServiceImpl<DictMapper, SysDict> implements
     }
 
     /**
+     * 删除字典id对应的缓存，目前有3种缓存
+     * <p>
+     * 第一种：key是字典id
+     * 第二种：key是字典类型id + 字典编码
+     * 第三种：key是字典类型编码 + 字典编码
+     *
+     * @author fengshuonan
+     * @since 2025/1/10 18:02
+     */
+    @Override
+    public void deleteDictIdCaches(Long dictId) {
+        if (dictId == null) {
+            return;
+        }
+
+        // 获取字典id的详情
+        SysDict sysDict = this.getById(dictId);
+        if (sysDict == null) {
+            return;
+        }
+        this.deleteDictIdCaches(sysDict);
+    }
+
+    /**
+     * 删除字典id对应的缓存，目前有3种缓存
+     * <p>
+     * 第一种：key是字典id
+     * 第二种：key是字典类型id + 字典编码
+     * 第三种：key是字典类型编码 + 字典编码
+     *
+     * @author fengshuonan
+     * @since 2025/1/10 18:02
+     */
+    @Override
+    public void deleteDictIdCaches(SysDict sysDict) {
+        if (sysDict == null) {
+            return;
+        }
+
+        // 删除字典id为key的缓存
+        this.dictInfoCache.remove(String.valueOf(sysDict.getDictId()));
+
+        // 删除字典类型id+字典编码为缓存key的缓存
+        this.dictNameMixedCache.remove(sysDict.getDictTypeId() + sysDict.getDictCode());
+
+        // 获取字典类型对应的字典编码
+        SysDictType sysDictType = dictTypeService.getById(sysDict.getDictTypeId());
+        if (sysDictType != null) {
+            this.dictNameMixedCache.remove(sysDictType.getDictTypeCode() + sysDict.getDictCode());
+        }
+    }
+
+    /**
      * 获取详细信息
      *
      * @author chenjinlong
@@ -610,57 +663,6 @@ public class DictServiceImpl extends ServiceImpl<DictMapper, SysDict> implements
                 // 组装pids
                 return parentDictInfo.getDictPids() + SymbolConstant.LEFT_SQUARE_BRACKETS + dictParentId + SymbolConstant.RIGHT_SQUARE_BRACKETS + SymbolConstant.COMMA;
             }
-        }
-    }
-
-    /**
-     * 删除字典id对应的缓存，目前有3种缓存
-     * <p>
-     * 第一种：key是字典id
-     * 第二种：key是字典类型id + 字典编码
-     * 第三种：key是字典类型编码 + 字典编码
-     *
-     * @author fengshuonan
-     * @since 2025/1/10 18:02
-     */
-    private void deleteDictIdCaches(Long dictId) {
-        if (dictId == null) {
-            return;
-        }
-
-        // 获取字典id的详情
-        SysDict sysDict = this.getById(dictId);
-        if (sysDict == null) {
-            return;
-        }
-        this.deleteDictIdCaches(sysDict);
-    }
-
-    /**
-     * 删除字典id对应的缓存，目前有3种缓存
-     * <p>
-     * 第一种：key是字典id
-     * 第二种：key是字典类型id + 字典编码
-     * 第三种：key是字典类型编码 + 字典编码
-     *
-     * @author fengshuonan
-     * @since 2025/1/10 18:02
-     */
-    private void deleteDictIdCaches(SysDict sysDict) {
-        if (sysDict == null) {
-            return;
-        }
-
-        // 删除字典id为key的缓存
-        this.dictInfoCache.remove(String.valueOf(sysDict.getDictId()));
-
-        // 删除字典类型id+字典编码为缓存key的缓存
-        this.dictNameMixedCache.remove(sysDict.getDictTypeId() + sysDict.getDictCode());
-
-        // 获取字典类型对应的字典编码
-        SysDictType sysDictType = dictTypeService.getById(sysDict.getDictTypeId());
-        if (sysDictType != null) {
-            this.dictNameMixedCache.remove(sysDictType.getDictTypeCode() + sysDict.getDictCode());
         }
     }
 

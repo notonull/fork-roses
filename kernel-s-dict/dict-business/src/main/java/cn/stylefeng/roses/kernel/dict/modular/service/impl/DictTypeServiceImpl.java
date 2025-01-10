@@ -30,8 +30,10 @@ import cn.stylefeng.roses.kernel.auth.api.context.LoginContext;
 import cn.stylefeng.roses.kernel.dict.api.enums.DictTypeClassEnum;
 import cn.stylefeng.roses.kernel.dict.api.exception.DictException;
 import cn.stylefeng.roses.kernel.dict.api.exception.enums.DictExceptionEnum;
+import cn.stylefeng.roses.kernel.dict.modular.entity.SysDict;
 import cn.stylefeng.roses.kernel.dict.modular.entity.SysDictType;
 import cn.stylefeng.roses.kernel.dict.modular.mapper.DictTypeMapper;
+import cn.stylefeng.roses.kernel.dict.modular.pojo.request.DictRequest;
 import cn.stylefeng.roses.kernel.dict.modular.pojo.request.DictTypeRequest;
 import cn.stylefeng.roses.kernel.dict.modular.service.DictService;
 import cn.stylefeng.roses.kernel.dict.modular.service.DictTypeService;
@@ -85,6 +87,9 @@ public class DictTypeServiceImpl extends ServiceImpl<DictTypeMapper, SysDictType
 
         // 删除字典类型下的所有字典
         dictService.removeByDictTypeId(dictTypeRequest.getDictTypeId());
+
+        // 删除字典相关缓存
+        this.deleteDictCaches(dictTypeRequest.getDictTypeId());
     }
 
     @Override
@@ -93,8 +98,13 @@ public class DictTypeServiceImpl extends ServiceImpl<DictTypeMapper, SysDictType
         // 如果是系统级字典，只允许管理员操作
         validateSystemTypeClassOperate(dictTypeRequest);
 
-        // 更新数据
+        // 获取旧的字典类型信息
         SysDictType sysDictType = this.querySysDictType(dictTypeRequest);
+
+        // 删除旧的字典类型的缓存
+        this.deleteDictCaches(dictTypeRequest.getDictTypeId());
+
+        // 修改属性
         BeanUtil.copyProperties(dictTypeRequest, sysDictType);
 
         // 字典类型编码不能修改
@@ -187,6 +197,28 @@ public class DictTypeServiceImpl extends ServiceImpl<DictTypeMapper, SysDictType
         }
 
         return queryWrapper;
+    }
+
+    /**
+     * 删除针对字典类型下的所有字典的缓存
+     *
+     * @author fengshuonan
+     * @since 2025/1/10 18:12
+     */
+    private void deleteDictCaches(Long dictTypeId) {
+        if (dictTypeId == null) {
+            return;
+        }
+
+        // 获取字典类型下的所有字典
+        DictRequest dictRequest = new DictRequest();
+        dictRequest.setDictTypeId(dictTypeId);
+        List<SysDict> list = dictService.findList(dictRequest);
+
+        // 删除掉这些字典的所有缓存
+        for (SysDict sysDict : list) {
+            this.dictService.deleteDictIdCaches(sysDict);
+        }
     }
 
 }
