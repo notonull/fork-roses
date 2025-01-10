@@ -22,9 +22,9 @@ public class DictFormatProcess extends BaseSimpleFieldFormatProcess {
 
     @Override
     public Object simpleItemFormat(Object businessId) {
-        Long orgId = Convert.toLong(businessId);
+        Long dictId = Convert.toLong(businessId);
         DictApi bean = SpringUtil.getBean(DictApi.class);
-        return bean.getDictNameByDictId(orgId);
+        return bean.getDictNameByDictId(dictId);
     }
 
 }
