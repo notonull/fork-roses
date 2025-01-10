@@ -18,4 +18,14 @@ public interface UserConstants {
      */
     String UPDATE_USER_ROLE_EVENT = "UPDATE_USER_ROLE_EVENT";
 
+    /**
+     * 用户姓名的缓存
+     */
+    String USER_NAME_CACHE_PREFIX = "SYS:USER_NAME:";
+
+    /**
+     * 更新用户姓名的事件（包含新增、修改、删除用户）
+     */
+    String UPDATE_USER_NAME_EVENT = "UPDATE_USER_NAME_EVENT";
+
 }

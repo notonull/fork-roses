@@ -20,6 +20,7 @@ import cn.stylefeng.roses.kernel.db.api.pojo.page.PageResult;
 import cn.stylefeng.roses.kernel.db.mp.tenant.holder.TenantIdHolder;
 import cn.stylefeng.roses.kernel.db.mp.tenant.holder.TenantSwitchHolder;
 import cn.stylefeng.roses.kernel.dsctn.api.context.DataSourceContext;
+import cn.stylefeng.roses.kernel.event.sdk.publish.BusinessEventPublisher;
 import cn.stylefeng.roses.kernel.file.api.FileInfoApi;
 import cn.stylefeng.roses.kernel.file.api.constants.FileConstants;
 import cn.stylefeng.roses.kernel.log.api.util.BusinessLogUtil;
@@ -51,12 +52,13 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 import java.util.stream.Collectors;
+
+import static cn.stylefeng.roses.kernel.sys.modular.user.constants.UserConstants.UPDATE_USER_NAME_EVENT;
 
 /**
  * 系统用户业务实现层
@@ -91,6 +93,9 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 
     @Resource
     private SysUserCertificateService sysUserCertificateService;
+
+    @Resource(name = "userNameCache")
+    private CacheOperatorApi<String> userNameCache;
 
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -206,6 +211,9 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 
         // 记录日志
         BusinessLogUtil.addContent("更新后用户信息如下：\n", sysUser);
+
+        // 发布修改的事件
+        BusinessEventPublisher.publishEvent(UPDATE_USER_NAME_EVENT, sysUser.getUserId());
     }
 
     @Override
@@ -472,15 +480,29 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     }
 
     @Override
-    @Cacheable(value = "users", key = "#userId", unless = "#result.length() == 0")
     public String getUserRealName(Long userId) {
+        if (userId == null) {
+            return "";
+        }
+
+        // 先从缓存获取
+        String userNameCached = userNameCache.get(userId.toString());
+        if (userNameCached != null) {
+            return userNameCached;
+        }
+
         LambdaQueryWrapper<SysUser> sysUserLambdaQueryWrapper = new LambdaQueryWrapper<>();
         sysUserLambdaQueryWrapper.select(SysUser::getRealName);
         sysUserLambdaQueryWrapper.eq(SysUser::getUserId, userId);
         SysUser sysUser = this.getOne(sysUserLambdaQueryWrapper);
         if (sysUser == null) {
+            // 查询结果记录到缓存
+            userNameCache.put(userId.toString(), "");
             return "";
         }
+
+        // 查询结果记录到缓存
+        userNameCache.put(userId.toString(), sysUser.getRealName());
         return sysUser.getRealName();
     }
 

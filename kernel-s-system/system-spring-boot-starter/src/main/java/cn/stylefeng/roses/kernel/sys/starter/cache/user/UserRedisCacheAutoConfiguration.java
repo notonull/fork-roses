@@ -26,6 +26,7 @@ package cn.stylefeng.roses.kernel.sys.starter.cache.user;
 
 import cn.stylefeng.roses.kernel.cache.api.CacheOperatorApi;
 import cn.stylefeng.roses.kernel.cache.redis.util.CreateRedisTemplateUtil;
+import cn.stylefeng.roses.kernel.sys.modular.user.cache.username.UserNameRedisCache;
 import cn.stylefeng.roses.kernel.sys.modular.user.cache.userrole.UserRoleRedisCache;
 import cn.stylefeng.roses.kernel.sys.modular.user.entity.SysUserRole;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
@@ -56,6 +57,18 @@ public class UserRedisCacheAutoConfiguration {
     public CacheOperatorApi<List<SysUserRole>> userRoleCache(RedisConnectionFactory redisConnectionFactory) {
         RedisTemplate<String, List<SysUserRole>> redisTemplate = CreateRedisTemplateUtil.createObject(redisConnectionFactory);
         return new UserRoleRedisCache(redisTemplate);
+    }
+
+    /**
+     * 用户名称缓存
+     *
+     * @author fengshuonan
+     * @since 2025/1/10 11:12
+     */
+    @Bean
+    public CacheOperatorApi<String> userNameCache(RedisConnectionFactory redisConnectionFactory) {
+        RedisTemplate<String, String> redisTemplate = CreateRedisTemplateUtil.createObject(redisConnectionFactory);
+        return new UserNameRedisCache(redisTemplate);
     }
 
 }

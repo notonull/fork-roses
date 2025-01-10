@@ -28,6 +28,7 @@ import cn.hutool.cache.CacheUtil;
 import cn.hutool.cache.impl.TimedCache;
 import cn.stylefeng.roses.kernel.cache.api.CacheOperatorApi;
 import cn.stylefeng.roses.kernel.sys.api.constants.SysConstants;
+import cn.stylefeng.roses.kernel.sys.modular.user.cache.username.UserNameMemoryCache;
 import cn.stylefeng.roses.kernel.sys.modular.user.cache.userrole.UserRoleMemoryCache;
 import cn.stylefeng.roses.kernel.sys.modular.user.entity.SysUserRole;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingClass;
@@ -57,6 +58,19 @@ public class UserMemoryCacheAutoConfiguration {
         // 1小时过期
         TimedCache<String, List<SysUserRole>> cache = CacheUtil.newTimedCache(1000 * SysConstants.DEFAULT_SYS_CACHE_TIMEOUT_SECONDS);
         return new UserRoleMemoryCache(cache);
+    }
+
+    /**
+     * 用户姓名缓存
+     *
+     * @author fengshuonan
+     * @since 2025/1/10 11:12
+     */
+    @Bean
+    public CacheOperatorApi<String> userNameCache() {
+        // 1小时过期
+        TimedCache<String, String> cache = CacheUtil.newTimedCache(1000 * SysConstants.DEFAULT_SYS_CACHE_TIMEOUT_SECONDS);
+        return new UserNameMemoryCache(cache);
     }
 
 }

@@ -7,6 +7,8 @@ import cn.stylefeng.roses.kernel.sys.api.SysUserServiceApi;
 
 /**
  * 用户姓名包装
+ * <p>
+ * 优先从缓存读取，再从数据库读取
  *
  * @author fengshuonan
  * @since 2023/6/16 22:26
