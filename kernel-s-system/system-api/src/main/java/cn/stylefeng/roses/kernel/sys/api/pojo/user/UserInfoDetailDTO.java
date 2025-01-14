@@ -71,6 +71,12 @@ public class UserInfoDetailDTO {
     private String account;
 
     /**
+     * 头像，存的为文件id
+     */
+    @ChineseDescription("头像，存的为文件id")
+    private Long avatar;
+
+    /**
      * 生日
      */
     @TableField("birthday")
@@ -118,6 +124,12 @@ public class UserInfoDetailDTO {
      */
     @ChineseDescription("用户的排序")
     private BigDecimal userSort;
+
+    /**
+     * 用户工号
+     */
+    @ChineseDescription("用户工号")
+    private String employeeNumber;
 
     /**
      * 对接外部主数据的用户id
