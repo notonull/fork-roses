@@ -354,7 +354,7 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
         sysRoleLambdaQueryWrapper.select(SysRole::getRoleName);
         SysRole sysRole = this.getOne(sysRoleLambdaQueryWrapper, false);
         if (sysRole != null) {
-            this.roleNameCache.put(roleId.toString(), sysRole.getRoleName());
+            this.roleNameCache.put(roleId.toString(), sysRole.getRoleName(), SysConstants.DEFAULT_SYS_CACHE_TIMEOUT_SECONDS);
             return sysRole.getRoleName();
         }
 

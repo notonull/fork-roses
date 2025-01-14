@@ -7,6 +7,8 @@ import cn.stylefeng.roses.kernel.sys.api.SysRoleServiceApi;
 
 /**
  * JSON响应对角色id的转化
+ * <p>
+ * 通过缓存加快角色名称获取
  *
  * @author fengshuonan
  * @since 2023/5/4 21:20
