@@ -256,10 +256,10 @@ public class DictServiceImpl extends ServiceImpl<DictMapper, SysDict> implements
 
         // 添加结果到缓存，然后再返回
         if (ObjectUtil.isEmpty(sysDict)) {
-            this.dictNameMixedCache.put(cacheKey, StrUtil.EMPTY);
+            this.dictNameMixedCache.put(cacheKey, StrUtil.EMPTY, DictConstants.DICT_DEFAULT_CACHE_TIMEOUT_SECONDS);
             return "";
         } else {
-            this.dictNameMixedCache.put(cacheKey, sysDict.getDictName());
+            this.dictNameMixedCache.put(cacheKey, sysDict.getDictName(), DictConstants.DICT_DEFAULT_CACHE_TIMEOUT_SECONDS);
             return sysDict.getDictName();
         }
     }
