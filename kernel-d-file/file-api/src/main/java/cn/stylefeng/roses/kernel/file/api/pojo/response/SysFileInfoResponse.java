@@ -127,6 +127,12 @@ public class SysFileInfoResponse {
     private String filePath;
 
     /**
+     * 文件的md5值
+     */
+    @ChineseDescription("文件的md5值")
+    private String fileMd5;
+
+    /**
      * 文件访问的路径，如果是私密文件，则返回带鉴权的url，如果不是私密文件，则返回公网能直接访问的url
      */
     @ChineseDescription("文件访问路径")
@@ -149,11 +155,5 @@ public class SysFileInfoResponse {
      */
     @ChineseDescription("上传时间")
     private Date uploadTime;
-
-    /**
-     * 文件的md5值
-     */
-    @ChineseDescription("文件的md5值")
-    private String fileMd5;
 
 }

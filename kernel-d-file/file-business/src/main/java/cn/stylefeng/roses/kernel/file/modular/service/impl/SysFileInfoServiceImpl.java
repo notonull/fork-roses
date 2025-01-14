@@ -464,7 +464,7 @@ public class SysFileInfoServiceImpl extends ServiceImpl<SysFileInfoMapper, SysFi
         wrapper.eq(SysFileInfo::getFileId, fileId);
         wrapper.select(SysFileInfo::getFileId, SysFileInfo::getFileCode, SysFileInfo::getFileVersion, SysFileInfo::getFileStatus, SysFileInfo::getFileSuffix, SysFileInfo::getFileSizeKb,
                 SysFileInfo::getFileSizeInfo, SysFileInfo::getSecretFlag, SysFileInfo::getFileObjectName, SysFileInfo::getFileLocation, SysFileInfo::getFileBucket, SysFileInfo::getFileOriginName,
-                SysFileInfo::getFilePath, SysFileInfo::getFileUrl, SysFileInfo::getFileMd5);
+                SysFileInfo::getFilePath, SysFileInfo::getFileMd5);
         SysFileInfo sysFileInfo = this.getOne(wrapper, false);
         if (sysFileInfo == null) {
             return null;
