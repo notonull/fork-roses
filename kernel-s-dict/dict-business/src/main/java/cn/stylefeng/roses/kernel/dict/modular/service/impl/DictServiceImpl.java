@@ -30,6 +30,7 @@ import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.stylefeng.roses.kernel.cache.api.CacheOperatorApi;
 import cn.stylefeng.roses.kernel.cache.api.constants.CacheConstants;
+import cn.stylefeng.roses.kernel.dict.api.constants.DictConstants;
 import cn.stylefeng.roses.kernel.dict.api.exception.DictException;
 import cn.stylefeng.roses.kernel.dict.api.exception.enums.DictExceptionEnum;
 import cn.stylefeng.roses.kernel.dict.api.pojo.DictDetail;
@@ -368,13 +369,13 @@ public class DictServiceImpl extends ServiceImpl<DictMapper, SysDict> implements
         if (sysDict == null) {
 
             // 加入结果到缓存
-            dictInfoCache.put(dictId.toString(), new DictDetail());
+            dictInfoCache.put(dictId.toString(), new DictDetail(), DictConstants.DICT_DEFAULT_CACHE_TIMEOUT_SECONDS);
             return new DictDetail();
         } else {
 
             // 加入结果到缓存中
             DictDetail dictDetailTemp = new DictDetail(sysDict.getDictId(), sysDict.getDictCode(), sysDict.getDictName(), sysDict.getDictSort());
-            dictInfoCache.put(dictId.toString(), dictDetailTemp);
+            dictInfoCache.put(dictId.toString(), dictDetailTemp, DictConstants.DICT_DEFAULT_CACHE_TIMEOUT_SECONDS);
 
             return dictDetailTemp;
         }
