@@ -82,4 +82,16 @@ public interface FileConstants {
      */
     String DEFAULT_AVATAR_FILE_OBJ_NAME = "defaultAvatar.png";
 
+    //-------------------------------缓存相关-------------------------------
+
+    /**
+     * 文件信息缓存的前缀
+     */
+    String FILE_INFO_CACHE_NAME_PREFIX = "FILE_INFO:";
+
+    /**
+     * 文件信息缓存的过期时间
+     */
+    Long FILE_CACHE_TIMEOUT_SECONDS = 3600L * 24 * 2;
+
 }

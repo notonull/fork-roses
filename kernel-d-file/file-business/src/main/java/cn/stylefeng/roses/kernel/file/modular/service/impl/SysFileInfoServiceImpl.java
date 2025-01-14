@@ -33,6 +33,7 @@ import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.crypto.digest.MD5;
 import cn.stylefeng.roses.kernel.auth.api.context.LoginContext;
+import cn.stylefeng.roses.kernel.cache.api.CacheOperatorApi;
 import cn.stylefeng.roses.kernel.db.api.factory.PageFactory;
 import cn.stylefeng.roses.kernel.db.api.factory.PageResultFactory;
 import cn.stylefeng.roses.kernel.db.api.pojo.entity.BaseEntity;
@@ -99,6 +100,9 @@ public class SysFileInfoServiceImpl extends ServiceImpl<SysFileInfoMapper, SysFi
 
     @Resource
     private SysFileStorageService sysFileStorageService;
+
+    @Resource(name = "fileInfoCache")
+    private CacheOperatorApi<SysFileInfoResponse> fileInfoCache;
 
     @Override
     public SysFileInfoResponse getFileInfoResult(Long fileId) {
