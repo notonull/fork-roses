@@ -114,7 +114,7 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
         this.baseDelete(totalOrgIdSet);
 
         // 发布删除机构的事件
-        BusinessEventPublisher.publishEvent(OrgConstants.DELETE_ORG_EVENT, null);
+        BusinessEventPublisher.publishEvent(OrgConstants.DELETE_ORG_EVENT, totalOrgIdSet);
 
         // 记录日志
         BusinessLogUtil.setLogTitle("删除机构，机构ID：" + hrOrganizationRequest.getOrgId());
@@ -138,7 +138,7 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
         this.baseDelete(orgIdList);
 
         // 发布删除机构的事件
-        BusinessEventPublisher.publishEvent(OrgConstants.DELETE_ORG_EVENT, null);
+        BusinessEventPublisher.publishEvent(OrgConstants.DELETE_ORG_EVENT, orgIdList);
 
         // 记录日志
         BusinessLogUtil.setLogTitle("批量删除机构");
@@ -160,8 +160,7 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
         this.updateById(hrOrganization);
 
         // 发布编辑机构事件
-        BusinessEventPublisher.publishEvent(OrgConstants.EDIT_ORG_EVENT, null);
-        BusinessEventPublisher.publishEvent(OrgConstants.UPDATE_ORG_INFO_EVENT, hrOrganization.getOrgId());
+        BusinessEventPublisher.publishEvent(OrgConstants.EDIT_ORG_EVENT, hrOrganization.getOrgId());
 
         // 记录日志
         BusinessLogUtil.addContent("更新后的机构信息为：\n", hrOrganization);
@@ -392,13 +391,13 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
         HrOrganization hrOrganization = this.getOne(hrOrganizationLambdaQueryWrapper, false);
 
         if (ObjectUtil.isEmpty(hrOrganization)) {
-            sysOrgInfoCache.put(String.valueOf(orgId), new HrOrganizationDTO());
+            sysOrgInfoCache.put(String.valueOf(orgId), new HrOrganizationDTO(), SysConstants.DEFAULT_SYS_CACHE_TIMEOUT_SECONDS);
             return new HrOrganizationDTO();
         }
 
         hrOrganizationDTO = new HrOrganizationDTO();
         BeanUtil.copyProperties(hrOrganization, hrOrganizationDTO);
-        sysOrgInfoCache.put(String.valueOf(orgId), hrOrganizationDTO);
+        sysOrgInfoCache.put(String.valueOf(orgId), hrOrganizationDTO, SysConstants.DEFAULT_SYS_CACHE_TIMEOUT_SECONDS);
 
         return hrOrganizationDTO;
     }

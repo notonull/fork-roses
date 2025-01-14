@@ -64,9 +64,4 @@ public interface OrgConstants {
      */
     String ORG_INFO_CACHE_PREFIX = "SYS:ORG:INFO:";
 
-    /**
-     * 更新组织机构详情的事件
-     */
-    String UPDATE_ORG_INFO_EVENT = "UPDATE_ORG_INFO_EVENT";
-
 }
