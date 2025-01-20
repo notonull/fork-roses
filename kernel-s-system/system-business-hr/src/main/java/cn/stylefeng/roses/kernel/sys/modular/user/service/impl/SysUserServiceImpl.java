@@ -115,6 +115,9 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         // 设置用户默认头像
         sysUser.setAvatar(FileConstants.DEFAULT_AVATAR_FILE_ID);
 
+        // 默认不隐藏
+        sysUser.setHiddenFlag(YesOrNotEnum.N.getCode());
+
         this.save(sysUser);
 
         // 记录一个密码修改记录
@@ -935,6 +938,9 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 
         // 数据权限范围控制
         UserDataScopeFactory.getUserDataScopeCondition(queryWrapper);
+
+        // 查询非隐藏的用户
+        queryWrapper.ne(SysUser::getHiddenFlag, YesOrNotEnum.Y.getCode());
 
         // 按用户排序字段排序
         queryWrapper.orderByAsc(SysUser::getUserSort);

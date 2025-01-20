@@ -188,6 +188,13 @@ public class SysUser extends BaseExpandFieldEntity implements GetSortKey {
     @ChineseDescription("租户id")
     private Long tenantId;
 
+    /**
+     * 是否隐藏：Y-隐藏，N-不隐藏，用在系统内置账号
+     */
+    @TableField(value = "hidden_flag")
+    @ChineseDescription("是否隐藏：Y-隐藏，N-不隐藏，用在系统内置账号")
+    private String hiddenFlag;
+
     //-------------------------------非实体字段-------------------------------
     //-------------------------------非实体字段-------------------------------
     //-------------------------------非实体字段-------------------------------
