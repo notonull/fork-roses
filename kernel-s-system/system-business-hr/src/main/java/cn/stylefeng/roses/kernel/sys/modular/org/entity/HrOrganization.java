@@ -120,6 +120,13 @@ public class HrOrganization extends BaseExpandFieldEntity implements AbstractTre
     private String masterOrgParentId;
 
     /**
+     * 组织机构层级编码，来自sys_hr_organization_level表
+     */
+    @TableField("level_code")
+    @ChineseDescription("组织机构层级编码，来自sys_hr_organization_level表")
+    private String levelCode;
+
+    /**
      * 租户id
      */
     @TableField(value = "tenant_id", fill = FieldFill.INSERT)
