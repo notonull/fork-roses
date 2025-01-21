@@ -155,7 +155,7 @@ public class SysLogServiceImpl extends ServiceImpl<SysLogMapper, SysLog> impleme
         String searchText = logManagerRequest.getSearchText();
         if (StrUtil.isNotEmpty(searchText)) {
             queryWrapper.nested(wrap -> {
-                queryWrapper.likeRight(SysLog::getRequestUrl, searchText).or().likeRight(SysLog::getLogContent, searchText);
+                wrap.like(SysLog::getRequestUrl, searchText).or().like(SysLog::getLogContent, searchText);
             });
         }
 
