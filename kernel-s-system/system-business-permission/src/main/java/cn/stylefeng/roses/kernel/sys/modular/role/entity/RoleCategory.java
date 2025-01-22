@@ -2,20 +2,24 @@ package cn.stylefeng.roses.kernel.sys.modular.role.entity;
 
 import cn.stylefeng.roses.kernel.db.api.pojo.entity.BaseEntity;
 import cn.stylefeng.roses.kernel.rule.annotation.ChineseDescription;
+import cn.stylefeng.roses.kernel.rule.tree.factory.base.AbstractTreeNode;
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+
+import java.math.BigDecimal;
+import java.util.List;
 
 /**
  * 角色分类实例类
  *
  * @author fengshuonan
- * @since 2025/01/22 17:40
+ * @since 2025/01/22 17:51
  */
 @TableName("sys_role_category")
 @Data
 @EqualsAndHashCode(callSuper = true)
-public class RoleCategory extends BaseEntity {
+public class RoleCategory extends BaseEntity implements AbstractTreeNode<RoleCategory> {
 
     /**
      * 主键id
@@ -53,6 +57,13 @@ public class RoleCategory extends BaseEntity {
     private Integer categoryType;
 
     /**
+     * 角色分类排序
+     */
+    @TableField("fld_sort")
+    @ChineseDescription("角色分类排序")
+    private BigDecimal fldSort;
+
+    /**
      * 删除标记：Y-已删除，N-未删除
      */
     @TableField(value = "del_flag", fill = FieldFill.INSERT)
@@ -67,4 +78,31 @@ public class RoleCategory extends BaseEntity {
     @ChineseDescription("租户号")
     private Long tenantId;
 
+    /**
+     * 角色类型子节点
+     */
+    @TableField(exist = false)
+    @ChineseDescription("角色类型子节点")
+    private List<RoleCategory> children;
+
+    @Override
+    public String getNodeId() {
+        if (id == null) {
+            return "";
+        }
+        return id.toString();
+    }
+
+    @Override
+    public String getNodeParentId() {
+        if (this.categoryParentId == null) {
+            return "";
+        }
+        return this.categoryParentId.toString();
+    }
+
+    @Override
+    public void setChildrenNodes(List<RoleCategory> childrenNodes) {
+        this.children = childrenNodes;
+    }
 }

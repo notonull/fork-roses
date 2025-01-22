@@ -7,13 +7,14 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
  * 角色分类封装类
  *
  * @author fengshuonan
- * @since 2025/01/22 17:40
+ * @since 2025/01/22 17:51
  */
 @EqualsAndHashCode(callSuper = true)
 @Data
@@ -50,9 +51,15 @@ public class RoleCategoryRequest extends BaseRequest {
     /**
      * 角色分类类型：15-业务角色，20-公司角色
      */
-    @NotNull(message = "角色分类类型：15-业务角色，20-公司角色不能为空", groups = {add.class, edit.class})
+    @NotNull(message = "角色分类类型：15-业务角色，20-公司角色不能为空", groups = {add.class, edit.class, list.class})
     @ChineseDescription("角色分类类型：15-业务角色，20-公司角色")
     private Integer categoryType;
+
+    /**
+     * 角色分类排序
+     */
+    @ChineseDescription("角色分类排序")
+    private BigDecimal fldSort;
 
     /**
      * 租户号
