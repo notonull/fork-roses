@@ -4,6 +4,7 @@ import cn.hutool.core.util.ObjectUtil;
 import cn.stylefeng.roses.kernel.sys.api.exception.SysException;
 import cn.stylefeng.roses.kernel.sys.api.exception.enums.OrgExceptionEnum;
 import cn.stylefeng.roses.kernel.sys.modular.org.entity.OrganizationLevel;
+import cn.stylefeng.roses.kernel.sys.modular.org.enums.OrganizationLevelExceptionEnum;
 import cn.stylefeng.roses.kernel.sys.modular.org.mapper.OrganizationLevelMapper;
 import cn.stylefeng.roses.kernel.sys.modular.org.pojo.request.OrganizationLevelRequest;
 import cn.stylefeng.roses.kernel.sys.modular.org.service.OrganizationLevelService;
@@ -60,6 +61,22 @@ public class OrganizationLevelServiceImpl extends ServiceImpl<OrganizationLevelM
             temp.setLevelColor(organizationLevel.getLevelColor());
             newList.add(temp);
         }
+
+        // 层级的编码、number、名称不能重复
+        for (int i = 0; i < newList.size(); i++) {
+            for (int j = i + 1; j < newList.size(); j++) {
+                if (newList.get(i).getLevelCode().equals(newList.get(j).getLevelCode())) {
+                    throw new SysException(OrganizationLevelExceptionEnum.CODE_CANT_REPEAT);
+                }
+                if (newList.get(i).getLevelNumber().equals(newList.get(j).getLevelNumber())) {
+                    throw new SysException(OrganizationLevelExceptionEnum.NUMBER_CANT_REPEAT);
+                }
+                if (newList.get(i).getLevelName().equals(newList.get(j).getLevelName())) {
+                    throw new SysException(OrganizationLevelExceptionEnum.NAME_CANT_REPEAT);
+                }
+            }
+        }
+
         this.saveBatch(newList);
     }
 
