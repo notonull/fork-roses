@@ -1,6 +1,5 @@
 package cn.stylefeng.roses.kernel.sys.modular.role.controller;
 
-import cn.stylefeng.roses.kernel.db.api.pojo.page.PageResult;
 import cn.stylefeng.roses.kernel.rule.pojo.request.BaseRequest;
 import cn.stylefeng.roses.kernel.rule.pojo.response.ResponseData;
 import cn.stylefeng.roses.kernel.rule.pojo.response.SuccessResponseData;
@@ -31,6 +30,17 @@ public class RoleCategoryController {
     private RoleCategoryService roleCategoryService;
 
     /**
+     * 获取角色分类树
+     *
+     * @author fengshuonan
+     * @since 2025/1/22 17:45
+     */
+    @GetResource(name = "获取角色分类树", path = "/roleCategory/treeList")
+    public ResponseData<List<RoleCategory>> treeList(@Validated(BaseRequest.list.class) RoleCategoryRequest roleCategoryRequest) {
+        return new SuccessResponseData<>(roleCategoryService.treeList(roleCategoryRequest));
+    }
+
+    /**
      * 添加角色分类
      *
      * @author fengshuonan
@@ -55,18 +65,6 @@ public class RoleCategoryController {
     }
 
     /**
-     * 批量删除角色分类
-     *
-     * @author fengshuonan
-     * @since 2025/01/22 17:40
-     */
-    @PostResource(name = "批量删除角色分类", path = "/roleCategory/batchDelete")
-    public ResponseData<?> batchDelete(@RequestBody @Validated(BaseRequest.batchDelete.class) RoleCategoryRequest roleCategoryRequest) {
-        roleCategoryService.batchDelete(roleCategoryRequest);
-        return new SuccessResponseData<>();
-    }
-
-    /**
      * 编辑角色分类
      *
      * @author fengshuonan
@@ -87,28 +85,6 @@ public class RoleCategoryController {
     @GetResource(name = "查看角色分类详情", path = "/roleCategory/detail")
     public ResponseData<RoleCategory> detail(@Validated(RoleCategoryRequest.detail.class) RoleCategoryRequest roleCategoryRequest) {
         return new SuccessResponseData<>(roleCategoryService.detail(roleCategoryRequest));
-    }
-
-    /**
-     * 获取角色分类列表
-     *
-     * @author fengshuonan
-     * @since 2025/01/22 17:40
-     */
-    @GetResource(name = "获取角色分类列表", path = "/roleCategory/list")
-    public ResponseData<List<RoleCategory>> list(RoleCategoryRequest roleCategoryRequest) {
-        return new SuccessResponseData<>(roleCategoryService.findList(roleCategoryRequest));
-    }
-
-    /**
-     * 获取角色分类列表（带分页）
-     *
-     * @author fengshuonan
-     * @since 2025/01/22 17:40
-     */
-    @GetResource(name = "获取角色分类列表（带分页）", path = "/roleCategory/page")
-    public ResponseData<PageResult<RoleCategory>> page(RoleCategoryRequest roleCategoryRequest) {
-        return new SuccessResponseData<>(roleCategoryService.findPage(roleCategoryRequest));
     }
 
 }
