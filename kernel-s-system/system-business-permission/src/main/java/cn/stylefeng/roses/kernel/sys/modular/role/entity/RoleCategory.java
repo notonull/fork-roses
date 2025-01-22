@@ -2,6 +2,7 @@ package cn.stylefeng.roses.kernel.sys.modular.role.entity;
 
 import cn.stylefeng.roses.kernel.db.api.pojo.entity.BaseEntity;
 import cn.stylefeng.roses.kernel.rule.annotation.ChineseDescription;
+import cn.stylefeng.roses.kernel.rule.pidset.callback.PidSettable;
 import cn.stylefeng.roses.kernel.rule.tree.factory.base.AbstractTreeNode;
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
@@ -19,7 +20,7 @@ import java.util.List;
 @TableName("sys_role_category")
 @Data
 @EqualsAndHashCode(callSuper = true)
-public class RoleCategory extends BaseEntity implements AbstractTreeNode<RoleCategory> {
+public class RoleCategory extends BaseEntity implements AbstractTreeNode<RoleCategory>, PidSettable {
 
     /**
      * 主键id
@@ -105,4 +106,25 @@ public class RoleCategory extends BaseEntity implements AbstractTreeNode<RoleCat
     public void setChildrenNodes(List<RoleCategory> childrenNodes) {
         this.children = childrenNodes;
     }
+
+    @Override
+    public Long getCurrentId() {
+        return id;
+    }
+
+    @Override
+    public Long getParentId() {
+        return categoryParentId;
+    }
+
+    @Override
+    public void setParentIdListString(String parentIdListString) {
+        this.categoryPids = parentIdListString;
+    }
+
+    @Override
+    public String getParentIdListString() {
+        return this.categoryPids;
+    }
+
 }

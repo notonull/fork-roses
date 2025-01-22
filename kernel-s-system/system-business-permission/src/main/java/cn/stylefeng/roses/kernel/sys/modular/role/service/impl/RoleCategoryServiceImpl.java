@@ -3,6 +3,9 @@ package cn.stylefeng.roses.kernel.sys.modular.role.service.impl;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.stylefeng.roses.kernel.rule.exception.base.ServiceException;
+import cn.stylefeng.roses.kernel.rule.pidset.CalcParentIdListUtil;
+import cn.stylefeng.roses.kernel.rule.pidset.callback.PidGetterService;
+import cn.stylefeng.roses.kernel.rule.pidset.pojo.ParentIdInfoPojo;
 import cn.stylefeng.roses.kernel.rule.tree.factory.DefaultTreeBuildFactory;
 import cn.stylefeng.roses.kernel.sys.modular.role.entity.RoleCategory;
 import cn.stylefeng.roses.kernel.sys.modular.role.enums.RoleCategoryExceptionEnum;
@@ -23,7 +26,7 @@ import java.util.List;
  * @since 2025/01/22 17:40
  */
 @Service
-public class RoleCategoryServiceImpl extends ServiceImpl<RoleCategoryMapper, RoleCategory> implements RoleCategoryService {
+public class RoleCategoryServiceImpl extends ServiceImpl<RoleCategoryMapper, RoleCategory> implements RoleCategoryService, PidGetterService {
 
     @Override
     public List<RoleCategory> treeList(RoleCategoryRequest roleCategoryRequest) {
@@ -41,6 +44,10 @@ public class RoleCategoryServiceImpl extends ServiceImpl<RoleCategoryMapper, Rol
     public void add(RoleCategoryRequest roleCategoryRequest) {
         RoleCategory roleCategory = new RoleCategory();
         BeanUtil.copyProperties(roleCategoryRequest, roleCategory);
+
+        // 设置pids
+        CalcParentIdListUtil.fillParentIds(roleCategory, this);
+
         this.save(roleCategory);
     }
 
@@ -96,6 +103,21 @@ public class RoleCategoryServiceImpl extends ServiceImpl<RoleCategoryMapper, Rol
         queryWrapper.orderByAsc(RoleCategory::getFldSort);
 
         return queryWrapper;
+    }
+
+    @Override
+    public ParentIdInfoPojo getPointNodePidInfo(Long itemId) {
+        if (ObjectUtil.isEmpty(itemId)) {
+            return null;
+        }
+        LambdaQueryWrapper<RoleCategory> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(RoleCategory::getId, itemId);
+        queryWrapper.select(RoleCategory::getId, RoleCategory::getCategoryPids);
+        RoleCategory roleCategory = this.getOne(queryWrapper, false);
+        if (roleCategory == null) {
+            return null;
+        }
+        return new ParentIdInfoPojo(roleCategory.getId(), roleCategory.getCategoryPids());
     }
 
 }

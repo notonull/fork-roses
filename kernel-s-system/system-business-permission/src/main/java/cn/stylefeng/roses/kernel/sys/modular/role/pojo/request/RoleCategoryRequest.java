@@ -8,7 +8,6 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.math.BigDecimal;
-import java.util.List;
 
 /**
  * 角色分类封装类
@@ -35,13 +34,6 @@ public class RoleCategoryRequest extends BaseRequest {
     private Long categoryParentId;
 
     /**
-     * 父级角色分类id集合
-     */
-    @NotBlank(message = "父级角色分类id集合不能为空", groups = {add.class, edit.class})
-    @ChineseDescription("父级角色分类id集合")
-    private String categoryPids;
-
-    /**
      * 角色分类名称
      */
     @NotBlank(message = "角色分类名称不能为空", groups = {add.class, edit.class})
@@ -60,18 +52,5 @@ public class RoleCategoryRequest extends BaseRequest {
      */
     @ChineseDescription("角色分类排序")
     private BigDecimal fldSort;
-
-    /**
-     * 租户号
-     */
-    @ChineseDescription("租户号")
-    private Long tenantId;
-
-    /**
-     * 批量删除用的id集合
-     */
-    @NotNull(message = "批量删除id集合不能为空", groups = batchDelete.class)
-    @ChineseDescription("批量删除用的id集合")
-    private List<Long> batchDeleteIdList;
 
 }
