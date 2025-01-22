@@ -165,6 +165,13 @@ public class HrOrganization extends BaseExpandFieldEntity implements AbstractTre
     @ChineseDescription("是否有子级：true-有子级，false-无子级")
     private Boolean haveSubOrgFlag = false;
 
+    /**
+     * 层级的详情
+     */
+    @TableField(exist = false)
+    @ChineseDescription("层级的详情")
+    private OrganizationLevel organizationLevel;
+
     @Override
     public String getNodeId() {
         if (this.orgId == null) {

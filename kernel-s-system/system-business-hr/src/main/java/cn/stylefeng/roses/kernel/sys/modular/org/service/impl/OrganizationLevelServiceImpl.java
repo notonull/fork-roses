@@ -28,6 +28,9 @@ public class OrganizationLevelServiceImpl extends ServiceImpl<OrganizationLevelM
     @Override
     public List<OrganizationLevel> findList(OrganizationLevelRequest organizationLevelRequest) {
         LambdaQueryWrapper<OrganizationLevel> wrapper = this.createWrapper(organizationLevelRequest);
+
+        wrapper.select(OrganizationLevel::getOrgLevelId, OrganizationLevel::getLevelCode, OrganizationLevel::getLevelNumber, OrganizationLevel::getLevelName, OrganizationLevel::getLevelColor);
+
         return this.list(wrapper);
     }
 

@@ -33,13 +33,16 @@ import cn.stylefeng.roses.kernel.sys.api.pojo.org.CompanyDeptDTO;
 import cn.stylefeng.roses.kernel.sys.api.pojo.org.HrOrganizationDTO;
 import cn.stylefeng.roses.kernel.sys.modular.org.constants.OrgConstants;
 import cn.stylefeng.roses.kernel.sys.modular.org.entity.HrOrganization;
+import cn.stylefeng.roses.kernel.sys.modular.org.entity.OrganizationLevel;
 import cn.stylefeng.roses.kernel.sys.modular.org.factory.OrganizationFactory;
 import cn.stylefeng.roses.kernel.sys.modular.org.mapper.HrOrganizationMapper;
 import cn.stylefeng.roses.kernel.sys.modular.org.pojo.request.CommonOrgTreeRequest;
 import cn.stylefeng.roses.kernel.sys.modular.org.pojo.request.HrOrganizationRequest;
+import cn.stylefeng.roses.kernel.sys.modular.org.pojo.request.OrganizationLevelRequest;
 import cn.stylefeng.roses.kernel.sys.modular.org.pojo.response.CommonOrgTreeResponse;
 import cn.stylefeng.roses.kernel.sys.modular.org.pojo.response.HomeCompanyInfo;
 import cn.stylefeng.roses.kernel.sys.modular.org.service.HrOrganizationService;
+import cn.stylefeng.roses.kernel.sys.modular.org.service.OrganizationLevelService;
 import cn.stylefeng.roses.kernel.sys.modular.position.service.HrPositionService;
 import cn.stylefeng.roses.kernel.sys.modular.user.entity.SysUserOrg;
 import cn.stylefeng.roses.kernel.sys.modular.user.service.SysUserOrgService;
@@ -82,6 +85,9 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
 
     @Resource(name = "sysOrgInfoCache")
     private CacheOperatorApi<HrOrganizationDTO> sysOrgInfoCache;
+
+    @Resource
+    private OrganizationLevelService organizationLevelService;
 
     @Override
     public void add(HrOrganizationRequest hrOrganizationRequest) {
@@ -202,10 +208,18 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
 
         // 只查询需要的字段
         wrapper.select(HrOrganization::getOrgId, HrOrganization::getOrgName, HrOrganization::getOrgCode, HrOrganization::getStatusFlag,
-                HrOrganization::getOrgType, HrOrganization::getOrgSort, BaseEntity::getCreateTime);
+                HrOrganization::getOrgType, HrOrganization::getOrgSort, BaseEntity::getCreateTime, HrOrganization::getLevelCode);
 
-        Page<HrOrganization> sysRolePage = this.page(PageFactory.defaultPage(), wrapper);
-        return PageResultFactory.createPageResult(sysRolePage);
+        Page<HrOrganization> hrOrganizationPage = this.page(PageFactory.defaultPage(), wrapper);
+        List<HrOrganization> records = hrOrganizationPage.getRecords();
+
+        // 填充组织机构层级的详情
+        List<OrganizationLevel> list = organizationLevelService.findList(new OrganizationLevelRequest());
+        for (HrOrganization record : records) {
+            record.setOrganizationLevel(list.stream().filter(item -> item.getLevelCode().equals(record.getLevelCode())).findFirst().orElse(null));
+        }
+
+        return PageResultFactory.createPageResult(hrOrganizationPage);
     }
 
     @Override
