@@ -97,7 +97,11 @@ public class RoleCategoryServiceImpl extends ServiceImpl<RoleCategoryMapper, Rol
 
     @Override
     public RoleCategory detail(RoleCategoryRequest roleCategoryRequest) {
-        return this.queryRoleCategory(roleCategoryRequest);
+        LambdaQueryWrapper<RoleCategory> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(RoleCategory::getId, roleCategoryRequest.getId());
+        queryWrapper.select(RoleCategory::getId, RoleCategory::getCategoryParentId, RoleCategory::getCategoryPids, RoleCategory::getCategoryType, RoleCategory::getRoleCategoryName,
+                RoleCategory::getFldSort);
+        return this.getOne(queryWrapper, false);
     }
 
     /**
