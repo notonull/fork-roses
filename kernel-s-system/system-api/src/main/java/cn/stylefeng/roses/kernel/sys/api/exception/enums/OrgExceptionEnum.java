@@ -26,7 +26,12 @@ public enum OrgExceptionEnum implements AbstractExceptionEnum {
     /**
      * 用户没有该组织机构的权限，无法切换组织机构
      */
-    UPDATE_LOGIN_USER_ORG_ERROR(RuleConstants.USER_OPERATION_ERROR_TYPE_CODE + "10003", "用户没有该组织机构的权限，无法切换组织机构");
+    UPDATE_LOGIN_USER_ORG_ERROR(RuleConstants.USER_OPERATION_ERROR_TYPE_CODE + "10003", "用户没有该组织机构的权限，无法切换组织机构"),
+
+    /**
+     * 机构层级参数为空，参数为：{}
+     */
+    ORG_LEVEL_EMPTY(RuleConstants.USER_OPERATION_ERROR_TYPE_CODE + "10004", "机构层级参数为空，参数为：{}");
 
     /**
      * 错误编码
