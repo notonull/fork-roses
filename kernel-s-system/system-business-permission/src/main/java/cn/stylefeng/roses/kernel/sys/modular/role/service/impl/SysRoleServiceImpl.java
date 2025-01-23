@@ -170,6 +170,7 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
         // 如果是编辑角色，改为了基础类型，则需要将公司id清空
         if (RoleTypeEnum.SYSTEM_ROLE.getCode().equals(sysRoleRequest.getRoleType())) {
             sysRole.setRoleCompanyId(null);
+            sysRole.setRoleCategoryId(null);
         }
 
         this.updateById(sysRole);
