@@ -78,6 +78,13 @@ public class SysRole extends BaseExpandFieldEntity {
     private Integer roleType;
 
     /**
+     * 所属的角色分类id，如果是业务角色和公司角色可以加上所属分类
+     */
+    @TableField("role_category_id")
+    @ChineseDescription("所属的角色分类id，如果是业务角色和公司角色可以加上所属分类")
+    private Long roleCategoryId;
+
+    /**
      * 角色所属公司id，当角色类型为20时传此值
      */
     @TableField(value = "role_company_id", updateStrategy = FieldStrategy.IGNORED, insertStrategy = FieldStrategy.IGNORED)
