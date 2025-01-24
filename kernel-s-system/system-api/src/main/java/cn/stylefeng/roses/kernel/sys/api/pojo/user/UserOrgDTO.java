@@ -43,6 +43,12 @@ public class UserOrgDTO {
     private Long userId;
 
     /**
+     * 用户组织机构id
+     */
+    @ChineseDescription("用户组织机构id")
+    private Long orgId;
+
+    /**
      * 用户所属公司id
      */
     @ChineseDescription("用户所属公司id")
