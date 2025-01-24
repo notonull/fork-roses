@@ -48,6 +48,12 @@ public class RoleCategoryRequest extends BaseRequest {
     private Integer categoryType;
 
     /**
+     * 所属公司id，当类型为20-公司角色时使用
+     */
+    @ChineseDescription("所属公司id，当类型为20-公司角色时使用")
+    private Long companyId;
+
+    /**
      * 角色分类排序
      */
     @ChineseDescription("角色分类排序")
