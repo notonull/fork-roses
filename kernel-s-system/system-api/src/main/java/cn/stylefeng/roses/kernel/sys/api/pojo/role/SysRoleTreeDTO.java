@@ -75,7 +75,7 @@ public class SysRoleTreeDTO implements AbstractTreeNode<SysRoleTreeDTO> {
      * 用在用户绑定角色上，选中的则是绑定的
      */
     @ChineseDescription("是否选中")
-    private Boolean checkedFlag;
+    private Boolean checkedFlag = false;
 
     /**
      * 子节点
