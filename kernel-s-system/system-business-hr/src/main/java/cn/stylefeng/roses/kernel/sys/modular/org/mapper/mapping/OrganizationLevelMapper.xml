@@ -3,7 +3,7 @@
 <mapper namespace="cn.stylefeng.roses.kernel.sys.modular.org.mapper.OrganizationLevelMapper">
 
     <!-- 通用查询映射结果 -->
-    <resultMap id="BaseResultMap" type="cn.stylefeng.roses.kernel.sys.modular.org.entity.OrganizationLevel">
+    <resultMap id="BaseResultMap" type="cn.stylefeng.roses.kernel.sys.api.entity.OrganizationLevel">
 		<id column="org_level_id" property="orgLevelId" />
 		<result column="level_number" property="levelNumber" />
 		<result column="level_name" property="levelName" />

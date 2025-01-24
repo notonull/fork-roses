@@ -1,12 +1,12 @@
 package cn.stylefeng.roses.kernel.sys.modular.org.service.impl;
 
 import cn.hutool.core.util.ObjectUtil;
+import cn.stylefeng.roses.kernel.sys.api.entity.OrganizationLevel;
 import cn.stylefeng.roses.kernel.sys.api.exception.SysException;
 import cn.stylefeng.roses.kernel.sys.api.exception.enums.OrgExceptionEnum;
-import cn.stylefeng.roses.kernel.sys.modular.org.entity.OrganizationLevel;
+import cn.stylefeng.roses.kernel.sys.api.pojo.org.OrganizationLevelRequest;
 import cn.stylefeng.roses.kernel.sys.modular.org.enums.OrganizationLevelExceptionEnum;
 import cn.stylefeng.roses.kernel.sys.modular.org.mapper.OrganizationLevelMapper;
-import cn.stylefeng.roses.kernel.sys.modular.org.pojo.request.OrganizationLevelRequest;
 import cn.stylefeng.roses.kernel.sys.modular.org.service.OrganizationLevelService;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;

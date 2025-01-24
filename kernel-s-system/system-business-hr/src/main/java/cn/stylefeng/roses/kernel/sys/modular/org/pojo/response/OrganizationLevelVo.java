@@ -1,6 +1,6 @@
 package cn.stylefeng.roses.kernel.sys.modular.org.pojo.response;
 
-import cn.stylefeng.roses.kernel.sys.modular.org.entity.OrganizationLevel;
+import cn.stylefeng.roses.kernel.sys.api.entity.OrganizationLevel;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 

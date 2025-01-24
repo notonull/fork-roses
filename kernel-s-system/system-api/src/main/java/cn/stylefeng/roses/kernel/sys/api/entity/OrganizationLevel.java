@@ -1,4 +1,4 @@
-package cn.stylefeng.roses.kernel.sys.modular.org.entity;
+package cn.stylefeng.roses.kernel.sys.api.entity;
 
 import cn.stylefeng.roses.kernel.db.api.pojo.entity.BaseEntity;
 import cn.stylefeng.roses.kernel.rule.annotation.ChineseDescription;

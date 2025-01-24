@@ -24,6 +24,9 @@
  */
 package cn.stylefeng.roses.kernel.rule.enums.permission;
 
+import cn.hutool.core.convert.Convert;
+import cn.hutool.core.util.ObjectUtil;
+import cn.stylefeng.roses.kernel.rule.base.ReadableEnum;
 import cn.stylefeng.roses.kernel.rule.exception.base.ServiceException;
 import cn.stylefeng.roses.kernel.rule.exception.enums.DataScopeExceptionEnum;
 import lombok.Getter;
@@ -35,7 +38,7 @@ import lombok.Getter;
  * @since 2020/11/5 15:22
  */
 @Getter
-public enum DataScopeTypeEnum {
+public enum DataScopeTypeEnum implements ReadableEnum<DataScopeTypeEnum> {
 
     /**
      * 仅本人数据
@@ -105,4 +108,26 @@ public enum DataScopeTypeEnum {
         throw new ServiceException(DataScopeExceptionEnum.DATA_SCOPE_ERROR);
     }
 
+    @Override
+    public Object getKey() {
+        return code;
+    }
+
+    @Override
+    public Object getName() {
+        return message;
+    }
+
+    @Override
+    public DataScopeTypeEnum parseToEnum(String originValue) {
+        if (ObjectUtil.isEmpty(originValue)) {
+            return null;
+        }
+        for (DataScopeTypeEnum value : DataScopeTypeEnum.values()) {
+            if (value.code.equals(Convert.toInt(originValue))) {
+                return value;
+            }
+        }
+        return null;
+    }
 }

@@ -1,7 +1,7 @@
 package cn.stylefeng.roses.kernel.sys.modular.org.mapper;
 
-import cn.stylefeng.roses.kernel.sys.modular.org.entity.OrganizationLevel;
-import cn.stylefeng.roses.kernel.sys.modular.org.pojo.request.OrganizationLevelRequest;
+import cn.stylefeng.roses.kernel.sys.api.entity.OrganizationLevel;
+import cn.stylefeng.roses.kernel.sys.api.pojo.org.OrganizationLevelRequest;
 import cn.stylefeng.roses.kernel.sys.modular.org.pojo.response.OrganizationLevelVo;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;

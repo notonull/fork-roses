@@ -10,7 +10,10 @@ import cn.stylefeng.roses.kernel.db.api.pojo.page.PageResult;
 import cn.stylefeng.roses.kernel.log.api.util.BusinessLogUtil;
 import cn.stylefeng.roses.kernel.rule.enums.permission.DataScopeTypeEnum;
 import cn.stylefeng.roses.kernel.rule.exception.base.ServiceException;
+import cn.stylefeng.roses.kernel.sys.api.OrgLevelServiceApi;
 import cn.stylefeng.roses.kernel.sys.api.callback.RemoveRoleCallbackApi;
+import cn.stylefeng.roses.kernel.sys.api.entity.OrganizationLevel;
+import cn.stylefeng.roses.kernel.sys.api.pojo.org.OrganizationLevelRequest;
 import cn.stylefeng.roses.kernel.sys.api.pojo.role.response.RoleBindDataScopeResponse;
 import cn.stylefeng.roses.kernel.sys.modular.role.entity.SysRoleDataScope;
 import cn.stylefeng.roses.kernel.sys.modular.role.enums.exception.SysRoleDataScopeExceptionEnum;
@@ -39,11 +42,13 @@ import java.util.stream.Collectors;
  * @date 2023/06/10 21:29
  */
 @Service
-public class SysRoleDataScopeServiceImpl extends ServiceImpl<SysRoleDataScopeMapper, SysRoleDataScope> implements SysRoleDataScopeService,
-        RemoveRoleCallbackApi {
+public class SysRoleDataScopeServiceImpl extends ServiceImpl<SysRoleDataScopeMapper, SysRoleDataScope> implements SysRoleDataScopeService, RemoveRoleCallbackApi {
 
     @Resource
     private SysRoleService sysRoleService;
+
+    @Resource
+    private OrgLevelServiceApi orgLevelServiceApi;
 
     @Override
     public void add(SysRoleDataScopeRequest sysRoleDataScopeRequest) {
@@ -74,6 +79,27 @@ public class SysRoleDataScopeServiceImpl extends ServiceImpl<SysRoleDataScopeMap
     public PageResult<SysRoleDataScope> findPage(SysRoleDataScopeRequest sysRoleDataScopeRequest) {
         LambdaQueryWrapper<SysRoleDataScope> wrapper = createWrapper(sysRoleDataScopeRequest);
         Page<SysRoleDataScope> sysRolePage = this.page(PageFactory.defaultPage(), wrapper);
+
+        List<SysRoleDataScope> records = sysRolePage.getRecords();
+        if (ObjectUtil.isEmpty(records)) {
+            return PageResultFactory.createPageResult(sysRolePage);
+        }
+
+        // 组织机构层级编码，转化为层级的名称
+        boolean haveOrgLevelType = false;
+        for (SysRoleDataScope record : records) {
+            if (DataScopeTypeEnum.DEFINE_ORG_LEVEL_WITH_CHILD.getCode().equals(record.getDataScopeType())) {
+                haveOrgLevelType = true;
+                break;
+            }
+        }
+        if (haveOrgLevelType) {
+            List<OrganizationLevel> list = orgLevelServiceApi.findList(new OrganizationLevelRequest());
+            for (SysRoleDataScope record : records) {
+                record.setOrganizationLevel(list.stream().filter(item -> item.getLevelCode().equals(record.getOrgLevelCode())).findFirst().orElse(null));
+            }
+        }
+
         return PageResultFactory.createPageResult(sysRolePage);
     }
 
@@ -190,8 +216,10 @@ public class SysRoleDataScopeServiceImpl extends ServiceImpl<SysRoleDataScopeMap
         LambdaQueryWrapper<SysRoleDataScope> queryWrapper = new LambdaQueryWrapper<>();
 
         // 根据角色id进行查询
-        Long roleId = sysRoleDataScopeRequest.getRoleId();
-        queryWrapper.eq(ObjectUtil.isNotNull(roleId), SysRoleDataScope::getRoleId, roleId);
+        queryWrapper.eq(SysRoleDataScope::getRoleId, sysRoleDataScopeRequest.getRoleId());
+
+        // 按类型排序
+        queryWrapper.orderByAsc(SysRoleDataScope::getDataScopeType);
 
         return queryWrapper;
     }

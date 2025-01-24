@@ -1,8 +1,8 @@
-package cn.stylefeng.roses.kernel.sys.modular.org.pojo.request;
+package cn.stylefeng.roses.kernel.sys.api.pojo.org;
 
 import cn.stylefeng.roses.kernel.rule.annotation.ChineseDescription;
 import cn.stylefeng.roses.kernel.rule.pojo.request.BaseRequest;
-import cn.stylefeng.roses.kernel.sys.modular.org.entity.OrganizationLevel;
+import cn.stylefeng.roses.kernel.sys.api.entity.OrganizationLevel;
 import jakarta.validation.constraints.NotEmpty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;

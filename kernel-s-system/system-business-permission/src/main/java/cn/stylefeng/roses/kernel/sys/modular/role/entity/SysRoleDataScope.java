@@ -2,6 +2,11 @@ package cn.stylefeng.roses.kernel.sys.modular.role.entity;
 
 import cn.stylefeng.roses.kernel.db.api.pojo.entity.BaseEntity;
 import cn.stylefeng.roses.kernel.rule.annotation.ChineseDescription;
+import cn.stylefeng.roses.kernel.rule.annotation.EnumFieldFormat;
+import cn.stylefeng.roses.kernel.rule.annotation.SimpleFieldFormat;
+import cn.stylefeng.roses.kernel.rule.enums.permission.DataScopeTypeEnum;
+import cn.stylefeng.roses.kernel.sys.api.entity.OrganizationLevel;
+import cn.stylefeng.roses.kernel.sys.api.format.OrgNameFormatProcess;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -44,7 +49,8 @@ public class SysRoleDataScope extends BaseEntity {
      */
     @TableField("data_scope_type")
     @ChineseDescription("数据范围类型：10-仅本人数据，20-本部门数据，30-本部门及以下数据，31-本公司及以下数据，32-指定机构层级及以下，40-指定机构集合数据，41-指定机构及以下，50-全部数据")
-    private Integer data_scope_type;
+    @EnumFieldFormat(processEnum = DataScopeTypeEnum.class)
+    private Integer dataScopeType;
 
     /**
      * 层级的编码，用在类型为32-指定层级及以下，情况时使用
@@ -58,6 +64,7 @@ public class SysRoleDataScope extends BaseEntity {
      */
     @TableField(value = "define_org_list", typeHandler = JacksonTypeHandler.class)
     @ChineseDescription("指定机构集合列表，用在类型为40-指定机构集合数据，情况时使用")
+    @SimpleFieldFormat(processClass = OrgNameFormatProcess.class)
     private List<String> defineOrgList;
 
     /**
@@ -65,7 +72,17 @@ public class SysRoleDataScope extends BaseEntity {
      */
     @TableField("define_org_id")
     @ChineseDescription("指定机构的id，用在类型为41-指定机构及以下，情况时使用")
+    @SimpleFieldFormat(processClass = OrgNameFormatProcess.class)
     private Long defineOrgId;
+
+    //-------------------------------非实体字段-------------------------------
+
+    /**
+     * 层级的详情
+     */
+    @TableField(exist = false)
+    @ChineseDescription("层级的详情")
+    private OrganizationLevel organizationLevel;
 
     //-------------------------------移除掉的字段-------------------------------
 
