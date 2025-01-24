@@ -71,6 +71,8 @@ public class SysRoleDataScope extends BaseEntity {
 
     /**
      * 机构id
+     * <p>
+     * 角色的数据范围改为多条记录，不再绑定单独的机构id
      */
     @TableField(exist = false)
     @ChineseDescription("机构id")

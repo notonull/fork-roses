@@ -51,9 +51,12 @@ public class SysRole extends BaseExpandFieldEntity {
 
     /**
      * 数据范围类型：10-仅本人数据，20-本部门数据，30-本部门及以下数据，31-本公司及以下数据，40-指定部门数据，50-全部数据
+     * <p>
+     * 角色的数据范围不再是单选，改为多选，用sys_role_data_scope这个表存
      */
     @TableField("data_scope_type")
     @ChineseDescription("数据范围类型：10-仅本人数据，20-本部门数据，30-本部门及以下数据，31-本公司及以下数据，40-指定部门数据，50-全部数据")
+    @Deprecated
     private Integer dataScopeType;
 
     /**
