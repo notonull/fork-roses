@@ -6,8 +6,11 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+
+import java.util.List;
 
 /**
  * 角色数据范围实例类
@@ -15,7 +18,7 @@ import lombok.EqualsAndHashCode;
  * @author fengshuonan
  * @date 2023/06/10 21:29
  */
-@TableName("sys_role_data_scope")
+@TableName(value = "sys_role_data_scope", autoResultMap = true)
 @Data
 @EqualsAndHashCode(callSuper = true)
 public class SysRoleDataScope extends BaseEntity {
@@ -35,10 +38,43 @@ public class SysRoleDataScope extends BaseEntity {
     private Long roleId;
 
     /**
+     * 数据范围类型：10-仅本人数据，20-本部门数据，30-本部门及以下数据，31-本公司及以下数据，32-指定机构层级及以下
+     * <p>
+     * 40-指定机构集合数据，41-指定机构及以下，50-全部数据
+     */
+    @TableField("data_scope_type")
+    @ChineseDescription("数据范围类型：10-仅本人数据，20-本部门数据，30-本部门及以下数据，31-本公司及以下数据，32-指定机构层级及以下，40-指定机构集合数据，41-指定机构及以下，50-全部数据")
+    private Integer data_scope_type;
+
+    /**
+     * 层级的编码，用在类型为32-指定层级及以下，情况时使用
+     */
+    @TableField("org_level_code")
+    @ChineseDescription("层级的编码，用在类型为32-指定层级及以下，情况时使用")
+    private String orgLevelCode;
+
+    /**
+     * 指定机构集合列表，用在类型为40-指定机构集合数据，情况时使用
+     */
+    @TableField(value = "define_org_list", typeHandler = JacksonTypeHandler.class)
+    @ChineseDescription("指定机构集合列表，用在类型为40-指定机构集合数据，情况时使用")
+    private List<String> defineOrgList;
+
+    /**
+     * 指定机构的id，用在类型为41-指定机构及以下，情况时使用
+     */
+    @TableField("define_org_id")
+    @ChineseDescription("指定机构的id，用在类型为41-指定机构及以下，情况时使用")
+    private Long defineOrgId;
+
+    //-------------------------------移除掉的字段-------------------------------
+
+    /**
      * 机构id
      */
-    @TableField("organization_id")
+    @TableField(exist = false)
     @ChineseDescription("机构id")
+    @Deprecated
     private Long organizationId;
 
 }

@@ -58,9 +58,21 @@ public enum DataScopeTypeEnum {
     COMPANY_WITH_CHILD(31, "本公司及以下数据"),
 
     /**
-     * 指定部门数据
+     * 指定机构层级及以下
+     * <p>
+     * 基于当前人所属的部门所在的机构层级，以及以下的机构下的数据
      */
-    DEFINE(40, "指定部门数据"),
+    DEFINE_ORG_LEVEL_WITH_CHILD(32, "指定机构层级及以下"),
+
+    /**
+     * 指定机构集合数据
+     */
+    DEFINE(40, "指定机构集合数据"),
+
+    /**
+     * 指定机构及以下
+     */
+    DEFINE_ORG_WITH_CHILD(41, "指定机构及以下"),
 
     /**
      * 全部数据
