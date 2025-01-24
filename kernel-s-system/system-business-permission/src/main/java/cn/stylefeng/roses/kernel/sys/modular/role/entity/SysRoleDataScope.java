@@ -65,7 +65,7 @@ public class SysRoleDataScope extends BaseEntity {
     @TableField(value = "define_org_list", typeHandler = JacksonTypeHandler.class)
     @ChineseDescription("指定机构集合列表，用在类型为40-指定机构集合数据，情况时使用")
     @SimpleFieldFormat(processClass = OrgNameFormatProcess.class)
-    private List<String> defineOrgList;
+    private List<Long> defineOrgList;
 
     /**
      * 指定机构的id，用在类型为41-指定机构及以下，情况时使用
