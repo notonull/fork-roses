@@ -8,11 +8,15 @@ import cn.stylefeng.roses.kernel.rule.pidset.CalcParentIdListUtil;
 import cn.stylefeng.roses.kernel.rule.pidset.callback.PidGetterService;
 import cn.stylefeng.roses.kernel.rule.pidset.pojo.ParentIdInfoPojo;
 import cn.stylefeng.roses.kernel.rule.tree.factory.DefaultTreeBuildFactory;
+import cn.stylefeng.roses.kernel.sys.api.pojo.role.SysRoleTreeDTO;
 import cn.stylefeng.roses.kernel.sys.modular.role.entity.RoleCategory;
+import cn.stylefeng.roses.kernel.sys.modular.role.entity.SysRole;
 import cn.stylefeng.roses.kernel.sys.modular.role.enums.RoleCategoryExceptionEnum;
+import cn.stylefeng.roses.kernel.sys.modular.role.factory.RoleTreeFactory;
 import cn.stylefeng.roses.kernel.sys.modular.role.mapper.RoleCategoryMapper;
 import cn.stylefeng.roses.kernel.sys.modular.role.pojo.request.RoleCategoryRequest;
 import cn.stylefeng.roses.kernel.sys.modular.role.service.RoleCategoryService;
+import cn.stylefeng.roses.kernel.sys.modular.role.service.SysRoleService;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -35,6 +39,9 @@ public class RoleCategoryServiceImpl extends ServiceImpl<RoleCategoryMapper, Rol
 
     @Resource
     private DbOperatorApi dbOperatorApi;
+
+    @Resource
+    private SysRoleService sysRoleService;
 
     @Override
     public List<RoleCategory> treeList(RoleCategoryRequest roleCategoryRequest) {
@@ -102,6 +109,29 @@ public class RoleCategoryServiceImpl extends ServiceImpl<RoleCategoryMapper, Rol
         queryWrapper.select(RoleCategory::getId, RoleCategory::getCategoryParentId, RoleCategory::getCategoryPids, RoleCategory::getCategoryType, RoleCategory::getRoleCategoryName,
                 RoleCategory::getFldSort);
         return this.getOne(queryWrapper, false);
+    }
+
+    @Override
+    public List<SysRoleTreeDTO> roleCategoryAndRoleTreeList(Integer roleType, Long companyId) {
+
+        // 根据业务类型或者公司类型，获取所有的角色分类列表
+        LambdaQueryWrapper<RoleCategory> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(RoleCategory::getCategoryType, roleType);
+        if (ObjectUtil.isNotEmpty(companyId)) {
+            queryWrapper.eq(RoleCategory::getCompanyId, companyId);
+        }
+        List<RoleCategory> roleCategoryList = this.list(queryWrapper);
+
+        // 根据业务类型，获取所有的角色列表
+        LambdaQueryWrapper<SysRole> roleQueryWrapper = new LambdaQueryWrapper<>();
+        roleQueryWrapper.eq(SysRole::getRoleType, roleType);
+        if (ObjectUtil.isNotEmpty(companyId)) {
+            roleQueryWrapper.eq(SysRole::getRoleCompanyId, companyId);
+        }
+        List<SysRole> sysRoleList = this.sysRoleService.list(roleQueryWrapper);
+
+        // 将角色类型和角色树组成一颗完整的树
+        return RoleTreeFactory.createRoleTree(roleCategoryList, sysRoleList);
     }
 
     /**

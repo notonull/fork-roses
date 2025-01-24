@@ -1,5 +1,6 @@
 package cn.stylefeng.roses.kernel.sys.modular.role.service;
 
+import cn.stylefeng.roses.kernel.sys.api.pojo.role.SysRoleTreeDTO;
 import cn.stylefeng.roses.kernel.sys.modular.role.entity.RoleCategory;
 import cn.stylefeng.roses.kernel.sys.modular.role.pojo.request.RoleCategoryRequest;
 import com.baomidou.mybatisplus.extension.service.IService;
@@ -59,5 +60,13 @@ public interface RoleCategoryService extends IService<RoleCategory> {
      * @since 2025/01/22 17:40
      */
     RoleCategory detail(RoleCategoryRequest roleCategoryRequest);
+
+    /**
+     * 获取角色分类和角色组成的树结构
+     *
+     * @author fengshuonan
+     * @since 2025/1/24 11:10
+     */
+    List<SysRoleTreeDTO> roleCategoryAndRoleTreeList(Integer roleType, Long companyId);
 
 }
