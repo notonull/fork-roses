@@ -19,21 +19,19 @@ public class SysRoleDataScopeRequest extends BaseRequest {
     /**
      * 主键
      */
-    @NotNull(message = "主键不能为空", groups = {edit.class, delete.class})
     @ChineseDescription("主键")
     private Long roleDataScopeId;
 
     /**
      * 角色id
      */
-    @NotNull(message = "角色id不能为空", groups = {add.class, edit.class})
+    @NotNull(message = "角色id不能为空", groups = {page.class})
     @ChineseDescription("角色id")
     private Long roleId;
 
     /**
      * 机构id
      */
-    @NotNull(message = "机构id不能为空", groups = {add.class, edit.class})
     @ChineseDescription("机构id")
     private Long organizationId;
 
