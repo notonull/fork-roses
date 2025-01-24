@@ -20,17 +20,17 @@ import cn.stylefeng.roses.kernel.sys.api.constants.SysConstants;
 import cn.stylefeng.roses.kernel.sys.api.entity.SysMenuOptions;
 import cn.stylefeng.roses.kernel.sys.api.enums.role.RoleTypeEnum;
 import cn.stylefeng.roses.kernel.sys.api.pojo.role.SysRoleDTO;
+import cn.stylefeng.roses.kernel.sys.api.pojo.role.SysRoleTreeDTO;
 import cn.stylefeng.roses.kernel.sys.modular.menu.entity.SysMenu;
 import cn.stylefeng.roses.kernel.sys.modular.menu.service.SysMenuOptionsService;
 import cn.stylefeng.roses.kernel.sys.modular.menu.service.SysMenuService;
+import cn.stylefeng.roses.kernel.sys.modular.role.entity.RoleCategory;
 import cn.stylefeng.roses.kernel.sys.modular.role.entity.SysRole;
 import cn.stylefeng.roses.kernel.sys.modular.role.enums.exception.SysRoleExceptionEnum;
+import cn.stylefeng.roses.kernel.sys.modular.role.factory.RoleTreeFactory;
 import cn.stylefeng.roses.kernel.sys.modular.role.mapper.SysRoleMapper;
 import cn.stylefeng.roses.kernel.sys.modular.role.pojo.request.SysRoleRequest;
-import cn.stylefeng.roses.kernel.sys.modular.role.service.SysRoleLimitService;
-import cn.stylefeng.roses.kernel.sys.modular.role.service.SysRoleMenuOptionsService;
-import cn.stylefeng.roses.kernel.sys.modular.role.service.SysRoleMenuService;
-import cn.stylefeng.roses.kernel.sys.modular.role.service.SysRoleService;
+import cn.stylefeng.roses.kernel.sys.modular.role.service.*;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -70,6 +70,9 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
 
     @Resource(name = "roleNameCache")
     private CacheOperatorApi<String> roleNameCache;
+
+    @Resource
+    private RoleCategoryService roleCategoryService;
 
     @Override
     public void add(SysRoleRequest sysRoleRequest) {
@@ -424,6 +427,29 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
         } else {
             return BeanUtil.copyToList(sysRoleList, SysRoleDTO.class, CopyOptions.create().ignoreError());
         }
+    }
+
+    @Override
+    public List<SysRoleTreeDTO> roleCategoryAndRoleTreeList(Integer roleType, Long companyId) {
+
+        // 根据业务类型或者公司类型，获取所有的角色分类列表
+        LambdaQueryWrapper<RoleCategory> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(RoleCategory::getCategoryType, roleType);
+        if (ObjectUtil.isNotEmpty(companyId)) {
+            queryWrapper.eq(RoleCategory::getCompanyId, companyId);
+        }
+        List<RoleCategory> roleCategoryList = this.roleCategoryService.list(queryWrapper);
+
+        // 根据业务类型，获取所有的角色列表
+        LambdaQueryWrapper<SysRole> roleQueryWrapper = new LambdaQueryWrapper<>();
+        roleQueryWrapper.eq(SysRole::getRoleType, roleType);
+        if (ObjectUtil.isNotEmpty(companyId)) {
+            roleQueryWrapper.eq(SysRole::getRoleCompanyId, companyId);
+        }
+        List<SysRole> sysRoleList = this.list(roleQueryWrapper);
+
+        // 将角色类型和角色树组成一颗完整的树
+        return RoleTreeFactory.createRoleTree(roleCategoryList, sysRoleList);
     }
 
     /**

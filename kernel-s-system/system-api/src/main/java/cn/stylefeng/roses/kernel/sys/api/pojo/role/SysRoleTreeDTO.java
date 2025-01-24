@@ -70,6 +70,14 @@ public class SysRoleTreeDTO implements AbstractTreeNode<SysRoleTreeDTO> {
     private Integer roleType;
 
     /**
+     * 是否选中
+     * <p>
+     * 用在用户绑定角色上，选中的则是绑定的
+     */
+    @ChineseDescription("是否选中")
+    private Boolean checkedFlag;
+
+    /**
      * 子节点
      */
     @ChineseDescription("子节点")
