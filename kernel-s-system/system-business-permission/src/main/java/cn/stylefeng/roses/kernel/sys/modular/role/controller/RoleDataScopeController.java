@@ -6,12 +6,14 @@ import cn.stylefeng.roses.kernel.rule.pojo.response.ResponseData;
 import cn.stylefeng.roses.kernel.rule.pojo.response.SuccessResponseData;
 import cn.stylefeng.roses.kernel.scanner.api.annotation.ApiResource;
 import cn.stylefeng.roses.kernel.scanner.api.annotation.GetResource;
+import cn.stylefeng.roses.kernel.scanner.api.annotation.PostResource;
 import cn.stylefeng.roses.kernel.sys.api.constants.PermissionCodeConstants;
 import cn.stylefeng.roses.kernel.sys.modular.role.entity.SysRoleDataScope;
 import cn.stylefeng.roses.kernel.sys.modular.role.pojo.request.SysRoleDataScopeRequest;
 import cn.stylefeng.roses.kernel.sys.modular.role.service.SysRoleDataScopeService;
 import jakarta.annotation.Resource;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -39,6 +41,32 @@ public class RoleDataScopeController {
             @Validated(BaseRequest.page.class) SysRoleDataScopeRequest roleDataScopeRequest) {
         PageResult<SysRoleDataScope> pageList = sysRoleDataScopeService.findPage(roleDataScopeRequest);
         return new SuccessResponseData<>(pageList);
+    }
+
+    /**
+     * 新增一个角色的数据权限
+     *
+     * @author fengshuonan
+     * @since 2025/1/24 22:34
+     */
+    @PostResource(name = "新增一个角色的数据权限", path = "/roleDataScope/addRoleDataScope", requiredPermission = true,
+            requirePermissionCode = PermissionCodeConstants.CHANGE_ROLE_DATA_SCOPE)
+    public ResponseData<?> addRoleDataScope(@RequestBody @Validated(BaseRequest.add.class) SysRoleDataScopeRequest roleDataScopeRequest) {
+        sysRoleDataScopeService.add(roleDataScopeRequest);
+        return new SuccessResponseData<>();
+    }
+
+    /**
+     * 修改角色的数据权限
+     *
+     * @author fengshuonan
+     * @since 2025/1/24 22:49
+     */
+    @PostResource(name = "修改角色的数据权限", path = "/roleDataScope/editRoleDataScope", requiredPermission = true,
+            requirePermissionCode = PermissionCodeConstants.CHANGE_ROLE_DATA_SCOPE)
+    public ResponseData<?> editRoleDataScope(@RequestBody @Validated(BaseRequest.edit.class) SysRoleDataScopeRequest roleDataScopeRequest) {
+        sysRoleDataScopeService.edit(roleDataScopeRequest);
+        return new SuccessResponseData<>();
     }
 
 }

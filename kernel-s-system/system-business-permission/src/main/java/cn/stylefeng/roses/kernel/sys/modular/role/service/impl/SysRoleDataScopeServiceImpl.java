@@ -13,6 +13,7 @@ import cn.stylefeng.roses.kernel.rule.exception.base.ServiceException;
 import cn.stylefeng.roses.kernel.sys.api.OrgLevelServiceApi;
 import cn.stylefeng.roses.kernel.sys.api.callback.RemoveRoleCallbackApi;
 import cn.stylefeng.roses.kernel.sys.api.entity.OrganizationLevel;
+import cn.stylefeng.roses.kernel.sys.api.exception.SysException;
 import cn.stylefeng.roses.kernel.sys.api.pojo.org.OrganizationLevelRequest;
 import cn.stylefeng.roses.kernel.sys.api.pojo.role.response.RoleBindDataScopeResponse;
 import cn.stylefeng.roses.kernel.sys.modular.role.entity.SysRoleDataScope;
@@ -52,6 +53,10 @@ public class SysRoleDataScopeServiceImpl extends ServiceImpl<SysRoleDataScopeMap
 
     @Override
     public void add(SysRoleDataScopeRequest sysRoleDataScopeRequest) {
+
+        // 先校验参数
+        this.validateRoleDataScopeRequest(sysRoleDataScopeRequest);
+
         SysRoleDataScope sysRoleDataScope = new SysRoleDataScope();
         BeanUtil.copyProperties(sysRoleDataScopeRequest, sysRoleDataScope);
         this.save(sysRoleDataScope);
@@ -65,8 +70,17 @@ public class SysRoleDataScopeServiceImpl extends ServiceImpl<SysRoleDataScopeMap
 
     @Override
     public void edit(SysRoleDataScopeRequest sysRoleDataScopeRequest) {
+
+        // 先校验参数
+        this.validateRoleDataScopeRequest(sysRoleDataScopeRequest);
+
+        // 进行赋值
         SysRoleDataScope sysRoleDataScope = this.querySysRoleDataScope(sysRoleDataScopeRequest);
-        BeanUtil.copyProperties(sysRoleDataScopeRequest, sysRoleDataScope);
+        sysRoleDataScope.setDataScopeType(sysRoleDataScopeRequest.getDataScopeType());
+        sysRoleDataScope.setOrgLevelCode(sysRoleDataScopeRequest.getOrgLevelCode());
+        sysRoleDataScope.setDefineOrgList(sysRoleDataScopeRequest.getDefineOrgList());
+        sysRoleDataScope.setDefineOrgId(sysRoleDataScopeRequest.getDefineOrgId());
+
         this.updateById(sysRoleDataScope);
     }
 
@@ -222,6 +236,36 @@ public class SysRoleDataScopeServiceImpl extends ServiceImpl<SysRoleDataScopeMap
         queryWrapper.orderByAsc(SysRoleDataScope::getDataScopeType);
 
         return queryWrapper;
+    }
+
+    /**
+     * 校验数据范围请求的参数，一般用在新增和修改的时候
+     *
+     * @author fengshuonan
+     * @since 2025/1/24 22:42
+     */
+    private void validateRoleDataScopeRequest(SysRoleDataScopeRequest sysRoleDataScopeRequest) {
+
+        // 如果是新增的是指定层级，则判断层级参数
+        if (DataScopeTypeEnum.DEFINE_ORG_LEVEL_WITH_CHILD.getCode().equals(sysRoleDataScopeRequest.getDataScopeType())) {
+            if (ObjectUtil.isEmpty(sysRoleDataScopeRequest.getOrgLevelCode())) {
+                throw new SysException(SysRoleDataScopeExceptionEnum.PARAM_IS_EMPTY, "组织机构层级编码orgLevelCode");
+            }
+        }
+
+        // 如果是新增的是指定机构，则判断机构参数
+        else if (DataScopeTypeEnum.DEFINE.getCode().equals(sysRoleDataScopeRequest.getDataScopeType())) {
+            if (ObjectUtil.isEmpty(sysRoleDataScopeRequest.getDefineOrgList())) {
+                throw new SysException(SysRoleDataScopeExceptionEnum.PARAM_IS_EMPTY, "机构集合列表defineOrgList");
+            }
+        }
+
+        // 如果是新增的是指定机构及以下
+        else if (DataScopeTypeEnum.DEFINE_ORG_WITH_CHILD.getCode().equals(sysRoleDataScopeRequest.getDataScopeType())) {
+            if (ObjectUtil.isEmpty(sysRoleDataScopeRequest.getDefineOrgId())) {
+                throw new SysException(SysRoleDataScopeExceptionEnum.PARAM_IS_EMPTY, "指定机构defineOrgId");
+            }
+        }
     }
 
 }
