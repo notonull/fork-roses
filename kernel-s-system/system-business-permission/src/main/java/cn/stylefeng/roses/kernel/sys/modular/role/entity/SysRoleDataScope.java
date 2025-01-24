@@ -7,10 +7,8 @@ import cn.stylefeng.roses.kernel.rule.annotation.SimpleFieldFormat;
 import cn.stylefeng.roses.kernel.rule.enums.permission.DataScopeTypeEnum;
 import cn.stylefeng.roses.kernel.sys.api.entity.OrganizationLevel;
 import cn.stylefeng.roses.kernel.sys.api.format.OrgNameFormatProcess;
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
+import cn.stylefeng.roses.kernel.sys.api.format.UserNameFormatProcess;
+import com.baomidou.mybatisplus.annotation.*;
 import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -74,6 +72,13 @@ public class SysRoleDataScope extends BaseEntity {
     @ChineseDescription("指定机构的id，用在类型为41-指定机构及以下，情况时使用")
     @SimpleFieldFormat(processClass = OrgNameFormatProcess.class)
     private Long defineOrgId;
+
+    /**
+     * 创建人
+     */
+    @TableField(value = "create_user", fill = FieldFill.INSERT)
+    @SimpleFieldFormat(processClass = UserNameFormatProcess.class)
+    private Long createUser;
 
     //-------------------------------非实体字段-------------------------------
 
