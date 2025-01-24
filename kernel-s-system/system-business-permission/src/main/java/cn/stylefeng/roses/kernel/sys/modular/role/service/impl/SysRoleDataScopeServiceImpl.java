@@ -251,6 +251,19 @@ public class SysRoleDataScopeServiceImpl extends ServiceImpl<SysRoleDataScopeMap
             if (ObjectUtil.isEmpty(sysRoleDataScopeRequest.getOrgLevelCode())) {
                 throw new SysException(SysRoleDataScopeExceptionEnum.PARAM_IS_EMPTY, "组织机构层级编码orgLevelCode");
             }
+
+            // 校验机构编码是否真实存在
+            boolean levelCodeOk = false;
+            List<OrganizationLevel> list = orgLevelServiceApi.findList(new OrganizationLevelRequest());
+            for (OrganizationLevel organizationLevel : list) {
+                if (organizationLevel.getLevelCode().equals(sysRoleDataScopeRequest.getOrgLevelCode())) {
+                    levelCodeOk = true;
+                    break;
+                }
+            }
+            if (!levelCodeOk) {
+                throw new SysException(SysRoleDataScopeExceptionEnum.LEVEL_CODE_IS_ERROR);
+            }
         }
 
         // 如果是新增的是指定机构，则判断机构参数
