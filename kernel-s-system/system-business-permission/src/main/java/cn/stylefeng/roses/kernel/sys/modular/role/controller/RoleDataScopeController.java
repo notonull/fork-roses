@@ -82,4 +82,17 @@ public class RoleDataScopeController {
         return new SuccessResponseData<>();
     }
 
+    /**
+     * 查询角色数据权限详情
+     *
+     * @author fengshuonan
+     * @since 2025/1/24 22:59
+     */
+    @GetResource(name = "查看详情", path = "/roleDataScope/getDetail", requiredPermission = true,
+            requirePermissionCode = PermissionCodeConstants.CHANGE_ROLE_DATA_SCOPE)
+    public ResponseData<SysRoleDataScope> getDetail(@Validated(BaseRequest.detail.class) SysRoleDataScopeRequest roleDataScopeRequest) {
+        SysRoleDataScope detail = sysRoleDataScopeService.detail(roleDataScopeRequest);
+        return new SuccessResponseData<>(detail);
+    }
+
 }
