@@ -22,4 +22,12 @@ public interface SysRoleAssignV2Service {
      */
     List<SysRoleTreeDTO> getCompanyBusinessRoleTree(Long userId, Long orgId);
 
+    /**
+     * 获取用户指定机构下的公司角色树（包含角色分类和角色）
+     *
+     * @author fengshuonan
+     * @since 2025/1/24 15:45
+     */
+    List<SysRoleTreeDTO> getCompanyRoleTree(Long userId, Long orgId);
+
 }

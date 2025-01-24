@@ -58,9 +58,21 @@ public class NewRoleAssignController {
      * @author fengshuonan
      * @since 2025/1/24 14:33
      */
-    @GetResource(name = "获取用户指定公司下的业务角色树", path = "/sysRoleAssign/v2/getCompanyBusinessRoleTree")
+    @GetResource(name = "获取用户指定机构下的业务角色树", path = "/sysRoleAssign/v2/getCompanyBusinessRoleTree")
     public ResponseData<List<SysRoleTreeDTO>> getCompanyBusinessRoleTree(@RequestParam("userId") Long userId, @RequestParam("orgId") Long orgId) {
         List<SysRoleTreeDTO> list = sysRoleAssignV2Service.getCompanyBusinessRoleTree(userId, orgId);
+        return new SuccessResponseData<>(list);
+    }
+
+    /**
+     * 获取用户指定机构公司角色树
+     *
+     * @author fengshuonan
+     * @since 2025/1/24 15:40
+     */
+    @GetResource(name = "获取用户指定机构下的公司角色树", path = "/sysRoleAssign/v2/getCompanyRoleTree")
+    public ResponseData<List<SysRoleTreeDTO>> getCompanyRoleTree(@RequestParam("userId") Long userId, @RequestParam("orgId") Long orgId) {
+        List<SysRoleTreeDTO> list = sysRoleAssignV2Service.getCompanyRoleTree(userId, orgId);
         return new SuccessResponseData<>(list);
     }
 
