@@ -195,6 +195,13 @@ public class SysRoleDataScopeServiceImpl extends ServiceImpl<SysRoleDataScopeMap
     }
 
     @Override
+    public List<SysRoleDataScope> getRoleDataScopeList(List<Long> roleIdList) {
+        LambdaQueryWrapper<SysRoleDataScope> wrapper = new LambdaQueryWrapper<>();
+        wrapper.in(SysRoleDataScope::getRoleId, roleIdList);
+        return this.list(wrapper);
+    }
+
+    @Override
     public void validateHaveRoleBind(Set<Long> beRemovedRoleIdList) {
         // none
     }

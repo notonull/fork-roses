@@ -88,4 +88,12 @@ public interface SysRoleDataScopeService extends IService<SysRoleDataScope> {
      */
     Set<Long> getRoleBindOrgIdList(List<Long> roleIdList);
 
+    /**
+     * 获取指定角色列表的数据范围列表
+     *
+     * @author fengshuonan
+     * @since 2025/1/25 21:22
+     */
+    List<SysRoleDataScope> getRoleDataScopeList(List<Long> roleIdList);
+
 }

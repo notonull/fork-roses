@@ -1,10 +1,9 @@
 package cn.stylefeng.roses.kernel.db.mp.datascope.config;
 
 import cn.stylefeng.roses.kernel.db.mp.datascope.ProjectDataScopeHandler;
-import cn.stylefeng.roses.kernel.rule.enums.permission.DataScopeTypeEnum;
 import lombok.Data;
 
-import java.util.List;
+import java.util.Set;
 
 /**
  * 数据范围权限配置
@@ -16,38 +15,34 @@ import java.util.List;
 public class DataScopeConfig {
 
     /**
-     * 用户的数据范围权限类型
+     * 是否是全部的数据范围
+     * <p>
+     * 不限制数据范围的查询
      */
-    private DataScopeTypeEnum dataScopeType;
+    private boolean totalDataScope = false;
 
     /**
-     * 限制的用户id
+     * 用户拥有权限的用户id
+     * <p>
+     * 一般为用户自己的id
      */
     private Long userId;
-
-    /**
-     * 用户所在部门id
-     */
-    private Long userDeptId;
-
-    /**
-     * 用户所在公司id
-     */
-    private Long userCompanyId;
-
-    /**
-     * 指定机构的ID列表，仅在数据范围类型为 DEFINE 时使用
-     */
-    private List<Long> specificOrgIds;
-
-    /**
-     * 限制组织机构范围的字段名称
-     */
-    private String orgIdFieldName = ProjectDataScopeHandler.DEFAULT_ORG_ID_FIELD_NAME;
 
     /**
      * 用来限制只查询自己数据的字段名称
      */
     private String userIdFieldName = ProjectDataScopeHandler.DEFAULT_USER_ID_FIELD_NAME;
+
+    /**
+     * 用户拥有权限的组织机构id集合
+     * <p>
+     * 通过角色权限表，计算出来的最终结果
+     */
+    private Set<Long> userOrgIdList;
+
+    /**
+     * 限制组织机构范围的字段名称
+     */
+    private String orgIdFieldName = ProjectDataScopeHandler.DEFAULT_ORG_ID_FIELD_NAME;
 
 }
