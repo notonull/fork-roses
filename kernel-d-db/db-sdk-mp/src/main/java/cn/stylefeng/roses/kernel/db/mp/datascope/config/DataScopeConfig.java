@@ -21,6 +21,13 @@ public class DataScopeConfig {
      */
     private boolean totalDataScope = false;
 
+    //-------------------------------针对限制的用户的数据范围进行校验-------------------------------
+
+    /**
+     * 是否对创建人进行校验
+     */
+    private boolean doCreateUserValidate = false;
+
     /**
      * 用户拥有权限的用户id
      * <p>
@@ -32,6 +39,13 @@ public class DataScopeConfig {
      * 用来限制只查询自己数据的字段名称
      */
     private String userIdFieldName = ProjectDataScopeHandler.DEFAULT_USER_ID_FIELD_NAME;
+
+    //-------------------------------针对限制的部门集合数据范围进行校验-------------------------------
+
+    /**
+     * 是否对机构的数据范围进行校验
+     */
+    private boolean doOrgScopeValidate = false;
 
     /**
      * 用户拥有权限的组织机构id集合
