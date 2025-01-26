@@ -82,4 +82,17 @@ public interface OrganizationServiceApi {
      */
     String getOrgTotalPathName(Long orgId);
 
+    /**
+     * 获取指定机构的指定层级的机构id，从下往上直到找到指定的机构层级
+     * <p>
+     * 如果找不到指定层级，返回为空
+     *
+     * @param orgId        指定机构id
+     * @param orgLevelCode 机构层级编码
+     * @return 指定层级的机构的id
+     * @author fengshuonan
+     * @since 2025/1/26 14:45
+     */
+    Long getParentOrgLevel(Long orgId, String orgLevelCode);
+
 }
