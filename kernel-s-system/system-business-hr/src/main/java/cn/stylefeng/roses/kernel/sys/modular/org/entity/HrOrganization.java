@@ -2,7 +2,7 @@ package cn.stylefeng.roses.kernel.sys.modular.org.entity;
 
 import cn.stylefeng.roses.kernel.db.api.pojo.entity.BaseExpandFieldEntity;
 import cn.stylefeng.roses.kernel.rule.annotation.ChineseDescription;
-import cn.stylefeng.roses.kernel.rule.tree.factory.base.AbstractTreeNode;
+import cn.stylefeng.roses.kernel.rule.tree.factory.base.AbstractSortedTreeNode;
 import cn.stylefeng.roses.kernel.sys.api.entity.OrganizationLevel;
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
@@ -20,7 +20,7 @@ import java.util.List;
 @TableName(value = "sys_hr_organization", autoResultMap = true)
 @Data
 @EqualsAndHashCode(callSuper = true)
-public class HrOrganization extends BaseExpandFieldEntity implements AbstractTreeNode<HrOrganization> {
+public class HrOrganization extends BaseExpandFieldEntity implements AbstractSortedTreeNode<HrOrganization> {
 
     /**
      * 主键
@@ -196,4 +196,8 @@ public class HrOrganization extends BaseExpandFieldEntity implements AbstractTre
         this.children = childrenNodes;
     }
 
+    @Override
+    public BigDecimal getSort() {
+        return this.orgSort;
+    }
 }
