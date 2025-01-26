@@ -25,9 +25,10 @@
 package cn.stylefeng.roses.kernel.sys.api.pojo.role;
 
 import cn.stylefeng.roses.kernel.rule.annotation.ChineseDescription;
-import cn.stylefeng.roses.kernel.rule.tree.factory.base.AbstractTreeNode;
+import cn.stylefeng.roses.kernel.rule.tree.factory.base.AbstractSortedTreeNode;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -37,7 +38,7 @@ import java.util.List;
  * @since 2025/1/24 11:16
  */
 @Data
-public class SysRoleTreeDTO implements AbstractTreeNode<SysRoleTreeDTO> {
+public class SysRoleTreeDTO implements AbstractSortedTreeNode<SysRoleTreeDTO> {
 
     /**
      * 角色分类id或者角色id
@@ -104,4 +105,11 @@ public class SysRoleTreeDTO implements AbstractTreeNode<SysRoleTreeDTO> {
         this.children = childrenNodes;
     }
 
+    @Override
+    public BigDecimal getSort() {
+        if (nodeType == null) {
+            return new BigDecimal(0);
+        }
+        return new BigDecimal(nodeType);
+    }
 }

@@ -2,6 +2,7 @@ package cn.stylefeng.roses.kernel.sys.modular.role.factory;
 
 import cn.hutool.core.util.ObjectUtil;
 import cn.stylefeng.roses.kernel.rule.constants.TreeConstants;
+import cn.stylefeng.roses.kernel.rule.tree.factory.SortedTreeBuildFactory;
 import cn.stylefeng.roses.kernel.sys.api.pojo.role.SysRoleTreeDTO;
 import cn.stylefeng.roses.kernel.sys.modular.role.entity.RoleCategory;
 import cn.stylefeng.roses.kernel.sys.modular.role.entity.SysRole;
@@ -57,7 +58,7 @@ public class RoleTreeFactory {
             roleTreeList.add(roleTree);
         }
 
-        return roleTreeList;
+        return new SortedTreeBuildFactory<SysRoleTreeDTO>().doTreeBuild(roleTreeList);
     }
 
 }
