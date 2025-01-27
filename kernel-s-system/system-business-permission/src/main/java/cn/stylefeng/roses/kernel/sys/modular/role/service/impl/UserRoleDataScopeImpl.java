@@ -1,6 +1,7 @@
 package cn.stylefeng.roses.kernel.sys.modular.role.service.impl;
 
 import cn.hutool.core.collection.CollectionUtil;
+import cn.hutool.core.collection.ListUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.stylefeng.roses.kernel.auth.api.context.LoginContext;
 import cn.stylefeng.roses.kernel.auth.api.pojo.login.LoginUser;
@@ -73,6 +74,27 @@ public class UserRoleDataScopeImpl implements UserRoleDataScopeApi {
 
         // 通过这些角色的数据范围信息，构建出数据范围配置
         return parseSysRoleDataScope(roleDataScopeList, loginUser);
+    }
+
+    @Override
+    public DataScopeConfig getUserPointDataScopeConfig(DataScopeTypeEnum dataScopeTypeEnum) {
+
+        // 获取当前登录用户id
+        LoginUser loginUser = LoginContext.me().getLoginUserNullable();
+        if (loginUser == null) {
+            return nullDataScopeConfig();
+        }
+
+        // 只能进行非指定类型的数据范围的生成
+        if (dataScopeTypeEnum == null || dataScopeTypeEnum.equals(DataScopeTypeEnum.DEFINE_ORG_LEVEL_WITH_CHILD)
+                || dataScopeTypeEnum.equals(DataScopeTypeEnum.DEFINE)
+                || dataScopeTypeEnum.equals(DataScopeTypeEnum.DEFINE_ORG_WITH_CHILD)) {
+            return nullDataScopeConfig();
+        }
+
+        SysRoleDataScope sysRoleDataScope = new SysRoleDataScope();
+        sysRoleDataScope.setDataScopeType(dataScopeTypeEnum.getCode());
+        return parseSysRoleDataScope(ListUtil.of(sysRoleDataScope), loginUser);
     }
 
     /**
