@@ -140,6 +140,10 @@ public class RoleCategoryServiceImpl extends ServiceImpl<RoleCategoryMapper, Rol
         Integer categoryType = roleCategoryRequest.getCategoryType();
         queryWrapper.eq(ObjectUtil.isNotEmpty(categoryType), RoleCategory::getCategoryType, roleCategoryRequest.getCategoryType());
 
+        // 根据指定公司查询
+        Long companyId = roleCategoryRequest.getCompanyId();
+        queryWrapper.eq(ObjectUtil.isNotEmpty(companyId), RoleCategory::getCompanyId, roleCategoryRequest.getCompanyId());
+
         queryWrapper.orderByAsc(RoleCategory::getFldSort);
 
         return queryWrapper;
