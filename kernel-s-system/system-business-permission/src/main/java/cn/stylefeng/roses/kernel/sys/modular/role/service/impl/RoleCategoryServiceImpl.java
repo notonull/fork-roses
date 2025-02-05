@@ -39,6 +39,12 @@ public class RoleCategoryServiceImpl extends ServiceImpl<RoleCategoryMapper, Rol
     @Override
     public List<RoleCategory> treeList(RoleCategoryRequest roleCategoryRequest) {
         LambdaQueryWrapper<RoleCategory> wrapper = this.createWrapper(roleCategoryRequest);
+
+        // 设置忽略查询的当条记录id
+        if (roleCategoryRequest.getIgnoreCategoryId() != null) {
+            wrapper.ne(RoleCategory::getId, roleCategoryRequest.getIgnoreCategoryId());
+        }
+
         List<RoleCategory> list = this.list(wrapper);
         if (ObjectUtil.isEmpty(list)) {
             return new ArrayList<>();

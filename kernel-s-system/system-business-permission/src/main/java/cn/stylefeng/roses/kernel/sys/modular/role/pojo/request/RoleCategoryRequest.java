@@ -59,4 +59,10 @@ public class RoleCategoryRequest extends BaseRequest {
     @ChineseDescription("角色分类排序")
     private BigDecimal fldSort;
 
+    /**
+     * 用在树查询上，用来作为忽略当条记录的传参
+     */
+    @ChineseDescription("用在树查询上，用来作为忽略当条记录的传参")
+    private Long ignoreCategoryId;
+
 }
