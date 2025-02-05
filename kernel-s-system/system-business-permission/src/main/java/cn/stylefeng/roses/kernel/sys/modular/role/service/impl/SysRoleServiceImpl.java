@@ -486,6 +486,11 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
             queryWrapper.eq(SysRole::getRoleCategoryId, sysRoleRequest.getRoleCategoryId());
         }
 
+        // 根据公司id查询角色
+        if (ObjectUtil.isNotEmpty(sysRoleRequest.getRoleCompanyId())) {
+            queryWrapper.eq(SysRole::getRoleCompanyId, sysRoleRequest.getRoleCompanyId());
+        }
+
         // 排序字段
         queryWrapper.orderByAsc(SysRole::getRoleType);
         queryWrapper.orderByAsc(SysRole::getRoleSort);
