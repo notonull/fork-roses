@@ -98,7 +98,7 @@ public class RoleCategoryServiceImpl extends ServiceImpl<RoleCategoryMapper, Rol
             CalcParentIdListUtil.updateParentIdStringList("sys_role_category", "category_pids", oldCategory, newRoleCategory, this);
         }
 
-        this.updateById(oldCategory);
+        this.updateById(newRoleCategory);
     }
 
     @Override
