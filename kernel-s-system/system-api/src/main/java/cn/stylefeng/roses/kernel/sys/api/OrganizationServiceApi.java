@@ -95,4 +95,17 @@ public interface OrganizationServiceApi {
      */
     Long getParentOrgLevel(Long orgId, String orgLevelCode);
 
+    /**
+     * 获取指定机构的，指定层级编码的机构信息
+     * <p>
+     * 例如：获取北京公司/信息中心/技术部，获取技术部的一级机构信息（北京公司），二级机构信息（信息中心）
+     * <p>
+     *
+     * @param hrOrganizationDTO 指定的机构信息
+     * @param levelCode         指定的层级编码，对应的sys_hr_organization_level表的levelCode
+     * @author fengshuonan
+     * @since 2025/2/6 16:39
+     */
+    HrOrganizationDTO getParentOrgByDataScopeType(HrOrganizationDTO hrOrganizationDTO, String levelCode);
+
 }

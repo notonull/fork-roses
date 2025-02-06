@@ -482,6 +482,31 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
     }
 
     @Override
+    public HrOrganizationDTO getParentOrgByDataScopeType(HrOrganizationDTO hrOrganizationDTO, String levelCode) {
+        if (hrOrganizationDTO == null) {
+            return null;
+        }
+        // 查询父级单位
+        String orgPids = hrOrganizationDTO.getOrgPids();
+        if (StrUtil.isBlank(orgPids)) {
+            return null;
+        }
+        List<Long> parentIdList = ParentIdParseUtil.parseToPidList(orgPids);
+        LambdaQueryWrapper<HrOrganization> wrapper = new LambdaQueryWrapper<>();
+        wrapper.in(HrOrganization::getOrgId, parentIdList);
+        List<HrOrganization> list = this.list(wrapper);
+
+        // 遍历父级单位，找到指定参数层级对应的机构
+        for (HrOrganization hrOrganization : list) {
+            String orgLevelCode = hrOrganization.getLevelCode();
+            if (orgLevelCode.equals(levelCode)) {
+                return BeanUtil.copyProperties(hrOrganization, HrOrganizationDTO.class);
+            }
+        }
+        return null;
+    }
+
+    @Override
     public HomeCompanyInfo orgStatInfo() {
 
         // todo 加缓存
