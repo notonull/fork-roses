@@ -51,9 +51,12 @@ public class SysRole extends BaseExpandFieldEntity {
 
     /**
      * 数据范围类型：10-仅本人数据，20-本部门数据，30-本部门及以下数据，31-本公司及以下数据，40-指定部门数据，50-全部数据
+     * <p>
+     * 角色的数据范围不再是单选，改为多选，用sys_role_data_scope这个表存
      */
     @TableField("data_scope_type")
     @ChineseDescription("数据范围类型：10-仅本人数据，20-本部门数据，30-本部门及以下数据，31-本公司及以下数据，40-指定部门数据，50-全部数据")
+    @Deprecated
     private Integer dataScopeType;
 
     /**
@@ -78,9 +81,16 @@ public class SysRole extends BaseExpandFieldEntity {
     private Integer roleType;
 
     /**
+     * 所属的角色分类id，如果是业务角色和公司角色可以加上所属分类
+     */
+    @TableField(value = "role_category_id", updateStrategy = FieldStrategy.ALWAYS, insertStrategy = FieldStrategy.ALWAYS)
+    @ChineseDescription("所属的角色分类id，如果是业务角色和公司角色可以加上所属分类")
+    private Long roleCategoryId;
+
+    /**
      * 角色所属公司id，当角色类型为20时传此值
      */
-    @TableField(value = "role_company_id", updateStrategy = FieldStrategy.IGNORED, insertStrategy = FieldStrategy.IGNORED)
+    @TableField(value = "role_company_id", updateStrategy = FieldStrategy.ALWAYS, insertStrategy = FieldStrategy.ALWAYS)
     @ChineseDescription("角色所属公司id，当角色类型为20时传此值")
     @SimpleFieldFormat(processClass = OrgNameFormatProcess.class)
     private Long roleCompanyId;

@@ -57,4 +57,9 @@ public interface DictConstants {
      */
     String DELETE_DICT = "DELETE_DICT";
 
+    /**
+     * 字典默认缓存时间，单位秒
+     */
+    Long DICT_DEFAULT_CACHE_TIMEOUT_SECONDS = 7200L;
+
 }

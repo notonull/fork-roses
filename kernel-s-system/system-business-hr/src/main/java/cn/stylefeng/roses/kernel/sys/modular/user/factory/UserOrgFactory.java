@@ -31,6 +31,7 @@ public class UserOrgFactory {
 
         // 获取用户的组织机构id
         Long orgId = sysUserOrg.getOrgId();
+        result.setOrgId(orgId);
 
         // 获取用户的职位id
         Long positionId = sysUserOrg.getPositionId();

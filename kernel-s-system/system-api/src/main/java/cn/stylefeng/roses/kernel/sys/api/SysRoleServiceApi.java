@@ -25,6 +25,7 @@
 package cn.stylefeng.roses.kernel.sys.api;
 
 import cn.stylefeng.roses.kernel.sys.api.pojo.role.SysRoleDTO;
+import cn.stylefeng.roses.kernel.sys.api.pojo.role.SysRoleTreeDTO;
 
 import java.util.List;
 
@@ -79,5 +80,13 @@ public interface SysRoleServiceApi {
      * @since 2024/1/17 23:28
      */
     List<SysRoleDTO> getBusinessRoleAndCompanyRole(List<Long> companyIdList);
+
+    /**
+     * 获取角色分类和角色组成的树结构
+     *
+     * @author fengshuonan
+     * @since 2025/1/24 11:10
+     */
+    List<SysRoleTreeDTO> roleCategoryAndRoleTreeList(Integer roleType, Long companyId);
 
 }

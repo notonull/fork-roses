@@ -9,6 +9,8 @@ import java.util.HashMap;
 
 /**
  * 组织机构id格式化为获取机构的详情
+ * <p>
+ * 优先从缓存获取数据，进行名称的获取
  *
  * @author fengshuonan
  * @since 2023/7/17 15:36

@@ -1,7 +1,6 @@
 package cn.stylefeng.roses.kernel.sys.modular.org.pojo.request;
 
 import cn.stylefeng.roses.kernel.rule.annotation.ChineseDescription;
-import cn.stylefeng.roses.kernel.rule.constants.TreeConstants;
 import cn.stylefeng.roses.kernel.rule.pojo.request.BaseRequest;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -26,7 +25,7 @@ public class CommonOrgTreeRequest extends BaseRequest {
      * 不传此参数，则默认查询所有一级的结构
      */
     @ChineseDescription("父级id，一级节点父id是-1")
-    private Long orgParentId = TreeConstants.DEFAULT_PARENT_ID;
+    private Long orgParentId;
 
     /**
      * 定位组织机构状态的组织机构id集合

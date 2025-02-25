@@ -55,16 +55,6 @@ public interface SysRoleDataScopeService extends IService<SysRoleDataScope> {
     SysRoleDataScope detail(SysRoleDataScopeRequest sysRoleDataScopeRequest);
 
     /**
-     * 获取列表
-     *
-     * @param sysRoleDataScopeRequest 请求参数
-     * @return List<SysRoleDataScope>   返回结果
-     * @author fengshuonan
-     * @date 2023/06/10 21:29
-     */
-    List<SysRoleDataScope> findList(SysRoleDataScopeRequest sysRoleDataScopeRequest);
-
-    /**
      * 获取列表（带分页）
      *
      * @param sysRoleDataScopeRequest 请求参数
@@ -97,5 +87,13 @@ public interface SysRoleDataScopeService extends IService<SysRoleDataScope> {
      * @since 2023/7/18 23:37
      */
     Set<Long> getRoleBindOrgIdList(List<Long> roleIdList);
+
+    /**
+     * 获取指定角色列表的数据范围列表
+     *
+     * @author fengshuonan
+     * @since 2025/1/25 21:22
+     */
+    List<SysRoleDataScope> getRoleDataScopeList(List<Long> roleIdList);
 
 }

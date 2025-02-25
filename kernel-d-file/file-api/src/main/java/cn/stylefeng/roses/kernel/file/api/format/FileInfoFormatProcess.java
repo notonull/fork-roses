@@ -7,6 +7,8 @@ import cn.stylefeng.roses.kernel.rule.format.BaseSimpleFieldFormatProcess;
 
 /**
  * 针对文件id的包装处理，返回文件可以访问的地址和文件的名称
+ * <p>
+ * 通过缓存加速获取文件信息
  *
  * @author fengshuonan
  * @since 2023/11/13 17:49

@@ -110,6 +110,12 @@ public class HrOrganizationRequest extends BaseRequest {
     private String masterOrgId;
 
     /**
+     * 组织机构层级编码，来自sys_hr_organization_level表
+     */
+    @ChineseDescription("组织机构层级编码，来自sys_hr_organization_level表")
+    private String levelCode;
+
+    /**
      * 对接外部主数据的父级机构id
      */
     @ChineseDescription("对接外部主数据的父级机构id")

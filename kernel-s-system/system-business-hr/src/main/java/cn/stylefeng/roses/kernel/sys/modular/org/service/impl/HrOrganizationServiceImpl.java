@@ -1,6 +1,7 @@
 package cn.stylefeng.roses.kernel.sys.modular.org.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.convert.Convert;
 import cn.hutool.core.util.ArrayUtil;
 import cn.hutool.core.util.ObjectUtil;
@@ -14,6 +15,8 @@ import cn.stylefeng.roses.kernel.db.api.factory.PageResultFactory;
 import cn.stylefeng.roses.kernel.db.api.pojo.entity.BaseEntity;
 import cn.stylefeng.roses.kernel.db.api.pojo.page.PageResult;
 import cn.stylefeng.roses.kernel.db.mp.datascope.annotations.DataScope;
+import cn.stylefeng.roses.kernel.db.mp.datascope.config.DataScopeConfig;
+import cn.stylefeng.roses.kernel.db.mp.datascope.holder.DataScopeHolder;
 import cn.stylefeng.roses.kernel.dsctn.api.context.DataSourceContext;
 import cn.stylefeng.roses.kernel.event.sdk.publish.BusinessEventPublisher;
 import cn.stylefeng.roses.kernel.log.api.util.BusinessLogUtil;
@@ -21,17 +24,21 @@ import cn.stylefeng.roses.kernel.rule.constants.TreeConstants;
 import cn.stylefeng.roses.kernel.rule.enums.DbTypeEnum;
 import cn.stylefeng.roses.kernel.rule.enums.StatusEnum;
 import cn.stylefeng.roses.kernel.rule.exception.base.ServiceException;
+import cn.stylefeng.roses.kernel.rule.pidset.ParentIdParseUtil;
 import cn.stylefeng.roses.kernel.rule.pojo.dict.SimpleDict;
-import cn.stylefeng.roses.kernel.rule.tree.factory.DefaultTreeBuildFactory;
+import cn.stylefeng.roses.kernel.rule.tree.factory.SortedTreeBuildFactory;
 import cn.stylefeng.roses.kernel.sys.api.callback.RemoveOrgCallbackApi;
 import cn.stylefeng.roses.kernel.sys.api.constants.SysConstants;
+import cn.stylefeng.roses.kernel.sys.api.entity.OrganizationLevel;
 import cn.stylefeng.roses.kernel.sys.api.enums.org.DetectModeEnum;
 import cn.stylefeng.roses.kernel.sys.api.enums.org.OrgTypeEnum;
 import cn.stylefeng.roses.kernel.sys.api.exception.enums.OrgExceptionEnum;
 import cn.stylefeng.roses.kernel.sys.api.pojo.org.CompanyDeptDTO;
 import cn.stylefeng.roses.kernel.sys.api.pojo.org.HrOrganizationDTO;
+import cn.stylefeng.roses.kernel.sys.api.pojo.org.OrganizationLevelRequest;
 import cn.stylefeng.roses.kernel.sys.modular.org.constants.OrgConstants;
 import cn.stylefeng.roses.kernel.sys.modular.org.entity.HrOrganization;
+import cn.stylefeng.roses.kernel.sys.modular.org.factory.OrgConditionFactory;
 import cn.stylefeng.roses.kernel.sys.modular.org.factory.OrganizationFactory;
 import cn.stylefeng.roses.kernel.sys.modular.org.mapper.HrOrganizationMapper;
 import cn.stylefeng.roses.kernel.sys.modular.org.pojo.request.CommonOrgTreeRequest;
@@ -39,6 +46,7 @@ import cn.stylefeng.roses.kernel.sys.modular.org.pojo.request.HrOrganizationRequ
 import cn.stylefeng.roses.kernel.sys.modular.org.pojo.response.CommonOrgTreeResponse;
 import cn.stylefeng.roses.kernel.sys.modular.org.pojo.response.HomeCompanyInfo;
 import cn.stylefeng.roses.kernel.sys.modular.org.service.HrOrganizationService;
+import cn.stylefeng.roses.kernel.sys.modular.org.service.OrganizationLevelService;
 import cn.stylefeng.roses.kernel.sys.modular.position.service.HrPositionService;
 import cn.stylefeng.roses.kernel.sys.modular.user.entity.SysUserOrg;
 import cn.stylefeng.roses.kernel.sys.modular.user.service.SysUserOrgService;
@@ -56,7 +64,6 @@ import java.util.stream.Collectors;
 
 import static cn.stylefeng.roses.kernel.rule.constants.SymbolConstant.LEFT_SQUARE_BRACKETS;
 import static cn.stylefeng.roses.kernel.rule.constants.SymbolConstant.RIGHT_SQUARE_BRACKETS;
-import static java.util.stream.Collectors.toCollection;
 
 /**
  * 组织机构信息业务实现层
@@ -78,6 +85,12 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
 
     @Resource(name = "sysOrgSubFlagCache")
     private CacheOperatorApi<Boolean> sysOrgSubFlagCache;
+
+    @Resource(name = "sysOrgInfoCache")
+    private CacheOperatorApi<HrOrganizationDTO> sysOrgInfoCache;
+
+    @Resource
+    private OrganizationLevelService organizationLevelService;
 
     @Override
     public void add(HrOrganizationRequest hrOrganizationRequest) {
@@ -110,7 +123,7 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
         this.baseDelete(totalOrgIdSet);
 
         // 发布删除机构的事件
-        BusinessEventPublisher.publishEvent(OrgConstants.DELETE_ORG_EVENT, null);
+        BusinessEventPublisher.publishEvent(OrgConstants.DELETE_ORG_EVENT, totalOrgIdSet);
 
         // 记录日志
         BusinessLogUtil.setLogTitle("删除机构，机构ID：" + hrOrganizationRequest.getOrgId());
@@ -134,7 +147,7 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
         this.baseDelete(orgIdList);
 
         // 发布删除机构的事件
-        BusinessEventPublisher.publishEvent(OrgConstants.DELETE_ORG_EVENT, null);
+        BusinessEventPublisher.publishEvent(OrgConstants.DELETE_ORG_EVENT, orgIdList);
 
         // 记录日志
         BusinessLogUtil.setLogTitle("批量删除机构");
@@ -156,7 +169,7 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
         this.updateById(hrOrganization);
 
         // 发布编辑机构事件
-        BusinessEventPublisher.publishEvent(OrgConstants.EDIT_ORG_EVENT, null);
+        BusinessEventPublisher.publishEvent(OrgConstants.EDIT_ORG_EVENT, hrOrganization.getOrgId());
 
         // 记录日志
         BusinessLogUtil.addContent("更新后的机构信息为：\n", hrOrganization);
@@ -171,7 +184,7 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
         wrapper.eq(HrOrganization::getOrgId, hrOrganizationRequest.getOrgId());
         wrapper.select(HrOrganization::getOrgId, HrOrganization::getOrgName, HrOrganization::getOrgShortName, HrOrganization::getOrgCode,
                 HrOrganization::getOrgParentId, HrOrganization::getOrgSort, HrOrganization::getOrgType, HrOrganization::getStatusFlag,
-                HrOrganization::getTaxNo, HrOrganization::getRemark, HrOrganization::getOrgPids);
+                HrOrganization::getTaxNo, HrOrganization::getRemark, HrOrganization::getOrgPids, HrOrganization::getLevelCode);
 
         HrOrganization hrOrganization = this.getOne(wrapper, false);
         if (ObjectUtil.isEmpty(hrOrganization)) {
@@ -187,21 +200,36 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
 
     @Override
     public List<HrOrganization> findList(HrOrganizationRequest hrOrganizationRequest) {
-        LambdaQueryWrapper<HrOrganization> wrapper = this.createWrapper(hrOrganizationRequest);
+        LambdaQueryWrapper<HrOrganization> wrapper = OrgConditionFactory.createWrapper(hrOrganizationRequest);
         return this.list(wrapper);
     }
 
     @Override
     @DataScope(userIdFieldName = "create_user")
     public PageResult<HrOrganization> findPage(HrOrganizationRequest hrOrganizationRequest) {
-        LambdaQueryWrapper<HrOrganization> wrapper = createWrapper(hrOrganizationRequest);
+        LambdaQueryWrapper<HrOrganization> wrapper = OrgConditionFactory.createWrapper(hrOrganizationRequest);
 
         // 只查询需要的字段
         wrapper.select(HrOrganization::getOrgId, HrOrganization::getOrgName, HrOrganization::getOrgCode, HrOrganization::getStatusFlag,
-                HrOrganization::getOrgType, HrOrganization::getOrgSort, BaseEntity::getCreateTime);
+                HrOrganization::getOrgType, HrOrganization::getOrgSort, BaseEntity::getCreateTime, HrOrganization::getLevelCode);
 
-        Page<HrOrganization> sysRolePage = this.page(PageFactory.defaultPage(), wrapper);
-        return PageResultFactory.createPageResult(sysRolePage);
+        Page<HrOrganization> hrOrganizationPage = this.page(PageFactory.defaultPage(), wrapper);
+        List<HrOrganization> records = hrOrganizationPage.getRecords();
+
+        // 填充组织机构层级的详情
+        List<OrganizationLevel> list;
+        DataScopeConfig tempDataScopeConfig = DataScopeHolder.get();
+        try {
+            DataScopeHolder.set(null);
+            list = organizationLevelService.findList(new OrganizationLevelRequest());
+        } finally {
+            DataScopeHolder.set(tempDataScopeConfig);
+        }
+        for (HrOrganization record : records) {
+            record.setOrganizationLevel(list.stream().filter(item -> item.getLevelCode().equals(record.getLevelCode())).findFirst().orElse(null));
+        }
+
+        return PageResultFactory.createPageResult(hrOrganizationPage);
     }
 
     @Override
@@ -210,7 +238,7 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
 
         // 只查询未禁用的组织机构
         hrOrganizationRequest.setStatusFlag(StatusEnum.ENABLE.getCode());
-        LambdaQueryWrapper<HrOrganization> wrapper = createWrapper(hrOrganizationRequest);
+        LambdaQueryWrapper<HrOrganization> wrapper = OrgConditionFactory.createWrapper(hrOrganizationRequest);
 
         // 只查询需要的字段
         wrapper.select(HrOrganization::getOrgId, HrOrganization::getOrgName, HrOrganization::getOrgCode, HrOrganization::getOrgType,
@@ -234,62 +262,29 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
     @DataScope(userIdFieldName = "create_user")
     public CommonOrgTreeResponse commonOrgTree(CommonOrgTreeRequest commonOrgTreeRequest) {
 
-        // 如果查询带组织机构名称的搜索，则清空其他条件
-        if (ObjectUtil.isNotEmpty(commonOrgTreeRequest.getSearchText())) {
-            commonOrgTreeRequest.setOrgParentId(null);
-            commonOrgTreeRequest.setIndexOrgIdList(null);
-        }
-
-        // 如果查询待组织机构的状态信息，则清空parentId
-        if (ObjectUtil.isNotEmpty(commonOrgTreeRequest.getIndexOrgIdList())) {
-            commonOrgTreeRequest.setOrgParentId(null);
-        }
+        // 预填充一些查询参数
+        OrgConditionFactory.prepareRequest(commonOrgTreeRequest);
 
         // 根据条件查询组织机构列表
-        LambdaQueryWrapper<HrOrganization> wrapper = this.createCommonTreeWrapper(commonOrgTreeRequest);
+        LambdaQueryWrapper<HrOrganization> wrapper = OrgConditionFactory.createCommonTreeWrapper(commonOrgTreeRequest, this);
         wrapper.select(HrOrganization::getOrgId, HrOrganization::getOrgPids, HrOrganization::getOrgParentId, HrOrganization::getOrgName,
                 HrOrganization::getOrgSort, HrOrganization::getOrgType);
         List<HrOrganization> hrOrganizationList = this.list(wrapper);
-
         if (ObjectUtil.isEmpty(hrOrganizationList)) {
             return new CommonOrgTreeResponse(hrOrganizationList, new ArrayList<>());
         }
 
-        // 如果查询条件不为空，则把相关的查询结果的父级也查询出来，组成一颗完整树
-        String searchText = commonOrgTreeRequest.getSearchText();
-        List<HrOrganization> parentOrgList = new ArrayList<>();
-        if (ObjectUtil.isNotEmpty(searchText)) {
-            Set<Long> orgParentIdList = OrganizationFactory.getOrgParentIdList(hrOrganizationList);
-            LambdaQueryWrapper<HrOrganization> parentWrapper = new LambdaQueryWrapper<>();
-            parentWrapper.in(HrOrganization::getOrgId, orgParentIdList);
-            parentOrgList = this.list(parentWrapper);
-        }
-
-        // 合并两个集合
-        hrOrganizationList.addAll(parentOrgList);
-
-        // 去重
-        List<HrOrganization> newNotRepeatList = hrOrganizationList.stream().collect(
-                Collectors.collectingAndThen(toCollection(() -> new TreeSet<>(Comparator.comparing(HrOrganization::getOrgId))),
-                        LinkedList::new));
-
-        // 从新排序，根据sort字段排序
-        newNotRepeatList.sort(Comparator.comparing(HrOrganization::getOrgSort));
-
         // 构建树形结构
-        if (ObjectUtil.isNotEmpty(commonOrgTreeRequest.getSearchText()) || ObjectUtil.isNotEmpty(
-                commonOrgTreeRequest.getIndexOrgIdList())) {
-            newNotRepeatList = new DefaultTreeBuildFactory<HrOrganization>().doTreeBuild(newNotRepeatList);
-        }
+        hrOrganizationList = new SortedTreeBuildFactory<HrOrganization>().doTreeBuild(hrOrganizationList);
 
         // 遍历所有节点，查询这些节点有没有子级，填充haveSubOrgFlag
-        this.fillHaveSubFlag(newNotRepeatList);
+        this.fillHaveSubFlag(hrOrganizationList);
 
         // 遍历这些节点，如果有children的，都展开，并搜集到数组里
         List<Long> expandOrgIds = new ArrayList<>();
-        this.fillExpandFlag(newNotRepeatList, expandOrgIds);
+        this.fillExpandFlag(hrOrganizationList, expandOrgIds);
 
-        return new CommonOrgTreeResponse(newNotRepeatList, expandOrgIds);
+        return new CommonOrgTreeResponse(hrOrganizationList, expandOrgIds);
     }
 
     @Override
@@ -340,8 +335,11 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
 
         // 查询父级是否是公司
         Long orgParentId = hrOrganization.getOrgParentId();
-        HrOrganization parentOrgInfo = this.getById(orgParentId);
-        return this.getOrgCompanyInfo(parentOrgInfo);
+        HrOrganizationDTO parentOrgInfo = this.getOrgInfo(orgParentId);
+
+        HrOrganization parentEntity = new HrOrganization();
+        BeanUtil.copyProperties(parentOrgInfo, parentEntity);
+        return this.getOrgCompanyInfo(parentEntity);
     }
 
     @Override
@@ -352,35 +350,46 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
         }
 
         // 查询组织机构对应的信息
-        LambdaQueryWrapper<HrOrganization> hrOrganizationLambdaQueryWrapper = new LambdaQueryWrapper<>();
-        hrOrganizationLambdaQueryWrapper.eq(HrOrganization::getOrgId, orgId);
-        hrOrganizationLambdaQueryWrapper.select(HrOrganization::getOrgType, HrOrganization::getOrgId, HrOrganization::getOrgParentId);
-        HrOrganization hrOrganization = this.getOne(hrOrganizationLambdaQueryWrapper, false);
-
-        if (hrOrganization == null) {
+        HrOrganizationDTO orgInfo = this.getOrgInfo(orgId);
+        if (orgInfo == null) {
             return null;
         }
 
         // 查询机构对应的公司部门信息
+        HrOrganization hrOrganization = new HrOrganization();
+        BeanUtil.copyProperties(orgInfo, hrOrganization);
         return this.getOrgCompanyInfo(hrOrganization);
     }
 
     @Override
     public HrOrganizationDTO getOrgInfo(Long orgId) {
+        if (orgId == null) {
+            return new HrOrganizationDTO();
+        }
+
+        // 先从缓存中获取
+        HrOrganizationDTO hrOrganizationDTO = sysOrgInfoCache.get(String.valueOf(orgId));
+        if (hrOrganizationDTO != null) {
+            return hrOrganizationDTO;
+        }
 
         // 查询组织机构对应的信息
         LambdaQueryWrapper<HrOrganization> hrOrganizationLambdaQueryWrapper = new LambdaQueryWrapper<>();
         hrOrganizationLambdaQueryWrapper.eq(HrOrganization::getOrgId, orgId);
-        hrOrganizationLambdaQueryWrapper.select(HrOrganization::getOrgId, HrOrganization::getOrgParentId, HrOrganization::getOrgPids,
-                HrOrganization::getOrgName, HrOrganization::getOrgShortName, HrOrganization::getOrgSort, HrOrganization::getOrgCode);
+        hrOrganizationLambdaQueryWrapper.select(HrOrganization::getOrgId, HrOrganization::getOrgType,
+                HrOrganization::getOrgParentId, HrOrganization::getOrgPids, HrOrganization::getOrgName,
+                HrOrganization::getOrgShortName, HrOrganization::getOrgSort, HrOrganization::getOrgCode);
         HrOrganization hrOrganization = this.getOne(hrOrganizationLambdaQueryWrapper, false);
 
         if (ObjectUtil.isEmpty(hrOrganization)) {
+            sysOrgInfoCache.put(String.valueOf(orgId), new HrOrganizationDTO(), SysConstants.DEFAULT_SYS_CACHE_TIMEOUT_SECONDS);
             return new HrOrganizationDTO();
         }
 
-        HrOrganizationDTO hrOrganizationDTO = new HrOrganizationDTO();
+        hrOrganizationDTO = new HrOrganizationDTO();
         BeanUtil.copyProperties(hrOrganization, hrOrganizationDTO);
+        sysOrgInfoCache.put(String.valueOf(orgId), hrOrganizationDTO, SysConstants.DEFAULT_SYS_CACHE_TIMEOUT_SECONDS);
+
         return hrOrganizationDTO;
     }
 
@@ -396,6 +405,105 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
         } else {
             return new ArrayList<>();
         }
+    }
+
+    @Override
+    public String getOrgTotalPathName(Long orgId) {
+
+        // 获取机构的详情
+        HrOrganizationDTO orgInfo = this.getOrgInfo(orgId);
+        if (orgInfo == null || orgInfo.getOrgId() == null) {
+            return "";
+        }
+
+        // 解析pids
+        List<Long> orgIdList = ParentIdParseUtil.parseToPidList(orgInfo.getOrgPids());
+
+        // 去掉-1根节点
+        orgIdList.remove(TreeConstants.DEFAULT_PARENT_ID);
+
+        // 用于存储组织名称的列表
+        List<String> orgNameList = new ArrayList<>();
+
+        // 遍历每个父节点ID，获取组织名称
+        for (Long parentId : orgIdList) {
+            HrOrganizationDTO parentOrgInfo = this.getOrgInfo(parentId);
+            if (parentOrgInfo != null && parentOrgInfo.getOrgName() != null) {
+                orgNameList.add(parentOrgInfo.getOrgName());
+            }
+        }
+
+        // 添加当前组织的名称
+        orgNameList.add(orgInfo.getOrgName());
+
+        // 用斜杠连接所有名称
+        return String.join("/", orgNameList);
+    }
+
+    @Override
+    public Long getParentOrgLevel(Long orgId, String orgLevelCode) {
+        if (orgId == null || StrUtil.isEmpty(orgLevelCode)) {
+            return null;
+        }
+
+        // 获取当前机构的父级id集合
+        LambdaQueryWrapper<HrOrganization> hrOrganizationLambdaQueryWrapper = new LambdaQueryWrapper<>();
+        hrOrganizationLambdaQueryWrapper.eq(HrOrganization::getOrgId, orgId);
+        hrOrganizationLambdaQueryWrapper.select(HrOrganization::getOrgPids);
+        HrOrganization thisOrg = this.getOne(hrOrganizationLambdaQueryWrapper, false);
+        if (thisOrg == null) {
+            return null;
+        }
+        String orgPids = thisOrg.getOrgPids();
+        if (ObjectUtil.isEmpty(orgPids)) {
+            return null;
+        }
+
+        // 获取父级id集合，移除掉为-1的id
+        List<Long> parentIdList = ParentIdParseUtil.parseToPidList(orgPids);
+        parentIdList.remove(TreeConstants.DEFAULT_PARENT_ID);
+
+        // 获取这些机构的详细信息
+        List<HrOrganization> parentOrgList = this.listByIds(parentIdList);
+        parentOrgList = CollectionUtil.reverse(parentOrgList);
+
+        // 开始遍历机构，找到指定参数层级的机构
+        for (HrOrganization parentOrg : parentOrgList) {
+            // 获取到当前机构的层级编码
+            String orgLevelCodeTemp = parentOrg.getLevelCode();
+
+            // 如果层级编码和参数的层级编码相同，则返回当前机构的层级编码
+            if (orgLevelCodeTemp.equals(orgLevelCode)) {
+                return parentOrg.getOrgId();
+            }
+        }
+
+        return null;
+    }
+
+    @Override
+    public HrOrganizationDTO getParentOrgByDataScopeType(HrOrganizationDTO hrOrganizationDTO, String levelCode) {
+        if (hrOrganizationDTO == null) {
+            return null;
+        }
+        // 查询父级单位
+        String orgPids = hrOrganizationDTO.getOrgPids();
+        if (StrUtil.isBlank(orgPids)) {
+            return null;
+        }
+        List<Long> parentIdList = ParentIdParseUtil.parseToPidList(orgPids);
+        LambdaQueryWrapper<HrOrganization> wrapper = new LambdaQueryWrapper<>();
+        wrapper.in(HrOrganization::getOrgId, parentIdList);
+        List<HrOrganization> list = this.list(wrapper);
+
+        // 遍历父级单位，找到指定参数层级对应的机构
+        for (HrOrganization hrOrganization : list) {
+            String orgLevelCode = hrOrganization.getLevelCode();
+            if (orgLevelCode.equals(levelCode)) {
+                return BeanUtil.copyProperties(hrOrganization, HrOrganizationDTO.class);
+            }
+        }
+        return null;
     }
 
     @Override
@@ -562,16 +670,9 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
             return OrgConstants.NONE_PARENT_ORG;
         }
 
-        LambdaQueryWrapper<HrOrganization> hrOrganizationLambdaQueryWrapper = new LambdaQueryWrapper<>();
-        hrOrganizationLambdaQueryWrapper.eq(HrOrganization::getOrgId, orgId);
-        hrOrganizationLambdaQueryWrapper.select(HrOrganization::getOrgName);
-        HrOrganization one = this.getOne(hrOrganizationLambdaQueryWrapper);
-
-        if (one != null) {
-            return one.getOrgName();
-        }
-
-        return OrgConstants.NONE_PARENT_ORG;
+        // 获取组织机构详情
+        HrOrganizationDTO orgInfo = this.getOrgInfo(orgId);
+        return orgInfo.getOrgName();
     }
 
     @Override
@@ -603,46 +704,6 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
     }
 
     /**
-     * 创建查询wrapper
-     *
-     * @author fengshuonan
-     * @date 2023/06/10 21:23
-     */
-    private LambdaQueryWrapper<HrOrganization> createWrapper(HrOrganizationRequest hrOrganizationRequest) {
-        LambdaQueryWrapper<HrOrganization> queryWrapper = new LambdaQueryWrapper<>();
-
-        // 如果按文本查询条件不为空，则判断组织机构名称、简称、税号、备注是否有匹配
-        String searchText = hrOrganizationRequest.getSearchText();
-        if (StrUtil.isNotEmpty(searchText)) {
-            queryWrapper.nested(wrap -> {
-                wrap.like(HrOrganization::getOrgName, searchText);
-                wrap.or().like(HrOrganization::getOrgShortName, searchText);
-                wrap.or().like(HrOrganization::getTaxNo, searchText);
-                wrap.or().like(HrOrganization::getOrgCode, searchText);
-                wrap.or().like(HrOrganization::getRemark, searchText);
-            });
-        }
-
-        // 根据机构状态查询
-        Integer statusFlag = hrOrganizationRequest.getStatusFlag();
-        queryWrapper.eq(ObjectUtil.isNotNull(statusFlag), HrOrganization::getStatusFlag, statusFlag);
-
-        // 如果查询条件有orgId，则查询指定机构下的子机构
-        Long orgId = hrOrganizationRequest.getOrgId();
-        if (orgId != null) {
-            // 查询orgId对应的所有子机构，包含本orgId
-            queryWrapper.nested(wrap -> {
-                wrap.eq(HrOrganization::getOrgParentId, orgId).or().eq(HrOrganization::getOrgId, orgId);
-            });
-        }
-
-        // 根据排序正序查询
-        queryWrapper.orderByAsc(HrOrganization::getOrgSort);
-
-        return queryWrapper;
-    }
-
-    /**
      * 批量删除组织机构
      *
      * @author fengshuonan
@@ -662,46 +723,6 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
 
         // 批量删除所有相关节点
         this.removeBatchByIds(totalOrgIdSet);
-    }
-
-    /**
-     * 创建查询wrapper
-     *
-     * @author fengshuonan
-     * @date 2023/06/10 21:23
-     */
-    private LambdaQueryWrapper<HrOrganization> createCommonTreeWrapper(CommonOrgTreeRequest commonOrgTreeRequest) {
-
-        // 创建基本的wrapper
-        HrOrganizationRequest hrOrganizationRequest = new HrOrganizationRequest();
-        hrOrganizationRequest.setSearchText(commonOrgTreeRequest.getSearchText());
-        LambdaQueryWrapper<HrOrganization> queryWrapper = this.createWrapper(hrOrganizationRequest);
-
-        // 如果查询条件有orgId，则查询指定机构下的子机构
-        Long parentId = commonOrgTreeRequest.getOrgParentId();
-        if (parentId != null) {
-            queryWrapper.eq(HrOrganization::getOrgParentId, parentId);
-        }
-
-        // 如果有定位状态的组织机构，则需要查询到定位的组织机构的所有子一级
-        Set<Long> indexOrgIdList = commonOrgTreeRequest.getIndexOrgIdList();
-        if (ObjectUtil.isNotEmpty(indexOrgIdList)) {
-            Set<Long> parentIdListTotal = this.queryOrgIdParentIdList(indexOrgIdList);
-            if (ObjectUtil.isNotEmpty(parentIdListTotal)) {
-                queryWrapper.in(HrOrganization::getOrgParentId, parentIdListTotal);
-            }
-        }
-
-        // 如果有筛选公司的标识，则只查询公司列表
-        Boolean companySearchFlag = commonOrgTreeRequest.getCompanySearchFlag();
-        if (ObjectUtil.isNotEmpty(companySearchFlag) && companySearchFlag) {
-            queryWrapper.eq(HrOrganization::getOrgType, OrgTypeEnum.COMPANY.getCode());
-        }
-
-        // 只查询启用状态的机构
-        queryWrapper.eq(HrOrganization::getStatusFlag, StatusEnum.ENABLE.getCode());
-
-        return queryWrapper;
     }
 
     /**

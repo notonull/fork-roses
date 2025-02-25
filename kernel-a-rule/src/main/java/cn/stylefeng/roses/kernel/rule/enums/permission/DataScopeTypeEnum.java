@@ -24,6 +24,9 @@
  */
 package cn.stylefeng.roses.kernel.rule.enums.permission;
 
+import cn.hutool.core.convert.Convert;
+import cn.hutool.core.util.ObjectUtil;
+import cn.stylefeng.roses.kernel.rule.base.ReadableEnum;
 import cn.stylefeng.roses.kernel.rule.exception.base.ServiceException;
 import cn.stylefeng.roses.kernel.rule.exception.enums.DataScopeExceptionEnum;
 import lombok.Getter;
@@ -35,7 +38,7 @@ import lombok.Getter;
  * @since 2020/11/5 15:22
  */
 @Getter
-public enum DataScopeTypeEnum {
+public enum DataScopeTypeEnum implements ReadableEnum<DataScopeTypeEnum> {
 
     /**
      * 仅本人数据
@@ -58,9 +61,21 @@ public enum DataScopeTypeEnum {
     COMPANY_WITH_CHILD(31, "本公司及以下数据"),
 
     /**
-     * 指定部门数据
+     * 指定机构层级及以下
+     * <p>
+     * 基于当前人所属的部门所在的机构层级，以及以下的机构下的数据
      */
-    DEFINE(40, "指定部门数据"),
+    DEFINE_ORG_LEVEL_WITH_CHILD(32, "指定机构层级及以下"),
+
+    /**
+     * 指定机构集合数据
+     */
+    DEFINE(40, "指定机构集合数据"),
+
+    /**
+     * 指定机构及以下
+     */
+    DEFINE_ORG_WITH_CHILD(41, "指定机构及以下"),
 
     /**
      * 全部数据
@@ -93,4 +108,26 @@ public enum DataScopeTypeEnum {
         throw new ServiceException(DataScopeExceptionEnum.DATA_SCOPE_ERROR);
     }
 
+    @Override
+    public Object getKey() {
+        return code;
+    }
+
+    @Override
+    public Object getName() {
+        return message;
+    }
+
+    @Override
+    public DataScopeTypeEnum parseToEnum(String originValue) {
+        if (ObjectUtil.isEmpty(originValue)) {
+            return null;
+        }
+        for (DataScopeTypeEnum value : DataScopeTypeEnum.values()) {
+            if (value.code.equals(Convert.toInt(originValue))) {
+                return value;
+            }
+        }
+        return null;
+    }
 }

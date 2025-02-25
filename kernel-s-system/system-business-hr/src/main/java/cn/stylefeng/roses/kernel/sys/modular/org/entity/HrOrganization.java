@@ -2,7 +2,8 @@ package cn.stylefeng.roses.kernel.sys.modular.org.entity;
 
 import cn.stylefeng.roses.kernel.db.api.pojo.entity.BaseExpandFieldEntity;
 import cn.stylefeng.roses.kernel.rule.annotation.ChineseDescription;
-import cn.stylefeng.roses.kernel.rule.tree.factory.base.AbstractTreeNode;
+import cn.stylefeng.roses.kernel.rule.tree.factory.base.AbstractSortedTreeNode;
+import cn.stylefeng.roses.kernel.sys.api.entity.OrganizationLevel;
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -19,7 +20,7 @@ import java.util.List;
 @TableName(value = "sys_hr_organization", autoResultMap = true)
 @Data
 @EqualsAndHashCode(callSuper = true)
-public class HrOrganization extends BaseExpandFieldEntity implements AbstractTreeNode<HrOrganization> {
+public class HrOrganization extends BaseExpandFieldEntity implements AbstractSortedTreeNode<HrOrganization> {
 
     /**
      * 主键
@@ -120,6 +121,13 @@ public class HrOrganization extends BaseExpandFieldEntity implements AbstractTre
     private String masterOrgParentId;
 
     /**
+     * 组织机构层级编码，来自sys_hr_organization_level表
+     */
+    @TableField("level_code")
+    @ChineseDescription("组织机构层级编码，来自sys_hr_organization_level表")
+    private String levelCode;
+
+    /**
      * 租户id
      */
     @TableField(value = "tenant_id", fill = FieldFill.INSERT)
@@ -158,6 +166,13 @@ public class HrOrganization extends BaseExpandFieldEntity implements AbstractTre
     @ChineseDescription("是否有子级：true-有子级，false-无子级")
     private Boolean haveSubOrgFlag = false;
 
+    /**
+     * 层级的详情
+     */
+    @TableField(exist = false)
+    @ChineseDescription("层级的详情")
+    private OrganizationLevel organizationLevel;
+
     @Override
     public String getNodeId() {
         if (this.orgId == null) {
@@ -181,4 +196,8 @@ public class HrOrganization extends BaseExpandFieldEntity implements AbstractTre
         this.children = childrenNodes;
     }
 
+    @Override
+    public BigDecimal getSort() {
+        return this.orgSort;
+    }
 }

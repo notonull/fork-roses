@@ -27,6 +27,7 @@ package cn.stylefeng.roses.kernel.sys.starter.cache.role;
 import cn.stylefeng.roses.kernel.cache.api.CacheOperatorApi;
 import cn.stylefeng.roses.kernel.cache.redis.util.CreateRedisTemplateUtil;
 import cn.stylefeng.roses.kernel.sys.modular.role.cache.rolemenu.RoleMenuRedisCache;
+import cn.stylefeng.roses.kernel.sys.modular.role.cache.rolename.RoleNameRedisCache;
 import cn.stylefeng.roses.kernel.sys.modular.role.cache.roleoptions.RoleMenuOptionsRedisCache;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.context.annotation.Bean;
@@ -68,6 +69,18 @@ public class RoleRedisCacheAutoConfiguration {
     public CacheOperatorApi<List<Long>> roleMenuOptionsCache(RedisConnectionFactory redisConnectionFactory) {
         RedisTemplate<String, List<Long>> redisTemplate = CreateRedisTemplateUtil.createObject(redisConnectionFactory);
         return new RoleMenuOptionsRedisCache(redisTemplate);
+    }
+
+    /**
+     * 角色名称的缓存
+     *
+     * @author fengshuonan
+     * @since 2025/1/10 14:37
+     */
+    @Bean
+    public CacheOperatorApi<String> roleNameCache(RedisConnectionFactory redisConnectionFactory) {
+        RedisTemplate<String, String> redisTemplate = CreateRedisTemplateUtil.createObject(redisConnectionFactory);
+        return new RoleNameRedisCache(redisTemplate);
     }
 
 }

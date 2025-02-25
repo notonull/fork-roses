@@ -28,4 +28,11 @@ public interface RoleConstants {
      */
     String ROLE_BIND_MENU_OPTIONS_EVENT = "ROLE_BIND_MENU_OPTIONS_EVENT";
 
+    //-------------------------------角色名称的缓存-------------------------------
+
+    /**
+     * 角色名称的缓存
+     */
+    String ROLE_NAME_CACHE_PREFIX = "ROLE:NAME:";
+
 }

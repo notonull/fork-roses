@@ -7,6 +7,8 @@ import cn.stylefeng.roses.kernel.rule.format.BaseSimpleFieldFormatProcess;
 
 /**
  * Json响应，针对返回的文件信息，响应一个文件的具体url
+ * <p>
+ * 通过缓存加速获取文件详情
  *
  * @author fengshuonan
  * @since 2023/3/28 9:30

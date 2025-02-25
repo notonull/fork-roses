@@ -7,7 +7,7 @@
     <parent>
         <groupId>com.javaguns.roses</groupId>
         <artifactId>kernel-d-file</artifactId>
-        <version>8.3.2</version>
+        <version>8.3.3</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
@@ -59,6 +59,20 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!--内存或者redis的缓存-->
+        <dependency>
+            <groupId>com.javaguns.roses</groupId>
+            <artifactId>cache-sdk-memory</artifactId>
+            <version>${roses.version}</version>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>com.javaguns.roses</groupId>
+            <artifactId>cache-sdk-redis</artifactId>
+            <version>${roses.version}</version>
+            <optional>true</optional>
         </dependency>
 
     </dependencies>

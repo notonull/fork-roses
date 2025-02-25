@@ -74,4 +74,38 @@ public interface OrganizationServiceApi {
      */
     List<HrOrganizationDTO> getOrgNameList(Collection<Long> orgIdList);
 
+    /**
+     * 获取组织机构的全路径名称，例如：北京公司/信息部门
+     *
+     * @author fengshuonan
+     * @since 2025/1/10 23:55
+     */
+    String getOrgTotalPathName(Long orgId);
+
+    /**
+     * 获取指定机构的指定层级的机构id，从下往上直到找到指定的机构层级
+     * <p>
+     * 如果找不到指定层级，返回为空
+     *
+     * @param orgId        指定机构id
+     * @param orgLevelCode 机构层级编码
+     * @return 指定层级的机构的id
+     * @author fengshuonan
+     * @since 2025/1/26 14:45
+     */
+    Long getParentOrgLevel(Long orgId, String orgLevelCode);
+
+    /**
+     * 获取指定机构的，指定层级编码的机构信息
+     * <p>
+     * 例如：获取北京公司/信息中心/技术部，获取技术部的一级机构信息（北京公司），二级机构信息（信息中心）
+     * <p>
+     *
+     * @param hrOrganizationDTO 指定的机构信息
+     * @param levelCode         指定的层级编码，对应的sys_hr_organization_level表的levelCode
+     * @author fengshuonan
+     * @since 2025/2/6 16:39
+     */
+    HrOrganizationDTO getParentOrgByDataScopeType(HrOrganizationDTO hrOrganizationDTO, String levelCode);
+
 }

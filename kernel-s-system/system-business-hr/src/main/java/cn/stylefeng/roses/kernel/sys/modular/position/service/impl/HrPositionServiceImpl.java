@@ -4,6 +4,7 @@ import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.extra.spring.SpringUtil;
+import cn.stylefeng.roses.kernel.cache.api.CacheOperatorApi;
 import cn.stylefeng.roses.kernel.db.api.factory.PageFactory;
 import cn.stylefeng.roses.kernel.db.api.factory.PageResultFactory;
 import cn.stylefeng.roses.kernel.db.api.pojo.entity.BaseEntity;
@@ -13,6 +14,7 @@ import cn.stylefeng.roses.kernel.rule.enums.StatusEnum;
 import cn.stylefeng.roses.kernel.rule.exception.base.ServiceException;
 import cn.stylefeng.roses.kernel.rule.pojo.dict.SimpleDict;
 import cn.stylefeng.roses.kernel.sys.api.callback.RemovePositionCallbackApi;
+import cn.stylefeng.roses.kernel.sys.api.constants.SysConstants;
 import cn.stylefeng.roses.kernel.sys.modular.position.entity.HrPosition;
 import cn.stylefeng.roses.kernel.sys.modular.position.enums.HrPositionExceptionEnum;
 import cn.stylefeng.roses.kernel.sys.modular.position.mapper.HrPositionMapper;
@@ -21,6 +23,7 @@ import cn.stylefeng.roses.kernel.sys.modular.position.service.HrPositionService;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -28,6 +31,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * 职位信息业务实现层
@@ -37,6 +41,9 @@ import java.util.Set;
  */
 @Service
 public class HrPositionServiceImpl extends ServiceImpl<HrPositionMapper, HrPosition> implements HrPositionService {
+
+    @Resource(name = "positionNameCache")
+    private CacheOperatorApi<String> positionNameCache;
 
     @Override
     public void add(HrPositionRequest hrPositionRequest) {
@@ -62,6 +69,9 @@ public class HrPositionServiceImpl extends ServiceImpl<HrPositionMapper, HrPosit
         HrPosition hrPosition = this.queryHrPosition(hrPositionRequest);
         this.removeById(hrPosition.getPositionId());
 
+        // 删除缓存
+        positionNameCache.remove(hrPosition.getPositionId().toString());
+
         // 记录日志
         BusinessLogUtil.setLogTitle("删除职务，职务名称：" + hrPosition.getPositionName());
         BusinessLogUtil.addContent("职务详细信息如下：\n", hrPosition);
@@ -80,6 +90,10 @@ public class HrPositionServiceImpl extends ServiceImpl<HrPositionMapper, HrPosit
         // 批量删除职位
         this.removeBatchByIds(positionIdList);
 
+        // 删除缓存
+        Set<String> positionIdString = positionIdList.stream().map(String::valueOf).collect(Collectors.toSet());
+        positionNameCache.remove(positionIdString);
+
         // 记录日志
         BusinessLogUtil.setLogTitle("批量删除职务");
         BusinessLogUtil.addContent("被删除职务信息列表：\n", positionIdList);
@@ -96,6 +110,9 @@ public class HrPositionServiceImpl extends ServiceImpl<HrPositionMapper, HrPosit
         this.updateById(hrPosition);
 
         BusinessLogUtil.addContent("新职务信息如下：\n", hrPosition);
+
+        // 清空这个id的缓存
+        this.positionNameCache.remove(hrPosition.getPositionId().toString());
     }
 
     @Override
@@ -146,6 +163,12 @@ public class HrPositionServiceImpl extends ServiceImpl<HrPositionMapper, HrPosit
             return null;
         }
 
+        // 先从缓存中获取
+        String positionName = positionNameCache.get(positionId.toString());
+        if (positionName != null) {
+            return positionName;
+        }
+
         LambdaQueryWrapper<HrPosition> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(HrPosition::getPositionId, positionId);
         queryWrapper.select(HrPosition::getPositionName);
@@ -153,6 +176,7 @@ public class HrPositionServiceImpl extends ServiceImpl<HrPositionMapper, HrPosit
         if (hrPosition == null) {
             return null;
         } else {
+            positionNameCache.put(positionId.toString(), hrPosition.getPositionName(), SysConstants.DEFAULT_SYS_CACHE_TIMEOUT_SECONDS);
             return hrPosition.getPositionName();
         }
     }

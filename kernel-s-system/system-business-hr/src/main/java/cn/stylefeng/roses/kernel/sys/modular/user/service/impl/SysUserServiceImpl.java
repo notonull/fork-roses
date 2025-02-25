@@ -20,6 +20,7 @@ import cn.stylefeng.roses.kernel.db.api.pojo.page.PageResult;
 import cn.stylefeng.roses.kernel.db.mp.tenant.holder.TenantIdHolder;
 import cn.stylefeng.roses.kernel.db.mp.tenant.holder.TenantSwitchHolder;
 import cn.stylefeng.roses.kernel.dsctn.api.context.DataSourceContext;
+import cn.stylefeng.roses.kernel.event.sdk.publish.BusinessEventPublisher;
 import cn.stylefeng.roses.kernel.file.api.FileInfoApi;
 import cn.stylefeng.roses.kernel.file.api.constants.FileConstants;
 import cn.stylefeng.roses.kernel.log.api.util.BusinessLogUtil;
@@ -50,12 +51,14 @@ import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import jakarta.annotation.Resource;
-import org.springframework.cache.annotation.Cacheable;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 import java.util.stream.Collectors;
+
+import static cn.stylefeng.roses.kernel.sys.modular.user.constants.UserConstants.UPDATE_USER_INFO_EVENT;
 
 /**
  * 系统用户业务实现层
@@ -64,6 +67,7 @@ import java.util.stream.Collectors;
  * @date 2023/06/10 21:26
  */
 @Service
+@Slf4j
 public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> implements SysUserService {
 
     @Resource
@@ -90,6 +94,9 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     @Resource
     private SysUserCertificateService sysUserCertificateService;
 
+    @Resource(name = "userInfoCache")
+    private CacheOperatorApi<UserInfoDetailDTO> userInfoCache;
+
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void add(SysUserRequest sysUserRequest) {
@@ -107,6 +114,9 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 
         // 设置用户默认头像
         sysUser.setAvatar(FileConstants.DEFAULT_AVATAR_FILE_ID);
+
+        // 默认不隐藏
+        sysUser.setHiddenFlag(YesOrNotEnum.N.getCode());
 
         this.save(sysUser);
 
@@ -141,6 +151,9 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         // 删除用户的业务操作
         this.baseRemoveUser(CollectionUtil.set(false, sysUser.getUserId()));
 
+        // 发布更新缓存事件，清空用户名称缓存
+        BusinessEventPublisher.publishEvent(UPDATE_USER_INFO_EVENT, sysUser.getUserId());
+
         // 记录日志
         BusinessLogUtil.setLogTitle("删除用户，用户账号：" + sysUser.getAccount());
         BusinessLogUtil.addContent("用户账号：", sysUser.getAccount());
@@ -163,6 +176,11 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 
         // 删除用户的业务操作
         this.baseRemoveUser(userIdList);
+
+        // 发布更新缓存事件，清空用户名称缓存
+        for (Long userId : userIdList) {
+            BusinessEventPublisher.publishEvent(UPDATE_USER_INFO_EVENT, userId.toString());
+        }
 
         // 记录日志
         BusinessLogUtil.setLogTitle("批量删除用户");
@@ -204,6 +222,9 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 
         // 记录日志
         BusinessLogUtil.addContent("更新后用户信息如下：\n", sysUser);
+
+        // 发布修改的事件
+        BusinessEventPublisher.publishEvent(UPDATE_USER_INFO_EVENT, sysUser.getUserId());
     }
 
     @Override
@@ -243,7 +264,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         LambdaQueryWrapper<SysUser> wrapper = createWrapper(sysUserRequest);
 
         // 只查询需要的字段
-        wrapper.select(SysUser::getUserId, SysUser::getRealName, SysUser::getAccount, SysUser::getSex, SysUser::getStatusFlag, BaseEntity::getCreateTime, SysUser::getEmployeeNumber);
+        wrapper.select(SysUser::getUserId, SysUser::getRealName, SysUser::getPhone, SysUser::getAccount, SysUser::getSex, SysUser::getStatusFlag, BaseEntity::getCreateTime, SysUser::getEmployeeNumber);
 
         // 分页查询
         Page<SysUser> sysUserPage = this.page(PageFactory.defaultPage(), wrapper);
@@ -318,17 +339,13 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         Long userId = LoginContext.me().getLoginUser().getUserId();
 
         // 查询用户的详细信息
-        LambdaQueryWrapper<SysUser> sysUserLambdaQueryWrapper = new LambdaQueryWrapper<>();
-        sysUserLambdaQueryWrapper.eq(SysUser::getUserId, userId);
-        sysUserLambdaQueryWrapper.select(SysUser::getRealName, SysUser::getAccount, SysUser::getAvatar, SysUser::getEmail, SysUser::getPhone, SysUser::getSex, SysUser::getBirthday);
-        SysUser sysUser = this.getOne(sysUserLambdaQueryWrapper, false);
-
-        if (sysUser == null) {
+        UserInfoDetailDTO userDetail = this.getUserDetail(userId);
+        if (userDetail == null || userDetail.getUserId() == null) {
             return new PersonalInfo();
         }
 
         PersonalInfo personalInfo = new PersonalInfo();
-        BeanUtil.copyProperties(sysUser, personalInfo);
+        BeanUtil.copyProperties(userDetail, personalInfo);
         return personalInfo;
     }
 
@@ -343,6 +360,9 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         SysUserCreateFactory.fillUpdateInfo(sysUserRequest, sysUser);
 
         this.updateById(sysUser);
+
+        // 发布修改用户的事件
+        BusinessEventPublisher.publishEvent(UPDATE_USER_INFO_EVENT, sysUserRequest.getUserId());
     }
 
     @Override
@@ -445,21 +465,18 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
             return null;
         }
 
-        LambdaQueryWrapper<SysUser> sysUserLambdaQueryWrapper = new LambdaQueryWrapper<>();
-        sysUserLambdaQueryWrapper.eq(SysUser::getUserId, userId);
-        sysUserLambdaQueryWrapper.select(SysUser::getRealName, SysUser::getAvatar, SysUser::getAccount);
-        SysUser sysUser = this.getOne(sysUserLambdaQueryWrapper);
-        if (sysUser == null) {
+        UserInfoDetailDTO userDetail = this.getUserDetail(userId);
+        if (userDetail == null || userDetail.getUserId() == null) {
             return null;
         }
 
         SimpleUserDTO simpleUserDTO = new SimpleUserDTO();
         simpleUserDTO.setUserId(userId);
-        simpleUserDTO.setRealName(sysUser.getRealName());
-        simpleUserDTO.setAccount(sysUser.getAccount());
+        simpleUserDTO.setRealName(userDetail.getRealName());
+        simpleUserDTO.setAccount(userDetail.getAccount());
 
         // 获取头像文件id信息，转化为头像URL
-        Long avatarFileId = sysUser.getAvatar();
+        Long avatarFileId = userDetail.getAvatar();
         if (avatarFileId != null) {
             // 获取头像的访问地址
             String fileAuthUrl = fileInfoApi.getFileAuthUrl(avatarFileId);
@@ -470,16 +487,12 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     }
 
     @Override
-    @Cacheable(value = "users", key = "#userId", unless = "#result.length() == 0")
     public String getUserRealName(Long userId) {
-        LambdaQueryWrapper<SysUser> sysUserLambdaQueryWrapper = new LambdaQueryWrapper<>();
-        sysUserLambdaQueryWrapper.select(SysUser::getRealName);
-        sysUserLambdaQueryWrapper.eq(SysUser::getUserId, userId);
-        SysUser sysUser = this.getOne(sysUserLambdaQueryWrapper);
-        if (sysUser == null) {
+        if (userId == null) {
             return "";
         }
-        return sysUser.getRealName();
+        UserInfoDetailDTO userDetail = this.getUserDetail(userId);
+        return userDetail.getRealName();
     }
 
     @Override
@@ -614,16 +627,12 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
             return new OnlineUserItem();
         }
 
-        LambdaQueryWrapper<SysUser> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(SysUser::getUserId, userId);
-        wrapper.select(SysUser::getRealName, SysUser::getAccount);
-        SysUser sysUser = this.getOne(wrapper, false);
-
-        if (sysUser != null) {
-            return new OnlineUserItem(userId, sysUser.getRealName(), sysUser.getAccount());
-        } else {
+        UserInfoDetailDTO userDetail = this.getUserDetail(userId);
+        if (userDetail == null || userDetail.getUserId() == null) {
             return new OnlineUserItem();
         }
+
+        return new OnlineUserItem(userId, userDetail.getRealName(), userDetail.getAccount());
     }
 
     @Override
@@ -668,23 +677,31 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     @Override
     public UserInfoDetailDTO getUserDetail(Long userId) {
 
-        UserInfoDetailDTO result = new UserInfoDetailDTO();
-
         if (ObjectUtil.isEmpty(userId)) {
+            return new UserInfoDetailDTO();
+        }
+
+        // 先获取缓存中是否有记录
+        UserInfoDetailDTO result = userInfoCache.get(String.valueOf(userId));
+        if (result != null) {
             return result;
         }
 
         LambdaQueryWrapper<SysUser> sysUserLambdaQueryWrapper = new LambdaQueryWrapper<>();
         sysUserLambdaQueryWrapper.eq(SysUser::getUserId, userId);
-        sysUserLambdaQueryWrapper.select(SysUser::getUserId, SysUser::getRealName, SysUser::getNickName, SysUser::getAccount, SysUser::getBirthday, SysUser::getSex, SysUser::getPhone, SysUser::getTel,
-                SysUser::getEmail, SysUser::getSuperAdminFlag, SysUser::getStatusFlag, SysUser::getUserSort, SysUser::getMasterUserId);
-        SysUser userInfo = this.getOne(sysUserLambdaQueryWrapper);
-
-        if (userInfo != null) {
-            BeanUtil.copyProperties(userInfo, result);
-            return result;
+        sysUserLambdaQueryWrapper.select(SysUser::getUserId, SysUser::getRealName, SysUser::getNickName, SysUser::getAccount, SysUser::getAvatar,
+                SysUser::getBirthday, SysUser::getSex, SysUser::getEmail, SysUser::getPhone, SysUser::getTel,
+                SysUser::getSuperAdminFlag, SysUser::getStatusFlag, SysUser::getUserSort, SysUser::getEmployeeNumber, SysUser::getMasterUserId);
+        SysUser userInfo = this.getOne(sysUserLambdaQueryWrapper, false);
+        if (userInfo == null) {
+            return new UserInfoDetailDTO();
         }
 
+        result = new UserInfoDetailDTO();
+        BeanUtil.copyProperties(userInfo, result);
+
+        // 缓存结果
+        this.userInfoCache.put(String.valueOf(userInfo.getUserId()), result, SysConstants.DEFAULT_SYS_CACHE_TIMEOUT_SECONDS);
         return result;
     }
 
@@ -810,7 +827,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
             try {
                 fileAuthUrl = fileInfoApi.getFileAuthUrl(avatar);
             } catch (Exception e) {
-                continue;
+                log.warn("获取不到对应用户的头像，头像id为：{}", avatar);
             }
             simpleUserDTO.setAvatarUrl(fileAuthUrl);
             simpleUserDTOS.add(simpleUserDTO);
@@ -921,6 +938,9 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 
         // 数据权限范围控制
         UserDataScopeFactory.getUserDataScopeCondition(queryWrapper);
+
+        // 查询非隐藏的用户
+        queryWrapper.ne(SysUser::getHiddenFlag, YesOrNotEnum.Y.getCode());
 
         // 按用户排序字段排序
         queryWrapper.orderByAsc(SysUser::getUserSort);

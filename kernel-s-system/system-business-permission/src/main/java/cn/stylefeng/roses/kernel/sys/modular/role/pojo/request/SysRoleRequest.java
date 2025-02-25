@@ -88,4 +88,10 @@ public class SysRoleRequest extends BaseRequest {
     @ChineseDescription("角色id集合，用在批量删除")
     private Set<Long> roleIdList;
 
+    /**
+     * 角色分类id
+     */
+    @ChineseDescription("角色分类id")
+    private Long roleCategoryId;
+
 }
