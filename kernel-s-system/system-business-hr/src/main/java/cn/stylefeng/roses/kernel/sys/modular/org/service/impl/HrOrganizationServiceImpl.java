@@ -52,6 +52,7 @@ import cn.stylefeng.roses.kernel.sys.modular.user.entity.SysUserOrg;
 import cn.stylefeng.roses.kernel.sys.modular.user.service.SysUserOrgService;
 import cn.stylefeng.roses.kernel.sys.modular.user.service.SysUserService;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -86,11 +87,16 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
     @Resource(name = "sysOrgSubFlagCache")
     private CacheOperatorApi<Boolean> sysOrgSubFlagCache;
 
+    @Resource(name = "sysOrgSubFlagCache")
+    private CacheOperatorApi<Map<Long, Boolean>> sysOrgSubCache;
+
     @Resource(name = "sysOrgInfoCache")
     private CacheOperatorApi<HrOrganizationDTO> sysOrgInfoCache;
 
     @Resource
     private OrganizationLevelService organizationLevelService;
+
+    private static final String key = "HrOrganizationServiceImpl_getOrgHaveSubFlag";
 
     @Override
     public void add(HrOrganizationRequest hrOrganizationRequest) {
@@ -274,8 +280,10 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
             return new CommonOrgTreeResponse(hrOrganizationList, new ArrayList<>());
         }
 
+        String pid = ObjectUtil.isNotEmpty(commonOrgTreeRequest.getOrgParentId())?String.valueOf(commonOrgTreeRequest.getOrgParentId()):"-1";
+
         // 构建树形结构
-        hrOrganizationList = new SortedTreeBuildFactory<HrOrganization>().doTreeBuild(hrOrganizationList);
+        hrOrganizationList = new SortedTreeBuildFactory<HrOrganization>(pid).doTreeBuild(hrOrganizationList);
 
         // 遍历所有节点，查询这些节点有没有子级，填充haveSubOrgFlag
         this.fillHaveSubFlag(hrOrganizationList);
@@ -731,7 +739,7 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
      * @author fengshuonan
      * @since 2023/7/13 21:30
      */
-    private void fillHaveSubFlag(List<HrOrganization> organizations) {
+    /*private void fillHaveSubFlag(List<HrOrganization> organizations) {
 
         if (ObjectUtil.isEmpty(organizations)) {
             return;
@@ -752,6 +760,55 @@ public class HrOrganizationServiceImpl extends ServiceImpl<HrOrganizationMapper,
 
         }
 
+    }*/
+
+    // 修改 fillHaveSubFlag 方法，批量处理当前层级的 orgId
+    private void fillHaveSubFlag(List<HrOrganization> organizations) {
+        if (ObjectUtil.isEmpty(organizations)) {
+            return;
+        }
+
+        // 批量查询所有 orgId 是否有子节点
+        Map<Long, Boolean> orgHasSubMap = getOrgHaveSubFlag();
+
+        // 填充结果并递归处理子节点
+        for (HrOrganization org : organizations) {
+            Boolean hasSub = orgHasSubMap.getOrDefault(org.getOrgId(), false);
+            org.setHaveSubOrgFlag(hasSub);
+            if (ObjectUtil.isNotEmpty(org.getChildren())) {
+                fillHaveSubFlag(org.getChildren());
+            }
+        }
+    }
+
+    // 批量查询方法
+    public Map<Long, Boolean> getOrgHaveSubFlag() {
+
+        Map<Long, Boolean> result = sysOrgSubCache.get(key);
+
+        if (result == null) {
+            // 一次性查询所有 orgId 的子节点存在性
+            QueryWrapper<HrOrganization> wrapper = new QueryWrapper<>();
+            wrapper.select("DISTINCT org_parent_id");
+            wrapper.isNotNull("org_parent_id");
+
+            List<HrOrganization> subOrgs = this.list(wrapper);
+
+            // 提取所有存在子节点的父 ID
+            Set<Long> parentIdsWithSub = subOrgs.stream()
+                    .map(HrOrganization::getOrgParentId)
+                    .collect(Collectors.toSet());
+
+            // 构建结果并更新缓存
+            result = new HashMap<>();
+            for (Long orgId : parentIdsWithSub) {
+                result.put(orgId, true);
+            }
+            sysOrgSubCache.put(key, result, SysConstants.DEFAULT_SYS_CACHE_TIMEOUT_SECONDS);
+        }
+
+
+        return result;
     }
 
     /**
