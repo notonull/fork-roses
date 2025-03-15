@@ -17,13 +17,6 @@
 
     <dependencies>
 
-        <!--系统管理的api-->
-        <dependency>
-            <groupId>com.javaguns.roses</groupId>
-            <artifactId>system-api</artifactId>
-            <version>${roses.version}</version>
-        </dependency>
-
         <!--资源api模块-->
         <!--用在资源控制器，资源扫描上-->
         <dependency>
