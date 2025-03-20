@@ -456,6 +456,9 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         wrapper.eq(SysUser::getUserId, loginUser.getUserId());
         wrapper.set(SysUser::getAvatar, fileId);
         this.update(wrapper);
+
+        // 发布修改用户的事件
+        BusinessEventPublisher.publishEvent(UPDATE_USER_INFO_EVENT, sysUserRequest.getUserId());
     }
 
     @Override
