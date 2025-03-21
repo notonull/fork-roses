@@ -458,7 +458,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         this.update(wrapper);
 
         // 发布修改用户的事件
-        BusinessEventPublisher.publishEvent(UPDATE_USER_INFO_EVENT, sysUserRequest.getUserId());
+        BusinessEventPublisher.publishEvent(UPDATE_USER_INFO_EVENT, loginUser.getUserId());
     }
 
     @Override
