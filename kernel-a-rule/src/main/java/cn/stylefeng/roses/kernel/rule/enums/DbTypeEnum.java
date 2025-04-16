@@ -51,7 +51,12 @@ public enum DbTypeEnum {
     /**
      * 华为OpenGauss
      */
-    OPEN_GAUSS("jdbc:opengauss", "opengauss", "select version()");
+    OPEN_GAUSS("jdbc:opengauss", "opengauss", "select version()"),
+
+    /**
+     * 瀚高数据库
+     */
+    HIGH_GO("jdbc:highgo", "highgo", "select 1");
 
     /**
      * spring.datasource.url中包含的关键字
