@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>cn.stylefeng.roses</groupId>
+        <groupId>com.javaguns.roses</groupId>
         <artifactId>kernel-d-i18n</artifactId>
         <version>8.1.2.1</version>
         <relativePath>../pom.xml</relativePath>
@@ -19,7 +19,7 @@
 
         <!--多语言翻译的sdk-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>i18n-sdk</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -27,7 +27,7 @@
         <!--字典的api-->
         <!--多语言类型，存在于字典表-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>dict-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -35,7 +35,7 @@
         <!--资源api模块-->
         <!--用在资源控制器，资源扫描上-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>scanner-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -43,7 +43,7 @@
         <!--参数校验模块-->
         <!--用在控制器，参数校验-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>validator-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -51,7 +51,7 @@
         <!--数据库sdk-->
         <!--数据库dao框架-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>db-sdk-mp</artifactId>
             <version>${roses.version}</version>
         </dependency>

@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>cn.stylefeng.roses</groupId>
+        <groupId>com.javaguns.roses</groupId>
         <artifactId>kernel-s-dict</artifactId>
         <version>8.1.2.1</version>
         <relativePath>../pom.xml</relativePath>
@@ -19,7 +19,7 @@
 
         <!--字典模块api-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>dict-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -27,7 +27,7 @@
         <!--缓存的依赖-->
         <!--字典缓存的使用-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>cache-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -35,7 +35,7 @@
         <!--资源api模块-->
         <!--用在资源控制器，资源扫描上-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>scanner-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -43,7 +43,7 @@
         <!--参数校验模块-->
         <!--用在控制器，参数校验-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>validator-api-table-unique</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -51,7 +51,7 @@
         <!--数据库sdk-->
         <!--数据库dao框架-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>db-sdk-mp</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -59,7 +59,7 @@
         <!--中文转首字母转化-->
         <!--用户名称的首字母转换等-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>pinyin-spring-boot-starter</artifactId>
             <version>${roses.version}</version>
         </dependency>

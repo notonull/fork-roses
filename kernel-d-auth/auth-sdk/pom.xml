@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>cn.stylefeng.roses</groupId>
+        <groupId>com.javaguns.roses</groupId>
         <artifactId>kernel-d-auth</artifactId>
         <version>8.1.2.1</version>
         <relativePath>../pom.xml</relativePath>
@@ -19,7 +19,7 @@
 
         <!--auth本模块的api-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>auth-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -27,7 +27,7 @@
         <!--日志api-->
         <!--记录登录日志-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>log-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -35,14 +35,14 @@
         <!-- 多数据源操作的api -->
         <!-- 获取当前登录用户之前需要切数据源 -->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>ds-container-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
 
         <!--demo api-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>demo-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -50,7 +50,7 @@
         <!--定时任务的api-->
         <!--用来自动清理过期的登录用户缓存-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>timer-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -58,7 +58,7 @@
         <!--安全模块的api-->
         <!--需要用到校验验证码的接口-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>security-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -66,7 +66,7 @@
         <!--system业务模块的api-->
         <!--登录和鉴权需要用到用户相关的接口-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>system-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -74,7 +74,7 @@
         <!--jwt模块的api-->
         <!--token用的jwt token-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>jwt-sdk</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -82,18 +82,18 @@
         <!--缓存的依赖-->
         <!--session manager可以用redis，可以用内存的-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>cache-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>cache-sdk-memory</artifactId>
             <version>${roses.version}</version>
             <optional>true</optional>
         </dependency>
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>cache-sdk-redis</artifactId>
             <version>${roses.version}</version>
             <optional>true</optional>

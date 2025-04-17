@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>cn.stylefeng.roses</groupId>
+        <groupId>com.javaguns.roses</groupId>
         <artifactId>kernel-o-monitor</artifactId>
         <version>8.1.2.1</version>
         <relativePath>../pom.xml</relativePath>
@@ -19,14 +19,14 @@
 
         <!--监控模块的的api-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>monitor-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
 
         <!--定时任务的api-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>timer-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -41,7 +41,7 @@
         <!--资源api模块-->
         <!--用在资源控制器，资源扫描上-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>scanner-api</artifactId>
             <version>${roses.version}</version>
         </dependency>

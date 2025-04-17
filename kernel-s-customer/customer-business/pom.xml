@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>cn.stylefeng.roses</groupId>
+        <groupId>com.javaguns.roses</groupId>
         <artifactId>kernel-s-customer</artifactId>
         <version>8.1.2.1</version>
         <relativePath>../pom.xml</relativePath>
@@ -20,14 +20,14 @@
         <!--安全模块api-->
         <!--用在图形验证码-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>security-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
 
         <!--c端用户api-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>customer-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -35,7 +35,7 @@
         <!--jwt api-->
         <!--生成jwt秘钥-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>jwt-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -43,7 +43,7 @@
         <!--log api-->
         <!--记录登录日志-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>log-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -51,7 +51,7 @@
         <!--文件api-->
         <!--文件上传，头像上传-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>file-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -59,7 +59,7 @@
         <!--资源api模块-->
         <!--用在资源控制器，资源扫描上-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>scanner-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -67,7 +67,7 @@
         <!--参数校验模块-->
         <!--用在控制器，参数校验-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>validator-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -75,7 +75,7 @@
         <!--邮件发送模块-->
         <!--用在控制器，参数校验-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>email-spring-boot-starter</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -83,7 +83,7 @@
         <!--数据库sdk-->
         <!--数据库dao框架-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>db-sdk-mp</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -97,18 +97,18 @@
         <!--缓存api-->
         <!--用户的查询会使用缓存-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>cache-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>cache-sdk-memory</artifactId>
             <version>${roses.version}</version>
             <optional>true</optional>
         </dependency>
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>cache-sdk-redis</artifactId>
             <version>${roses.version}</version>
             <optional>true</optional>

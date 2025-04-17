@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>cn.stylefeng.roses</groupId>
+        <groupId>com.javaguns.roses</groupId>
         <artifactId>kernel-d-config</artifactId>
         <version>8.1.2.1</version>
         <relativePath>../pom.xml</relativePath>
@@ -20,7 +20,7 @@
         <!--字典相关的api-->
         <!--配置分类需要调用字典相关的接口-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>dict-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -28,7 +28,7 @@
         <!--资源api模块-->
         <!--用在资源控制器，资源扫描上-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>scanner-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -36,7 +36,7 @@
         <!--参数校验模块-->
         <!--用在控制器，参数校验-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>validator-api</artifactId>
             <version>${roses.version}</version>
         </dependency>
@@ -44,13 +44,13 @@
         <!--系统配置表的缓存，使用redis还是map，Redis用在将系统部署在分布式环境-->
         <!--默认使用Map，如果分布式环境，则在项目依赖中切换-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>config-sdk-map</artifactId>
             <version>${roses.version}</version>
             <optional>true</optional>
         </dependency>
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>config-sdk-redis</artifactId>
             <version>${roses.version}</version>
             <optional>true</optional>
@@ -59,7 +59,7 @@
         <!--数据库sdk-->
         <!--数据库dao框架-->
         <dependency>
-            <groupId>cn.stylefeng.roses</groupId>
+            <groupId>com.javaguns.roses</groupId>
             <artifactId>db-sdk-mp</artifactId>
             <version>${roses.version}</version>
         </dependency>
