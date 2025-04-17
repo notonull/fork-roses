@@ -169,22 +169,41 @@ public class LocalFileOperator implements FileOperatorApi {
 
     @Override
     public String getFileAuthUrl(String bucketName, String key, Long timeoutMillis) {
+        String fileUrl = null;
 
-        // 获取登录用户的token
-        String token = LoginContext.me().getToken();
+        try {
+            // 获取登录用户的token
+            String token = LoginContext.me().getToken();
 
-        // 获取context-path
-        String contextPath = HttpServletUtil.getRequest().getContextPath();
+            // 获取context-path
+            String contextPath = HttpServletUtil.getRequest().getContextPath();
 
-        return FileConfigExpander.getServerDeployHost() + contextPath + FileConstants.FILE_PREVIEW_BY_OBJECT_NAME + "?fileBucket=" + bucketName + "&fileObjectName=" + key + "&token=" + token;
+            // 拼接URL
+            fileUrl = FileConfigExpander.getServerDeployHost() + contextPath + FileConstants.FILE_PREVIEW_BY_OBJECT_NAME + "?fileBucket=" + bucketName + "&fileObjectName=" + key + "&token=" + token;
+
+        } catch (Exception e) {
+            return "";
+        }
+
+        return fileUrl;
     }
 
     @Override
     public String getFileUnAuthUrl(String bucketName, String key) {
-        // 获取context-path
-        String contextPath = HttpServletUtil.getRequest().getContextPath();
 
-        return FileConfigExpander.getServerDeployHost() + contextPath + FileConstants.FILE_PREVIEW_BY_OBJECT_NAME + "?fileBucket=" + bucketName + "&fileObjectName=" + key;
+        String fileUrl = null;
+
+        try {
+            // 获取context-path
+            String contextPath = HttpServletUtil.getRequest().getContextPath();
+
+            // 拼接url
+            fileUrl = FileConfigExpander.getServerDeployHost() + contextPath + FileConstants.FILE_PREVIEW_BY_OBJECT_NAME + "?fileBucket=" + bucketName + "&fileObjectName=" + key;
+        } catch (Exception e) {
+            return "";
+        }
+
+        return fileUrl;
     }
 
     @Override
@@ -205,5 +224,5 @@ public class LocalFileOperator implements FileOperatorApi {
     public FileLocationEnum getFileLocationEnum() {
         return FileLocationEnum.LOCAL;
     }
-    
+
 }
