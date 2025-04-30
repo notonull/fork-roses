@@ -68,6 +68,9 @@ public abstract class AbstractSql {
         if (jdbcUrl.contains(DbTypeEnum.OPEN_GAUSS.getUrlWords())) {
             return openGauss();
         }
+        if (jdbcUrl.contains(DbTypeEnum.HIGH_GO.getUrlWords())) {
+            return highGo();
+        }
         return mysql();
     }
 
@@ -142,5 +145,15 @@ public abstract class AbstractSql {
      * @since 2023/10/20 13:46
      */
     protected abstract String openGauss();
+
+    /**
+     * 瀚高数据库的sql
+     *
+     * @author fengshuonan
+     * @since 2025/4/30 17:18
+     */
+    protected String highGo() {
+        return pgSql();
+    }
 
 }
