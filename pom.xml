@@ -129,8 +129,7 @@
         <qingyun.oss.version>2.5.1</qingyun.oss.version>
         <qcloud.sms>3.1.57</qcloud.sms>
         <elasticsearch.version>7.9.2</elasticsearch.version>
-        <aws.sdk.version>1.11.106</aws.sdk.version>
-        <minio.version>3.0.10</minio.version>
+        <minio.version>8.5.17</minio.version>
         <rocketmq.version>4.5.2</rocketmq.version>
         <easy.captcha>1.6.2</easy.captcha>
         <guns.groovy.version>3.0.22</guns.groovy.version>
@@ -253,13 +252,6 @@
             </dependency>
 
             <!--MinIo客户端sdk-->
-            <dependency>
-                <groupId>com.amazonaws</groupId>
-                <artifactId>aws-java-sdk-bom</artifactId>
-                <version>${aws.sdk.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
             <dependency>
                 <groupId>io.minio</groupId>
                 <artifactId>minio</artifactId>
