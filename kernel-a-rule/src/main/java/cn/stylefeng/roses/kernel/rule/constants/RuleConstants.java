@@ -102,4 +102,9 @@ public interface RuleConstants {
      */
     String DEFAULT_SERVER_DEPLOY_HOST = "http://localhost:8080";
 
+    /**
+     * 租户数据源标识前缀
+     */
+    String TENANT_DB_PREFIX = "sys_tenant_db_";
+
 }
