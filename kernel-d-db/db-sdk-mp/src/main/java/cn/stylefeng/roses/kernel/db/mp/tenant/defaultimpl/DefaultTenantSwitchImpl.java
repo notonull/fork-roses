@@ -28,4 +28,9 @@ public class DefaultTenantSwitchImpl implements TenantSwitchApi {
         return action.get();
     }
 
+    @Override
+    public <T> T doNoTenantChange(Supplier<T> action) {
+        return action.get();
+    }
+
 }

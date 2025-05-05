@@ -44,4 +44,12 @@ public interface TenantSwitchApi {
      */
     <T> T changeTenant(TenantSwitchInfo tenantSwitchInfo, Supplier<T> action);
 
+    /**
+     * 不进行租户切换逻辑，执行相关业务
+     *
+     * @author fengshuonan
+     * @since 2025/5/5 23:02
+     */
+    <T> T doNoTenantChange(Supplier<T> action);
+
 }
