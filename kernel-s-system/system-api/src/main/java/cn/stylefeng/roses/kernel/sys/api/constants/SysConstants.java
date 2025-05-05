@@ -24,6 +24,8 @@
  */
 package cn.stylefeng.roses.kernel.sys.api.constants;
 
+import cn.stylefeng.roses.kernel.rule.constants.RuleConstants;
+
 /**
  * 基础核心业务业务
  *
@@ -75,6 +77,6 @@ public interface SysConstants {
     /**
      * 默认租户ID
      */
-    Long DEFAULT_ROOT_TENANT_ID = 1L;
+    Long DEFAULT_ROOT_TENANT_ID = RuleConstants.DEFAULT_ROOT_TENANT_ID;
 
 }

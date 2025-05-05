@@ -107,4 +107,9 @@ public interface RuleConstants {
      */
     String TENANT_DB_PREFIX = "sys_tenant_db_";
 
+    /**
+     * 默认租户ID
+     */
+    Long DEFAULT_ROOT_TENANT_ID = 1L;
+
 }
