@@ -16,6 +16,11 @@ public interface ProjectAopSortConstants {
     int MULTI_DATA_SOURCE_EXCHANGE_AOP = 1;
 
     /**
+     * 不进行租户切换的单独的AOP
+     */
+    int TENANT_DO_NO_TENANT_CHANGE_AOP = 10;
+
+    /**
      * 数据范围控制的AOP顺序
      */
     int DATA_SCOPE_AOP_ORDER = 100;
