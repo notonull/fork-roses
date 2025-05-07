@@ -28,7 +28,7 @@ public class PgsqlSysConfigData implements SysConfigDataApi {
 
     @Override
     public String getConfigListSql() {
-        return "select config_code, config_value from sys_config where status_flag = ? and del_flag = ?";
+        return "SELECT config_code, config_value FROM public.sys_config WHERE status_flag = ? AND del_flag = ?";
     }
 
 }
