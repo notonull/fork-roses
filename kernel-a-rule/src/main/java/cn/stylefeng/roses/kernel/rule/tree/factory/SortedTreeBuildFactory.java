@@ -29,10 +29,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -55,52 +52,44 @@ public class SortedTreeBuildFactory<T extends AbstractSortedTreeNode<T>> extends
 
     @Override
     public List<T> doTreeBuild(List<T> nodes) {
-
-        // 先对列表进行排序
-        nodes.sort(Comparator.comparing(itemNode -> Optional.ofNullable((itemNode).getSort()).orElse(new BigDecimal(Integer.MAX_VALUE))));
-
-        // 将每个节点构造一个子树
-        for (T treeNode : nodes) {
-            this.buildChildNodes(nodes, treeNode, new ArrayList<>());
+        if (nodes == null || nodes.isEmpty()) {
+            return new ArrayList<>();
         }
 
-        return findTops(nodes);
-    }
-
-    @Override
-    protected void buildChildNodes(List<T> totalNodes, T node, List<T> childNodeLists) {
-        if (totalNodes == null || node == null) {
-            return;
+        // 构建父节点到子节点的映射，键为父节点ID，值为子节点列表（已排序）
+        Map<String, List<T>> parentIdToChildren = new HashMap<>();
+        for (T node : nodes) {
+            String parentId = Optional.ofNullable(node.getNodeParentId()).orElse(getRootParentId());
+            parentIdToChildren.computeIfAbsent(parentId, k -> new ArrayList<>()).add(node);
         }
 
-        List<T> nodeSubLists = getSubChildsLevelOne(totalNodes, node);
-
-        // 对子节点进行排序
-        nodeSubLists.sort(Comparator.comparing(itemNode -> Optional.ofNullable((itemNode).getSort()).orElse(new BigDecimal(Integer.MAX_VALUE))));
-
-        if (!nodeSubLists.isEmpty()) {
-            for (T nodeSubList : nodeSubLists) {
-                buildChildNodes(totalNodes, nodeSubList, new ArrayList<>());
-            }
+        // 对每个父节点下的子节点按排序值排序
+        for (List<T> children : parentIdToChildren.values()) {
+            children.sort(Comparator.comparing(
+                    item -> Optional.ofNullable(item.getSort()).orElse(BigDecimal.valueOf(Integer.MAX_VALUE))
+            ));
         }
 
-        childNodeLists.addAll(nodeSubLists);
-        node.setChildrenNodes(childNodeLists);
+        // 获取顶级节点：父ID为rootParentId的节点
+        List<T> topLevelNodes = parentIdToChildren.getOrDefault(getRootParentId(), new ArrayList<>());
+
+        // 递归构建子树
+        topLevelNodes.forEach(topNode -> buildChildren(topNode, parentIdToChildren));
+
+        return topLevelNodes;
     }
 
     /**
-     * 找到最顶级的节点，指定node列表中，不存在的父级id则为顶级节点
-     *
-     * @author fengshuonan
-     * @since 2024/12/11 15:35
+     * 递归构建子节点
      */
-    private List<T> findTops(List<T> nodes) {
-
-        List<T> totalParentList = nodes.stream().filter((itemNode) -> null != itemNode.getNodeParentId()).collect(Collectors.toList());
-
-        List<String> totalNodeIdList = nodes.stream().map(AbstractSortedTreeNode::getNodeId).collect(Collectors.toList());
-
-        return totalParentList.stream().filter((item) -> !totalNodeIdList.contains(item.getNodeParentId())).distinct().collect(Collectors.toList());
+    private void buildChildren(T node, Map<String, List<T>> parentIdToChildren) {
+        List<T> children = parentIdToChildren.get(node.getNodeId());
+        if (children == null) {
+            node.setChildrenNodes(Collections.emptyList());
+            return;
+        }
+        node.setChildrenNodes(children);
+        children.forEach(child -> buildChildren(child, parentIdToChildren));
     }
 
 }
