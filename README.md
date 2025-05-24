@@ -22,6 +22,9 @@
         <a href="https://www.hutool.cn/">
             <img src="https://img.shields.io/badge/hutool-5.4.4-blue.svg" alt="hutool">
         </a>  
+        <a href="https://gitcode.com/javaguns/roses/star/badge.svg">
+            <img src="https://gitcode.com/javaguns/roses/star/badge.svg" alt="gitcode">
+        </a>  
     </p>
 </p>
 
