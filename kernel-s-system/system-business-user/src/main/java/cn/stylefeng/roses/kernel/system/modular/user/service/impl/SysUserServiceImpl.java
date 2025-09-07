@@ -307,7 +307,8 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 
         // 更新枚举，更新只能更新未删除状态的
         LambdaUpdateWrapper<SysUser> updateWrapper = new LambdaUpdateWrapper<>();
-        updateWrapper.eq(SysUser::getUserId, id).and(i -> i.ne(SysUser::getDelFlag, YesOrNotEnum.Y.getCode())).set(SysUser::getStatusFlag, statusFlag);
+        updateWrapper.eq(SysUser::getUserId, id).and(i -> i.ne(SysUser::getDelFlag, YesOrNotEnum.Y.getCode()))
+                .set(SysUser::getStatusFlag, statusFlag);
 
         boolean update = this.update(updateWrapper);
         if (!update) {
@@ -419,7 +420,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         SysUserDTO sysUserResponse = new SysUserDTO();
 
         // 获取用户基本信息
-        SysUser sysUser = this.querySysUser(sysUserRequest);
+        SysUser sysUser = this.getById(sysUserRequest.getUserId());
         BeanUtil.copyProperties(sysUser, sysUserResponse, CopyOptions.create().ignoreError());
 
         // 获取用户组织绑定信息
@@ -461,7 +462,8 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
             sysUserRequest.setUserScopeIds(null);
         }
         // 如果是按部门数据划分
-        else if (dataScopeTypeEnums.contains(DataScopeTypeEnum.DEPT) || dataScopeTypeEnums.contains(DataScopeTypeEnum.DEPT_WITH_CHILD) || dataScopeTypeEnums.contains(DataScopeTypeEnum.DEFINE)) {
+        else if (dataScopeTypeEnums.contains(DataScopeTypeEnum.DEPT) || dataScopeTypeEnums.contains(
+                DataScopeTypeEnum.DEPT_WITH_CHILD) || dataScopeTypeEnums.contains(DataScopeTypeEnum.DEFINE)) {
             sysUserRequest.setScopeOrgIds(dataScopeOrganizationIds);
             sysUserRequest.setUserScopeIds(null);
         }
@@ -820,7 +822,8 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         Set<String> roleButtonCodes = roleServiceApi.getRoleButtonCodes(roleIds);
 
         // 7. 组装响应结果
-        return UserLoginInfoFactory.userLoginInfoDTO(sysUser, roleResponseList, dataScopeResponse, userOrgInfo, resourceUrlsListByCodes, roleButtonCodes, userMenuType);
+        return UserLoginInfoFactory.userLoginInfoDTO(sysUser, roleResponseList, dataScopeResponse, userOrgInfo, resourceUrlsListByCodes,
+                roleButtonCodes, userMenuType);
     }
 
     @Override
@@ -921,33 +924,25 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
             return sysUserDTO;
         }
 
-        SysUser sysUser = this.getById(userId);
-        if (ObjectUtil.isNotEmpty(sysUser)) {
-            SysUserDTO result = BeanUtil.copyProperties(sysUser, SysUserDTO.class);
-
-            // 获取用户的组织机构名称
-            LambdaQueryWrapper<SysUserOrg> sysUserOrgLambdaQueryWrapper = new LambdaQueryWrapper<>();
-            sysUserOrgLambdaQueryWrapper.eq(SysUserOrg::getUserId, userId);
-            SysUserOrg one = sysUserOrgService.getOne(sysUserOrgLambdaQueryWrapper, false);
-            if (one != null) {
-                Long orgId = one.getOrgId();
-                HrOrganizationDTO orgDetail = this.organizationServiceApi.getOrgDetail(orgId);
-                if (orgDetail != null) {
-                    String orgName = orgDetail.getOrgName();
-                    result.setOrgName(orgName);
-                }
-            }
-
-            // 获取用户的头像地址
-            String fileAuthUrl = fileInfoApi.getFileAuthUrl(sysUser.getAvatar());
-            if (fileAuthUrl != null) {
-                result.setAvatarUrl(fileAuthUrl);
-            }
-
-            sysUserCacheOperatorApi.put(String.valueOf(userId), result);
-            return result;
+        SysUserRequest sysUserRequest = new SysUserRequest();
+        sysUserRequest.setUserId(userId);
+        SysUserDTO detail = null;
+        try {
+            detail = this.detail(sysUserRequest);
+        } catch (Exception e) {
+            // 查询到用户为空，直接返回null
+            return null;
         }
-        return null;
+
+        // 获取用户的头像地址
+        String fileAuthUrl = fileInfoApi.getFileAuthUrl(detail.getAvatar());
+        if (fileAuthUrl != null) {
+            detail.setAvatarUrl(fileAuthUrl);
+        }
+
+        sysUserCacheOperatorApi.put(String.valueOf(userId), detail);
+
+        return detail;
     }
 
     @Override
@@ -1038,6 +1033,31 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         this.sysUserOrgService.add(userOrgRequest);
 
         return BeanUtil.copyProperties(oAuth2User, SysUserDTO.class);
+    }
+
+    @Override
+    public TempLoginUserInfo createTempUserInfo(Long userId) {
+
+        if (ObjectUtil.isEmpty(userId)) {
+            return null;
+        }
+
+        // 查询用户id对应的用户信息
+        LambdaQueryWrapper<SysUser> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(SysUser::getUserId, userId);
+        wrapper.select(SysUser::getUserId, SysUser::getAccount, SysUser::getLastLoginIp, SysUser::getLastLoginTime);
+        SysUser sysUser = this.getOne(wrapper);
+        if (sysUser == null) {
+            return null;
+        }
+
+        TempLoginUserInfo tempLoginUserInfo = new TempLoginUserInfo();
+        tempLoginUserInfo.setUserId(sysUser.getUserId());
+        tempLoginUserInfo.setAccount(sysUser.getAccount());
+        tempLoginUserInfo.setLoginTime(sysUser.getLastLoginTime());
+        tempLoginUserInfo.setLoginIp(sysUser.getLastLoginIp());
+
+        return tempLoginUserInfo;
     }
 
     /**
